@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="PDs' Event Invitation and Registration Portal — Create events, share event QR codes, register participants with instant QR passes, and manage organizer check-ins." />
   <title>PDs' Event Invitation and Registration Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f2557'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Crect x='9' y='9' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='19' y='9' width='8' height='8' rx='2' fill='%23fff' fill-opacity='.72'/%3E%3Crect x='9' y='19' width='8' height='8' rx='2' fill='%23fff' fill-opacity='.72'/%3E%3Crect x='19' y='19' width='8' height='8' rx='2' fill='%2360a5fa'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -172,7 +173,8 @@
 
     .view.active {
       display: block;
-      animation: viewFadeIn 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: opacity, transform;
+      animation: viewFadeIn 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     @keyframes viewFadeIn {
@@ -258,7 +260,7 @@
       border-radius: 14px;
       padding: 22px 20px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -424,7 +426,7 @@
       font-size: 14px;
       font-weight: 500;
       color: var(--text);
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
       user-select: none;
       text-align: center;
     }
@@ -2059,6 +2061,8 @@
 
     tbody tr {
       transition: background-color 0.12s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 48px;
     }
 
     tbody tr:hover {
@@ -3590,22 +3594,22 @@
       <header
         id="eventHeaderEl"
         class="event-header"
-        data-event-name=""
-        data-event-subtitle=""
-        data-organizer=""
-        data-date=""
-        data-time=""
-        data-place=""
+        data-event-name="Annual Community Event 2026"
+        data-event-subtitle="Official Event Portal — Register or Manage Check-In"
+        data-organizer="Event Organizing Committee"
+        data-date="2026-12-15"
+        data-time="10:00 AM – 4:00 PM"
+        data-place="Main Auditorium, City Convention Center"
         data-logo=""
-        data-theme=""
-        data-frozen=""
-        data-event-id=""
+        data-theme="navy"
+        data-frozen="false"
+        data-event-id="EVT-001"
         data-requested-event=""
-        data-direct-participant=""
-        data-direct-checkin=""
+        data-direct-participant="false"
+        data-direct-checkin="false"
         data-webapp-url=""
-        data-fields=""
-        data-next-serial=""
+        data-fields="[]"
+        data-next-serial="1"
       >
         <div id="eventBadgeWrap" class="event-badge" style="display: none;">
           <span id="eventStatusDot" class="event-badge-dot"></span>
@@ -4317,7 +4321,7 @@
               </button>
               <button type="button" id="openPartFormFromDashBtn" class="btn btn-secondary btn-sm">Participant Form</button>
               <button type="button" id="refreshDashBtn" class="btn btn-neutral btn-sm">Refresh</button>
-              <a id="openSheetLink" href="" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Records &#8599;</a>
+              <a id="openSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Records &#8599;</a>
             </div>
           </div>
 
@@ -6597,15 +6601,32 @@
             .catch(function () {});
         }, 0);
       } else {
-        // Root Welcome page: silently pre-warm Apps Script container so User/Admin login responds faster without unnecessary Sheet reads
+        // Root Welcome page: silently pre-warm backend immediately so User/Admin login responds faster
         setTimeout(function () {
           fetch(liveApiUrl + '?api=ping', { method: 'GET', mode: 'cors', redirect: 'follow' }).catch(function () {});
-        }, 250);
+        }, 0);
       }
     }
   }
 
+  const READ_ONLY_RPC_FNS = {
+    getPortalBootstrap: true,
+    getUserWorkspace: true,
+    getUserEventDashboard: true,
+    getOrganizerDashboard: true,
+    getPortalAdminData: true
+  };
+  const IN_FLIGHT_READ_RPCS = {};
+
   function invokeLiveAppsScript(apiUrl, fnName, args) {
+    const safeArgs = Array.isArray(args) ? args : [];
+    const dedupeKey = READ_ONLY_RPC_FNS[fnName]
+      ? (apiUrl + '::' + fnName + '::' + JSON.stringify(safeArgs))
+      : '';
+    if (dedupeKey && IN_FLIGHT_READ_RPCS[dedupeKey]) {
+      return IN_FLIGHT_READ_RPCS[dedupeKey];
+    }
+
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
     const opts = {
@@ -6615,13 +6636,13 @@
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({
         fn: fnName,
-        args: Array.isArray(args) ? args : [],
+        args: safeArgs,
         originUrl: getBaseUrl()
       })
     };
     if (controller) opts.signal = controller.signal;
 
-    return fetch(apiUrl, opts)
+    const reqPromise = fetch(apiUrl, opts)
       .then(function (resp) {
         if (timeoutId) clearTimeout(timeoutId);
         if (!resp.ok) {
@@ -6648,6 +6669,13 @@
         }
         throw err;
       });
+
+    if (dedupeKey) {
+      IN_FLIGHT_READ_RPCS[dedupeKey] = reqPromise;
+      const cleanup = function () { delete IN_FLIGHT_READ_RPCS[dedupeKey]; };
+      reqPromise.then(cleanup, cleanup);
+    }
+    return reqPromise;
   }
 
   function wireAdminApiConnectCard(currentUrl) {
@@ -6770,8 +6798,8 @@
   bootstrapDomAttributes();
 })();
 
-  </script>
-  <script>
+</script>
+<script>
     /* ============================================================
      * Self-contained ISO/IEC 18004 QR Code Generator (Byte, ECC M)
      * ============================================================ */
@@ -7853,6 +7881,48 @@
       }
     }
 
+    function safeFocus(el) {
+      if (!el || typeof el.focus !== 'function') return;
+      try {
+        el.focus({ preventScroll: true });
+      } catch (_) {
+        try { el.focus(); } catch (__) {}
+      }
+    }
+
+    const SWR_PREFIX = 'pds_swr_v1_';
+    function swrGet(key, maxAgeMs) {
+      try {
+        if (typeof sessionStorage === 'undefined') return null;
+        const raw = sessionStorage.getItem(SWR_PREFIX + key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.ts || (Date.now() - parsed.ts) > (maxAgeMs || 60000)) return null;
+        return parsed.data || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function swrSet(key, data) {
+      try {
+        if (typeof sessionStorage === 'undefined' || !data) return;
+        sessionStorage.setItem(SWR_PREFIX + key, JSON.stringify({ ts: Date.now(), data: data }));
+      } catch (_) {}
+    }
+
+    function swrClearAll() {
+      try {
+        if (typeof sessionStorage === 'undefined') return;
+        const toDel = [];
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const k = sessionStorage.key(i);
+          if (k && k.indexOf(SWR_PREFIX) === 0) toDel.push(k);
+        }
+        toDel.forEach(function (k) { sessionStorage.removeItem(k); });
+      } catch (_) {}
+    }
+
     function showView(viewId) {
       if (viewId !== 'viewEventCheckIn' && typeof stopCameraScanner === 'function') {
         stopCameraScanner();
@@ -7867,7 +7937,13 @@
       );
       syncHeaderForCurrentView();
       syncMobileNavState(viewId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.scrollY > 0) {
+        try {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
+      }
     }
 
     function escapeHtml(str) {
@@ -7908,12 +7984,17 @@
     function openPortalAdminEntry() {
       stopCameraScanner();
       if (adminPin) {
+        const cachedAdmin = swrGet('admin_v1', 90000);
+        if (cachedAdmin) {
+          renderAdminData(cachedAdmin);
+          showView('viewAdminDash');
+        }
         loadPortalAdmin(adminPin);
       } else {
         setAlert(adminLoginError, '');
         document.getElementById('adminLoginPin').value = '';
         showView('viewAdminLogin');
-        setTimeout(function () { document.getElementById('adminLoginPin').focus(); }, 60);
+        setTimeout(function () { safeFocus(document.getElementById('adminLoginPin')); }, 40);
       }
     }
 
@@ -8350,10 +8431,19 @@
 
     function refreshUserWorkspace(onDone) {
       if (!userSessionToken) return;
-      if (!userEvents.length) renderTableSkeleton(userEventsTableBody, 7, 3);
+      const wsKey = currentUser && currentUser.userId ? ('ws_' + currentUser.userId) : '';
+      if (!userEvents.length) {
+        const cachedWs = wsKey ? swrGet(wsKey, 120000) : null;
+        if (cachedWs) {
+          applyUserWorkspace(cachedWs);
+        } else {
+          renderTableSkeleton(userEventsTableBody, 7, 3);
+        }
+      }
       google.script.run
         .withSuccessHandler(function (res) {
           applyUserWorkspace(res);
+          if (currentUser && currentUser.userId) swrSet('ws_' + currentUser.userId, res);
           if (onDone) onDone(null);
         })
         .withFailureHandler(function (err) {
@@ -8363,22 +8453,60 @@
         .getUserWorkspace(userSessionToken);
     }
 
-    function openUserEventDashboard(eventId, onDone, targetView) {
-      setAlert(userEventsAlert, 'Loading event data for ' + eventId + '...', 'warn');
+    let pendingOpenEventId = '';
+    function openUserEventDashboard(eventId, onDone, targetView, triggerBtn) {
+      if (pendingOpenEventId === eventId && triggerBtn && triggerBtn.disabled) return;
+      pendingOpenEventId = eventId;
+      const origLabel = triggerBtn ? triggerBtn.textContent : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Opening...';
+      }
+
+      const cachedDash = swrGet('udash_' + eventId, 60000);
+      let showedCached = false;
+      if (cachedDash) {
+        showedCached = true;
+        setAlert(userEventsAlert, '');
+        activeDashboardMode = 'user';
+        activeEventId = cachedDash.eventId || eventId;
+        renderOrganizerData(cachedDash);
+        if (targetView === 'viewEventCheckIn') {
+          openDedicatedCheckInDesk('viewUserEvents');
+        } else {
+          showView(targetView || 'viewOrganizerDash');
+        }
+      } else {
+        setAlert(userEventsAlert, 'Loading event data for ' + eventId + '...', 'warn');
+      }
+
       google.script.run
         .withSuccessHandler(function (data) {
+          pendingOpenEventId = '';
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = origLabel;
+          }
           setAlert(userEventsAlert, '');
+          swrSet('udash_' + (data.eventId || eventId), data);
           activeDashboardMode = 'user';
           activeEventId = data.eventId || eventId;
           renderOrganizerData(data);
-          if (targetView === 'viewEventCheckIn') {
-            openDedicatedCheckInDesk('viewUserEvents');
-          } else {
-            showView(targetView || 'viewOrganizerDash');
+          if (!showedCached) {
+            if (targetView === 'viewEventCheckIn') {
+              openDedicatedCheckInDesk('viewUserEvents');
+            } else {
+              showView(targetView || 'viewOrganizerDash');
+            }
           }
           if (onDone) onDone(null);
         })
         .withFailureHandler(function (err) {
+          pendingOpenEventId = '';
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = origLabel;
+          }
           setAlert(userEventsAlert, (err && err.message) ? err.message : 'Failed to open event data.');
           if (onDone) onDone(err);
         })
@@ -8393,7 +8521,7 @@
         if (currentUser && !document.getElementById('ceOrganizerName').value) {
           document.getElementById('ceOrganizerName').value = currentUser.fullName;
         }
-        setTimeout(function () { document.getElementById('ceEventName').focus(); }, 60);
+        setTimeout(function () { safeFocus(document.getElementById('ceEventName')); }, 40);
       }
     });
 
@@ -8432,7 +8560,9 @@
           document.getElementById('ceOrganizerPin').value = '2026';
           if (currentUser) document.getElementById('ceOrganizerName').value = currentUser.fullName;
           createEventPanel.classList.remove('open');
+          swrClearAll();
           applyUserWorkspace(res);
+          if (currentUser && currentUser.userId) swrSet('ws_' + currentUser.userId, res);
           const createdEv = res.createdEvent || userEvents.find(function (ev) { return ev.eventId === res.createdEventId; }) || userEvents[0];
           if (createdEv) {
             openEventShareKit(createdEv, true);
@@ -8463,6 +8593,7 @@
 
     document.getElementById('userSignOutBtn').addEventListener('click', function () {
       stopCameraScanner();
+      swrClearAll();
       userSessionToken = '';
       currentUser = null;
       userEvents = [];
@@ -8474,18 +8605,22 @@
       showView('viewPortalGate');
     });
 
-    searchUserEvents.addEventListener('input', renderUserEventsTable);
+    let searchUserEventsTimer = null;
+    searchUserEvents.addEventListener('input', function () {
+      clearTimeout(searchUserEventsTimer);
+      searchUserEventsTimer = setTimeout(renderUserEventsTable, 120);
+    });
     filterUserEvents.addEventListener('change', renderUserEventsTable);
 
     userEventsTableBody.addEventListener('click', function (e) {
       const openBtn = e.target.closest('[data-open-event]');
       if (openBtn) {
-        openUserEventDashboard(openBtn.getAttribute('data-open-event'));
+        openUserEventDashboard(openBtn.getAttribute('data-open-event'), null, null, openBtn);
         return;
       }
       const checkInRowBtn = e.target.closest('[data-checkin-event]');
       if (checkInRowBtn) {
-        openUserEventDashboard(checkInRowBtn.getAttribute('data-checkin-event'), null, 'viewEventCheckIn');
+        openUserEventDashboard(checkInRowBtn.getAttribute('data-checkin-event'), null, 'viewEventCheckIn', checkInRowBtn);
         return;
       }
       const qrBtn = e.target.closest('[data-qr-event]');
@@ -9206,6 +9341,9 @@
       allAttendees = data.attendees || [];
       if (data.eventId) {
         activeEventId = data.eventId;
+      }
+      if (activeDashboardMode === 'user' && activeEventId && data && !data.checkInOnly) {
+        swrSet('udash_' + activeEventId, data);
       }
       if (Array.isArray(data.fields) && data.fields.length) {
         currentFormFields = data.fields;
@@ -10438,7 +10576,8 @@
         google.script.run
           .withSuccessHandler(function (data) {
             renderAdminData(data);
-            setAlert(adminUsersAlert, 'Updated user ' + uid + ' status to ' + nextSt + ' in User Login Data sheet.', 'success');
+            swrSet('admin_v1', data);
+            setAlert(adminUsersAlert, 'Updated user ' + uid + ' status to ' + nextSt + '.', 'success');
           })
           .withFailureHandler(function (err) {
             setAlert(adminUsersAlert, (err && err.message) ? err.message : 'Failed to update user status.');
@@ -10454,7 +10593,8 @@
         google.script.run
           .withSuccessHandler(function (data) {
             renderAdminData(data);
-            setAlert(adminUsersAlert, 'Deleted user ' + uid + ' from User Login Data sheet.', 'success');
+            swrSet('admin_v1', data);
+            setAlert(adminUsersAlert, 'Deleted user ' + uid + ' from Portal Users directory.', 'success');
           })
           .withFailureHandler(function (err) {
             setAlert(adminUsersAlert, (err && err.message) ? err.message : 'Failed to delete user account.');
@@ -10467,6 +10607,7 @@
       google.script.run
         .withSuccessHandler(function (data) {
           adminPin = pin;
+          swrSet('admin_v1', data);
           renderAdminData(data);
           showView('viewAdminDash');
           if (onDone) onDone(null);
@@ -10500,6 +10641,7 @@
     });
 
     document.getElementById('lockAdminBtn').addEventListener('click', function () {
+      swrClearAll();
       adminPin = '';
       adminOrganizers = [];
       adminUsers = [];
