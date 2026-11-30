@@ -2807,19 +2807,784 @@
     html[data-color-mode="dark"] #checkInDeskLinkBar {
       background: #0f172a !important;
     }
+
+    /* ============================================================
+     * 2026 Modern Web Template Shell (Luma + Stripe + Clerk + Vercel)
+     * Sticky Glass Navbar, Editorial Shell, Auth Inputs & Structured Footer
+     * ============================================================ */
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1100px 460px at 50% -180px, rgba(29, 78, 216, 0.065), transparent 70%),
+        #f8fafc;
+    }
+
+    /* Full-Width Sticky Frosted Glass Navbar */
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.075);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .site-navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0f2557 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 37, 87, 0.24);
+    }
+
+    .nav-brand-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .nav-brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-left: 10px;
+      margin-left: 2px;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .nav-link-btn.nav-cta {
+      background: var(--text);
+      color: #ffffff;
+      padding: 7px 14px;
+    }
+
+    .nav-link-btn.nav-cta:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .theme-mode-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      box-shadow: none;
+      background: var(--surface-subtle);
+    }
+
+    /* Main Content Stage */
+    .page-main {
+      flex: 1 0 auto;
+      width: 100%;
+      padding: 34px 20px 60px;
+    }
+
+    .container {
+      max-width: 720px;
+    }
+
+    .container.wide {
+      max-width: 1040px;
+    }
+
+    .card {
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 16px 40px -16px rgba(15, 23, 42, 0.09);
+    }
+
+    .event-header {
+      padding: 28px 36px 26px;
+    }
+
+    .event-title {
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .card-body {
+      padding: 34px 36px 36px;
+    }
+
+    /* Welcome Gate — Modern Editorial + 2-Column Entry Cards */
+    .welcome-hero {
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .welcome-hero .login-title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+
+    .welcome-hero .login-sub {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-check {
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .gate-grid .gate-card {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px;
+      gap: 14px;
+      border-radius: 16px;
+      height: 100%;
+    }
+
+    .gate-card-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gate-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gate-card.primary-entry .gate-icon-box {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .gate-card.admin-entry .gate-icon-box {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .gate-step-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .gate-grid .gate-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    .gate-grid .gate-cta {
+      margin-top: auto;
+      padding-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Clerk-Inspired Focused Auth Shell & Leading Input Icons */
+    .auth-shell {
+      max-width: 472px;
+      margin: 0 auto;
+    }
+
+    .auth-shell .login-box {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      box-shadow: none;
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon-lead {
+      position: absolute;
+      left: 13px;
+      color: #94a3b8;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .input-icon-wrap input {
+      padding-left: 38px;
+    }
+
+    .input-icon-wrap.has-toggle input {
+      padding-right: 64px;
+    }
+
+    .auth-footer-switch {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Calm Flattened Dashboard Surfaces (Avoid Over-Nested Heavy Shadows) */
+    .org-section {
+      box-shadow: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px 24px;
+    }
+
+    .stat-card {
+      box-shadow: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Structured Multi-Column Site Footer (Stripe / Vercel / Luma Style) */
+    .site-footer {
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .site-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1.1fr;
+      gap: 32px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .footer-tagline {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-link-item {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link-item:hover {
+      color: var(--primary);
+    }
+
+    .footer-meta-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 18px;
+    }
+
+    .footer-copyright {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Dark Mode Overrides for 2026 Shell */
+    html[data-color-mode="dark"] body {
+      background:
+        radial-gradient(1100px 460px at 50% -180px, rgba(59, 130, 246, 0.1), transparent 70%),
+        #090e1a;
+    }
+
+    html[data-color-mode="dark"] .site-navbar {
+      background: rgba(11, 17, 32, 0.84);
+      border-bottom-color: rgba(148, 163, 184, 0.12);
+    }
+
+    html[data-color-mode="dark"] .nav-link-btn.nav-cta {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    html[data-color-mode="dark"] .nav-link-btn.nav-cta:hover {
+      background: #ffffff;
+    }
+
+    html[data-color-mode="dark"] .gate-card.primary-entry .gate-icon-box {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+    }
+
+    html[data-color-mode="dark"] .gate-card.admin-entry .gate-icon-box {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    html[data-color-mode="dark"] .auth-shell .login-box {
+      background: #0f172a;
+      border-color: var(--border);
+    }
+
+    html[data-color-mode="dark"] .stat-card {
+      background: #0f172a;
+    }
+
+    html[data-color-mode="dark"] .site-footer {
+      background: #0b1120;
+      border-top-color: rgba(148, 163, 184, 0.14);
+    }
+
+    @media (max-width: 720px) {
+      .nav-brand-tag {
+        display: none;
+      }
+      .gate-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .site-navbar-inner {
+        padding: 0 14px;
+        height: 56px;
+      }
+      .nav-brand-text {
+        font-size: 13.5px;
+      }
+      .nav-link-btn.hide-xs {
+        display: none;
+      }
+      .page-main {
+        padding: 18px 12px 40px;
+      }
+      .event-header {
+        padding: 22px 20px 20px;
+      }
+      .card-body {
+        padding: 22px 18px 24px;
+      }
+      .site-footer-inner {
+        padding: 28px 16px 20px;
+      }
+    }
+
+    /* ============================================================
+     * Adaptive Device Engine: Mobile-Native vs Desktop Power Layout
+     * Driven dynamically by html[data-device="mobile|tablet|desktop"]
+     * ============================================================ */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Desktop Optimization (> 1024px) */
+    html[data-device="desktop"] .container {
+      max-width: 760px;
+    }
+
+    html[data-device="desktop"] .container.wide {
+      max-width: 1080px;
+    }
+
+    /* Touch Device Polish (No sticky hover states on phones/tablets) */
+    html[data-input="touch"] .gate-card:hover,
+    html[data-input="touch"] .role-card:hover,
+    html[data-input="touch"] .theme-swatch-btn:hover {
+      transform: none;
+    }
+
+    /* Mobile Browser Layout (<= 767px) */
+    html[data-device="mobile"] .page-main {
+      padding: 14px 10px 30px;
+    }
+
+    html[data-device="mobile"] .container,
+    html[data-device="mobile"] .container.wide {
+      max-width: 100%;
+    }
+
+    html[data-device="mobile"] .card {
+      border-radius: 16px;
+    }
+
+    html[data-device="mobile"] .event-header {
+      padding: 20px 16px 18px;
+    }
+
+    html[data-device="mobile"] .event-title {
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    html[data-device="mobile"] .event-meta-list {
+      gap: 6px;
+    }
+
+    html[data-device="mobile"] .event-meta-item {
+      font-size: 11.5px;
+      padding: 4px 8px;
+    }
+
+    html[data-device="mobile"] .card-body {
+      padding: 18px 14px 22px;
+    }
+
+    html[data-device="mobile"] .nav-link-btn {
+      display: none;
+    }
+
+    html[data-device="mobile"] .nav-brand-tag {
+      display: none;
+    }
+
+    /* Prevent iOS Safari auto-zoom on input focus & ensure 44px comfortable tap targets */
+    html[data-device="mobile"] input[type="text"],
+    html[data-device="mobile"] input[type="email"],
+    html[data-device="mobile"] input[type="url"],
+    html[data-device="mobile"] input[type="date"],
+    html[data-device="mobile"] input[type="number"],
+    html[data-device="mobile"] input[type="tel"],
+    html[data-device="mobile"] input[type="password"],
+    html[data-device="mobile"] select,
+    html[data-device="mobile"] textarea {
+      font-size: 16px;
+      min-height: 44px;
+    }
+
+    html[data-device="mobile"] .btn:not(.btn-sm),
+    html[data-device="mobile"] .login-tab,
+    html[data-device="mobile"] .option-label,
+    html[data-device="mobile"] .back-btn {
+      min-height: 44px;
+    }
+
+    html[data-device="mobile"] .gate-grid,
+    html[data-device="mobile"] .row-2,
+    html[data-device="mobile"] .role-grid,
+    html[data-device="mobile"] .stats-grid,
+    html[data-device="mobile"] .share-kit-grid,
+    html[data-device="mobile"] .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    html[data-device="mobile"] .auth-tabs {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    html[data-device="mobile"] .auth-tabs .login-tab {
+      font-size: 12px;
+      padding: 8px 4px;
+    }
+
+    html[data-device="mobile"] .pass-actions,
+    html[data-device="mobile"] .scanner-actions,
+    html[data-device="mobile"] .inline-form,
+    html[data-device="mobile"] .share-kit-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    html[data-device="mobile"] .pass-actions .btn,
+    html[data-device="mobile"] .scanner-actions .btn,
+    html[data-device="mobile"] .scanner-actions label.btn,
+    html[data-device="mobile"] .inline-form .btn,
+    html[data-device="mobile"] .inline-form input,
+    html[data-device="mobile"] .share-kit-actions .btn,
+    html[data-device="mobile"] .share-kit-actions a.btn,
+    html[data-device="mobile"] .table-controls input,
+    html[data-device="mobile"] .table-controls select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    html[data-device="mobile"] .qr-wrapper canvas {
+      width: 186px;
+      height: 186px;
+    }
+
+    html[data-device="mobile"] .table-wrap {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    html[data-device="mobile"] .org-section,
+    html[data-device="mobile"] .login-box,
+    html[data-device="mobile"] .auth-shell .login-box {
+      padding: 16px 14px;
+    }
+
+    html[data-device="mobile"] .checkin-progress-card {
+      padding: 14px;
+    }
+
+    html[data-device="mobile"] .checkin-progress-card .btn {
+      width: 100%;
+    }
+
+    html[data-device="mobile"] .theme-swatch-btn {
+      flex: 1 1 calc(50% - 6px);
+      justify-content: flex-start;
+    }
+
+    html[data-device="mobile"] .site-footer {
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html[data-device="mobile"] .toast-container {
+      bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+      left: 12px;
+      right: 12px;
+    }
+
+    /* Sticky Bottom Mobile App Navigation Bar (Mobile Browsers Only) */
+    html[data-device="mobile"] .mobile-bottom-nav {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      justify-content: space-around;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-color-mode="dark"][data-device="mobile"] .mobile-bottom-nav {
+      background: rgba(11, 17, 32, 0.94);
+      border-top-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .mob-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      min-height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mob-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
   </style>
 </head>
 <body>
-  <div id="mainContainer" class="container">
-    <div class="portal-util-bar">
-      <button type="button" id="themeToggleBtn" class="theme-mode-btn" aria-label="Toggle Light or Dark Mode">
-        <svg id="themeToggleIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span id="themeToggleLabel">Dark Mode</span>
+  <!-- Full-Width Sticky Modern Top Navigation Bar -->
+  <nav class="site-navbar" aria-label="Primary portal navigation">
+    <div class="site-navbar-inner">
+      <button type="button" id="navBrandHomeBtn" class="nav-brand" aria-label="PDs Event Portal Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 15l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span class="nav-brand-text">PDs' Event Portal</span>
+        <span class="nav-brand-tag">Invitations &amp; QR Check-In</span>
       </button>
-    </div>
 
+      <div class="nav-actions">
+        <button type="button" id="navUserLoginBtn" class="nav-link-btn hide-xs">User Login</button>
+        <button type="button" id="navAdminBtn" class="nav-link-btn hide-xs">Admin</button>
+        <button type="button" id="themeToggleBtn" class="theme-mode-btn" aria-label="Toggle Light or Dark Mode">
+          <svg id="themeToggleIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeToggleLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-main">
+  <div id="mainContainer" class="container">
     <main class="card">
       <!-- Static Portal Header ("PDs' Event Invitation and Registration Portal"); event details, logo & theme shown ONLY on Participant Registration -->
       <header
@@ -2870,31 +3635,54 @@
             </div>
           </div>
 
-          <div class="login-intro">
+          <div class="welcome-hero">
             <h2 class="login-title">Welcome to the Event Portal</h2>
-            <p class="login-sub">Choose your login portal below to continue.</p>
+            <p class="login-sub">Create branded event invitations, issue scannable QR passes, and run fast real-time attendance check-ins from one clean workspace.</p>
+            <div class="trust-strip" aria-label="Portal capabilities">
+              <span class="trust-item">
+                <svg class="trust-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Instant QR Passes
+              </span>
+              <span class="trust-item">
+                <svg class="trust-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Mobile Camera Check-In
+              </span>
+            </div>
           </div>
 
-          <div class="gate-stack">
+          <div class="gate-grid">
             <button type="button" id="enterUserLoginBtn" class="gate-card primary-entry">
-              <span class="gate-num">1</span>
+              <div class="gate-card-head">
+                <span class="gate-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+                <span class="gate-step-label">Option 01</span>
+              </div>
               <span class="gate-content">
                 <div class="gate-title">1. User Login</div>
                 <div class="gate-desc">
-                  <strong>Sign In</strong>, <strong>Sign Up</strong>, or reset a forgotten password to create new events, view previously created events in a table, and manage event-wise participant data.
+                  <strong>Sign In</strong>, <strong>Sign Up</strong>, or reset your password to create events, customize themes &amp; logos, and manage participant data.
                 </div>
                 <span class="gate-cta">Continue to User Login &rarr;</span>
               </span>
             </button>
 
-            <div class="gate-divider">Administration</div>
-
             <button type="button" id="enterAdminLoginBtn" class="gate-card admin-entry">
-              <span class="gate-num">2</span>
+              <div class="gate-card-head">
+                <span class="gate-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </span>
+                <span class="gate-step-label">Administration</span>
+              </div>
               <span class="gate-content">
                 <div class="gate-title">2. Portal Admin Login</div>
                 <div class="gate-desc">
-                  Restricted to Portal Admin only. Sign in with your Admin PIN to access and manage the private <strong>Organizer Details</strong> backend sheet.
+                  Restricted to Portal Admin only. Sign in with your Admin PIN to oversee user accounts, login audit logs, and organizer records.
                 </div>
                 <span class="gate-cta">Open Portal Admin Login &rarr;</span>
               </span>
@@ -2911,9 +3699,10 @@
             <span class="role-pill">1. User Login</span>
           </div>
 
+          <div class="auth-shell">
           <div class="login-intro">
-            <h2 class="login-title">User Account Portal</h2>
-            <p class="login-sub">Sign in to manage your events, create a new account, or reset your password.</p>
+            <h2 class="login-title">Sign in to your workspace</h2>
+            <p class="login-sub">Manage your events, create a new account, or reset your password.</p>
           </div>
 
           <div class="auth-tabs" role="tablist" aria-label="User authentication options">
@@ -2931,21 +3720,29 @@
           <!-- USER TAB 1: SIGN IN -->
           <div id="userAuthPanelSignin" class="login-panel active" role="tabpanel">
             <div class="login-box">
-              <div class="login-panel-heading">Sign In to Your Account</div>
-              <p class="login-panel-desc">Access your created events table, create new events, and manage event-wise participant check-ins and reports.</p>
+              <div class="login-panel-heading">Welcome back</div>
+              <p class="login-panel-desc">Access your events table, create new events, and run QR check-ins.</p>
               <div id="userSignInAlert" class="alert-banner" role="alert"></div>
 
               <form id="userSignInForm" class="form-grid" style="gap: 14px;">
                 <div class="field">
                   <label class="field-label" for="userSignInEmail">Email Address <span class="required">*</span></label>
-                  <input type="email" id="userSignInEmail" placeholder="you@example.com" autocomplete="email" required />
+                  <div class="input-icon-wrap">
+                    <span class="input-icon-lead" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </span>
+                    <input type="email" id="userSignInEmail" placeholder="you@example.com" autocomplete="email" required />
+                  </div>
                 </div>
                 <div class="field">
                   <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                     <label class="field-label" for="userSignInPassword">Password <span class="required">*</span></label>
-                    <button type="button" id="goForgotLink" class="text-link-btn">Forgot Password?</button>
+                    <button type="button" id="goForgotLink" class="text-link-btn">Forgot password?</button>
                   </div>
-                  <div class="pin-input-wrap">
+                  <div class="input-icon-wrap has-toggle">
+                    <span class="input-icon-lead" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </span>
                     <input type="password" id="userSignInPassword" placeholder="Enter your password" autocomplete="current-password" required />
                     <button type="button" class="pin-toggle-btn" data-toggle-pin="userSignInPassword">Show</button>
                   </div>
@@ -2955,20 +3752,28 @@
                   <span id="userSignInBtnText">Sign In</span>
                 </button>
               </form>
+              <div class="auth-footer-switch">
+                Don't have an account? <button type="button" class="text-link-btn" data-user-auth-jump="signup">Create an account</button>
+              </div>
             </div>
           </div>
 
           <!-- USER TAB 2: SIGN UP -->
           <div id="userAuthPanelSignup" class="login-panel" role="tabpanel">
             <div class="login-box">
-              <div class="login-panel-heading">Create a New User Account</div>
-              <p class="login-panel-desc">Register your account to create and manage multiple events from one workspace.</p>
+              <div class="login-panel-heading">Create your account</div>
+              <p class="login-panel-desc">Get started to create and manage multiple events from one workspace.</p>
               <div id="userSignUpAlert" class="alert-banner" role="alert"></div>
 
               <form id="userSignUpForm" class="form-grid" style="gap: 13px;">
                 <div class="field">
                   <label class="field-label" for="userSignUpName">Full Name <span class="required">*</span></label>
-                  <input type="text" id="userSignUpName" placeholder="e.g., Priya Sharma" autocomplete="name" required />
+                  <div class="input-icon-wrap">
+                    <span class="input-icon-lead" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </span>
+                    <input type="text" id="userSignUpName" placeholder="e.g., Priya Sharma" autocomplete="name" required />
+                  </div>
                 </div>
                 <div class="row-2">
                   <div class="field">
@@ -3001,13 +3806,16 @@
                   <span id="userSignUpBtnText">Create Account &amp; Sign In</span>
                 </button>
               </form>
+              <div class="auth-footer-switch">
+                Already have an account? <button type="button" class="text-link-btn" data-user-auth-jump="signin">Sign in</button>
+              </div>
             </div>
           </div>
 
           <!-- USER TAB 3: FORGOT PASSWORD -->
           <div id="userAuthPanelForgot" class="login-panel" role="tabpanel">
             <div class="login-box">
-              <div class="login-panel-heading">Reset Forgotten Password</div>
+              <div class="login-panel-heading">Reset your password</div>
               <p class="login-panel-desc">Verify your registered Email Address and Mobile Number to set a new password immediately.</p>
               <div id="userForgotAlert" class="alert-banner" role="alert"></div>
 
@@ -3043,7 +3851,11 @@
                   <span id="userForgotBtnText">Reset Password</span>
                 </button>
               </form>
+              <div class="auth-footer-switch">
+                Remembered your password? <button type="button" class="text-link-btn" data-user-auth-jump="signin">Back to Sign In</button>
+              </div>
             </div>
+          </div>
           </div>
         </section>
 
@@ -3164,7 +3976,7 @@
                   <button type="button" id="kitSaveLinkTxtBtn" class="btn btn-secondary btn-sm">Save Link (.txt)</button>
                   <button type="button" id="kitSaveBackendBtn" class="btn btn-neutral btn-sm">
                     <span class="spinner" aria-hidden="true"></span>
-                    <span id="kitSaveBackendText">Save Link to Event Sheet</span>
+                    <span id="kitSaveBackendText">Save Event Link</span>
                   </button>
                   <a id="kitOpenPartLink" href="#" target="_blank" rel="noopener" class="btn btn-neutral btn-sm">Open Event Page &#8599;</a>
                   <button type="button" id="kitOpenEventDataBtn" class="btn btn-neutral btn-sm">Open Event Data &rarr;</button>
@@ -3342,17 +4154,26 @@
             <span class="role-pill">2. Portal Admin Login</span>
           </div>
 
+          <div class="auth-shell">
+          <div class="login-intro">
+            <h2 class="login-title">Portal Admin Console</h2>
+            <p class="login-sub">Restricted access to private organizer records and login audit logs.</p>
+          </div>
+
           <div class="login-box">
-            <div class="login-panel-heading">Portal Admin Sign In</div>
+            <div class="login-panel-heading">Verify Admin PIN</div>
             <p class="login-panel-desc">
-              Restricted access to the private <strong>Organizer Details</strong> backend sheet containing organizer credentials and event records.
+              Sign in to manage registered user accounts, organizer records, and portal activity logs.
             </p>
             <div id="adminLoginError" class="alert-banner" role="alert"></div>
 
             <form id="adminLoginForm" class="form-grid" style="gap: 14px;">
               <div class="field">
                 <label class="field-label" for="adminLoginPin">Portal Admin PIN <span class="required">*</span></label>
-                <div class="pin-input-wrap">
+                <div class="input-icon-wrap has-toggle">
+                  <span class="input-icon-lead" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  </span>
                   <input type="password" id="adminLoginPin" placeholder="Enter Portal Admin PIN" autocomplete="current-password" required />
                   <button type="button" class="pin-toggle-btn" data-toggle-pin="adminLoginPin">Show</button>
                 </div>
@@ -3362,6 +4183,7 @@
                 <span id="adminLoginBtnText">Sign In to Portal Admin Console</span>
               </button>
             </form>
+          </div>
           </div>
         </section>
 
@@ -3510,7 +4332,7 @@
               </button>
               <button type="button" id="openPartFormFromDashBtn" class="btn btn-secondary btn-sm">Participant Form</button>
               <button type="button" id="refreshDashBtn" class="btn btn-neutral btn-sm">Refresh</button>
-              <a id="openSheetLink" href="" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Google Sheet &#8599;</a>
+              <a id="openSheetLink" href="" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Records &#8599;</a>
             </div>
           </div>
 
@@ -3687,7 +4509,7 @@
               <span id="fieldsLockedPill" class="locked-pill">Frozen — Read-Only</span>
             </div>
             <div id="fieldsSub" class="org-section-sub">
-              Add, remove, or reorder fields collected from participants. Changes sync automatically to the Participant UI, QR Pass, PDF report, and backend Google Sheet columns.
+              Add, remove, or reorder fields collected from participants. Changes update automatically across the registration form, QR pass, and PDF summary.
             </div>
             <div id="fieldsAlert" class="alert-banner" role="status"></div>
 
@@ -3730,7 +4552,7 @@
                     <button type="button" id="resetFieldsBtn" class="btn btn-neutral btn-sm">Reset Default Fields</button>
                     <button type="submit" id="addFieldBtn" class="btn btn-primary btn-sm">
                       <span class="spinner" aria-hidden="true"></span>
-                      <span>+ Add Field &amp; Sync Sheet</span>
+                      <span>+ Add Field</span>
                     </button>
                   </div>
                 </div>
@@ -3741,7 +4563,7 @@
           <!-- Attendee List -->
           <div class="org-section" style="margin-bottom: 0;">
             <div class="org-section-title">Registered Participants</div>
-            <div class="org-section-sub">Live data synced directly from your Event Registrations Google Sheet.</div>
+            <div class="org-section-sub">Live participant records updated automatically in real time.</div>
 
             <div id="attendeeFilterPills" class="filter-pills" role="group" aria-label="Quick filter participants by check-in status">
               <button type="button" class="filter-pill active" data-status-pill="all">
@@ -3940,9 +4762,9 @@
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" id="refreshAdminBtn" class="btn btn-neutral btn-sm">Refresh</button>
-              <a id="adminUserSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open User Login Data Sheet &#8599;</a>
-              <a id="adminOrgSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Organizer Details Sheet &#8599;</a>
-              <a id="adminPartSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-neutral btn-sm">Participants Sheet &#8599;</a>
+              <a id="adminUserSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open User Records &#8599;</a>
+              <a id="adminOrgSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Organizer Records &#8599;</a>
+              <a id="adminPartSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-neutral btn-sm">Participant Records &#8599;</a>
             </div>
           </div>
 
@@ -3969,20 +4791,20 @@
           <!-- Live Google Sheets API Connection (Shown on External Hosts like GitHub Pages) -->
           <div id="adminApiConnectCard" class="org-section" style="display: none;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-              <div class="org-section-title" style="margin-bottom: 0;">Live Google Sheets Backend Connection</div>
+              <div class="org-section-title" style="margin-bottom: 0;">Live Cloud Data Connection</div>
               <span id="adminApiStatusBadge" class="status-badge pending">Local Browser Mode</span>
             </div>
             <div class="org-section-sub" style="margin-top: 6px;">
-              Connect this live GitHub Pages portal to your Google Apps Script Web App API (<code>/exec</code> URL) to sync <strong>Event Registrations</strong>, <strong>Organizer Details</strong>, and <strong>User Login Data</strong> Google Sheets live across all devices.
+              Connect this portal to your live cloud endpoint URL to synchronize events, registrations, and user records in real time across all devices.
             </div>
             <div id="adminApiAlert" class="alert-banner" role="status"></div>
             <div class="form-grid" style="gap: 10px;">
               <div class="field">
-                <label class="field-label" for="adminGasApiInput">Google Apps Script Web App API URL (<code>https://script.google.com/macros/s/.../exec</code>)</label>
-                <input type="url" id="adminGasApiInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+                <label class="field-label" for="adminGasApiInput">Cloud Data Endpoint URL</label>
+                <input type="url" id="adminGasApiInput" placeholder="https://..." />
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button type="button" id="adminGasConnectBtn" class="btn btn-primary btn-sm">Test &amp; Connect Live Google Sheets</button>
+                <button type="button" id="adminGasConnectBtn" class="btn btn-primary btn-sm">Test &amp; Connect Live Sync</button>
                 <button type="button" id="adminGasResetBtn" class="btn btn-secondary btn-sm">Use Local Browser Storage</button>
               </div>
             </div>
@@ -3990,9 +4812,9 @@
 
           <!-- Private User Login Data Table (Portal Admin Only) -->
           <div class="org-section">
-            <div class="org-section-title">User Login Data Backend Sheet (Portal Admin Only)</div>
+            <div class="org-section-title">Registered User Accounts (Portal Admin Only)</div>
             <div class="org-section-sub">
-              All user accounts saved in your private <strong>User Login Data</strong> Google Sheet (passwords stored as salted SHA-256 hashes). Strictly restricted to Portal Admin access only.
+              View and manage all registered user accounts, account status, and login history. Strictly restricted to Portal Admin access only.
             </div>
             <div id="adminUsersAlert" class="alert-banner" role="status"></div>
 
@@ -4029,7 +4851,7 @@
           <div class="org-section">
             <div class="org-section-title">User Login Activity Audit Log (Portal Admin Only)</div>
             <div class="org-section-sub">
-              Live audit trail of every Sign Up, Sign In (success &amp; failed attempts), Password Reset, and Admin action saved in the <strong>Login Activity Log</strong> tab of your private User Login Data sheet.
+              Live audit trail of every Sign Up, Sign In, Password Reset, and Admin action across the portal.
             </div>
 
             <div class="table-wrap">
@@ -4057,9 +4879,9 @@
 
           <!-- Organizer Details Directory Table (Admin Only) -->
           <div class="org-section">
-            <div class="org-section-title">Organizer &amp; Event Details Backend Sheet</div>
+            <div class="org-section-title">Organizer &amp; Event Directory</div>
             <div class="org-section-sub">
-              Live records fetched from your private <strong>Organizer Details</strong> Google Sheet (visible to Portal Admin only). The active record feeds the portal's Event Header and Organizer PIN authentication.
+              Manage all organizer profiles, event schedules, and check-in PIN access (visible to Portal Admin only).
             </div>
             <div id="adminTableAlert" class="alert-banner" role="status"></div>
 
@@ -4096,7 +4918,7 @@
               <button type="button" id="adminCancelEditBtn" class="btn btn-neutral btn-sm" style="display: none;">Cancel Edit</button>
             </div>
             <div class="org-section-sub">
-              Save directly to the private <strong>Organizer Details</strong> Google Sheet. Changes immediately reflect in the portal.
+              Save organizer and event details below. Changes immediately reflect across the portal.
             </div>
             <div id="adminFormAlert" class="alert-banner" role="status"></div>
 
@@ -4159,7 +4981,7 @@
               <div>
                 <button type="submit" id="adminSaveOrgBtn" class="btn btn-primary btn-sm">
                   <span class="spinner" aria-hidden="true"></span>
-                  <span id="adminSaveOrgBtnText">Save to Organizer Details Sheet</span>
+                  <span id="adminSaveOrgBtnText">Save Organizer &amp; Event Record</span>
                 </button>
               </div>
             </form>
@@ -4167,15 +4989,78 @@
         </section>
       </div>
     </main>
-
-    <footer class="footer-note">
-      <div>
-        Powered by Google Workspace &middot; Data stored securely in Google Sheets &middot;
-        <button type="button" id="openAdminLoginBtn" style="background:none;border:none;color:var(--primary);font-weight:600;cursor:pointer;font-size:12px;text-decoration:underline;padding:0;">Portal Admin Login</button>
-      </div>
-      <div style="margin-top:4px;font-size:11px;opacity:0.85;">All the Rights are Reserved with Prashant Deshmukh</div>
-    </footer>
   </div>
+  </div>
+
+  <!-- Full-Width Structured Modern Site Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-row">
+            <span class="brand-emblem" style="width: 26px; height: 26px; border-radius: 7px;" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 15l2 2 4-4"></path>
+              </svg>
+            </span>
+            <span class="footer-brand-name">PDs' Event Invitation and Registration Portal</span>
+          </div>
+          <p class="footer-tagline">
+            Streamlined event invitations, customizable registration forms, scannable QR tickets, and instant organizer attendance check-ins.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Portal Access</div>
+          <ul class="footer-links">
+            <li><button type="button" id="footerHomeBtn" class="footer-link-item">Home / Welcome</button></li>
+            <li><button type="button" id="footerUserLoginBtn" class="footer-link-item">1. User Login</button></li>
+            <li><button type="button" id="openAdminLoginBtn" class="footer-link-item">2. Portal Admin Login</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <div class="footer-meta-text">
+            <div>Branded Event Invitations</div>
+            <div>Scannable Digital QR Passes</div>
+            <div>Instant Attendance &amp; PDF Reports</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">All the Rights are Reserved with Prashant Deshmukh</div>
+        <div class="footer-bottom-right">
+          <button type="button" id="footerBackTopBtn" class="footer-link-item" style="font-size: 11.5px;">Back to top &uarr;</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile-Only Sticky Bottom Navigation Bar (Auto-hidden on Desktop & Tablet) -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <button type="button" id="mobNavHome" class="mob-nav-btn active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" id="mobNavUser" class="mob-nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>User</span>
+    </button>
+    <button type="button" id="mobNavAdmin" class="mob-nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      <span>Admin</span>
+    </button>
+    <button type="button" id="mobNavTheme" class="mob-nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <span id="mobNavThemeLabel">Dark</span>
+    </button>
+  </nav>
 
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
@@ -5687,7 +6572,7 @@
       .then(function (resp) {
         if (timeoutId) clearTimeout(timeoutId);
         if (!resp.ok) {
-          throw new Error('Google Sheets API returned HTTP ' + resp.status);
+          throw new Error('Server returned HTTP ' + resp.status);
         }
         return resp.text();
       })
@@ -5696,12 +6581,12 @@
         try {
           parsed = JSON.parse(text);
         } catch (_) {
-          throw new Error('Unexpected response from Google Apps Script API. Ensure Web App access is set to "Anyone".');
+          throw new Error('Unexpected server response. Please try again.');
         }
         if (parsed && parsed.ok) {
           return parsed.result;
         }
-        throw new Error((parsed && parsed.error) || 'Google Sheets backend error.');
+        throw new Error((parsed && parsed.error) || 'Server error. Please try again.');
       })
       .catch(function (err) {
         if (timeoutId) clearTimeout(timeoutId);
@@ -5727,7 +6612,7 @@
     if (badge) {
       if (currentUrl) {
         badge.className = 'status-badge checked';
-        badge.textContent = 'Connected to Live Google Sheets';
+        badge.textContent = 'Connected (Live Cloud Sync)';
       } else {
         badge.className = 'status-badge pending';
         badge.textContent = 'Local Browser Mode';
@@ -5750,23 +6635,23 @@
         const raw = input ? input.value.trim() : '';
         const clean = normalizeGasApiUrl(raw);
         if (!clean) {
-          showApiAlert('Please enter a valid Google Apps Script Web App URL ending in /exec (https://script.google.com/macros/s/.../exec).');
+          showApiAlert('Please enter a valid cloud endpoint URL.');
           return;
         }
         connectBtn.disabled = true;
         connectBtn.textContent = 'Testing Connection...';
-        showApiAlert('Testing connection to your Google Sheets API...', 'warn');
+        showApiAlert('Testing live cloud connection...', 'warn');
 
         invokeLiveAppsScript(clean, 'getPortalBootstrap', [''])
           .then(function (data) {
             try { localStorage.setItem(API_URL_STORAGE_KEY, clean); } catch (_) {}
-            showApiAlert('Connected to Live Google Sheets (' + (data && data.activeEventId ? data.activeEventId : 'OK') + ')! Reloading portal...', 'success');
+            showApiAlert('Connected to live cloud sync (' + (data && data.activeEventId ? data.activeEventId : 'OK') + ')! Reloading portal...', 'success');
             setTimeout(function () { window.location.reload(); }, 900);
           })
           .catch(function (err) {
             connectBtn.disabled = false;
-            connectBtn.textContent = 'Test & Connect Live Google Sheets';
-            showApiAlert((err && err.message) ? err.message : 'Could not connect to Google Apps Script API.');
+            connectBtn.textContent = 'Test & Connect Live Sync';
+            showApiAlert((err && err.message) ? err.message : 'Could not connect to cloud endpoint.');
           });
       });
     }
@@ -6245,6 +7130,34 @@
       tbodyEl.innerHTML = html;
     }
 
+    /* Adaptive Device Detection Engine (Mobile / Tablet / Desktop + Touch / Mouse) */
+    function detectDeviceMode() {
+      const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+      const isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        ('ontouchstart' in window) ||
+        (navigator.maxTouchPoints > 0);
+      const isMobileUa = /Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+      let device = 'desktop';
+      if (vw <= 767 || (isMobileUa && vw <= 900 && window.innerHeight > vw)) {
+        device = 'mobile';
+      } else if (vw <= 1024) {
+        device = 'tablet';
+      }
+      document.documentElement.setAttribute('data-device', device);
+      document.documentElement.setAttribute('data-input', isCoarse ? 'touch' : 'mouse');
+    }
+
+    (function initAdaptiveDeviceEngine() {
+      detectDeviceMode();
+      let resizeTick = null;
+      const onViewportChange = function () {
+        clearTimeout(resizeTick);
+        resizeTick = setTimeout(detectDeviceMode, 80);
+      };
+      window.addEventListener('resize', onViewportChange, { passive: true });
+      window.addEventListener('orientationchange', detectDeviceMode, { passive: true });
+    })();
+
     /* Light & Dark Mode Controller */
     const COLOR_MODE_KEY = 'pds_portal_color_mode';
     function applyColorMode(mode, notify) {
@@ -6252,7 +7165,9 @@
       document.documentElement.setAttribute('data-color-mode', isDark ? 'dark' : 'light');
       const lbl = document.getElementById('themeToggleLabel');
       const ico = document.getElementById('themeToggleIcon');
+      const mobLbl = document.getElementById('mobNavThemeLabel');
       if (lbl) lbl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      if (mobLbl) mobLbl.textContent = isDark ? 'Light' : 'Dark';
       if (ico) {
         ico.innerHTML = isDark
           ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
@@ -6269,13 +7184,14 @@
         if (stored === 'dark' || stored === 'light') saved = stored;
       } catch (_) {}
       applyColorMode(saved, false);
+      const toggleTheme = function () {
+        const cur = document.documentElement.getAttribute('data-color-mode') === 'dark' ? 'dark' : 'light';
+        applyColorMode(cur === 'dark' ? 'light' : 'dark', true);
+      };
       const toggleBtn = document.getElementById('themeToggleBtn');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          const cur = document.documentElement.getAttribute('data-color-mode') === 'dark' ? 'dark' : 'light';
-          applyColorMode(cur === 'dark' ? 'light' : 'dark', true);
-        });
-      }
+      const mobThemeBtn = document.getElementById('mobNavTheme');
+      if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
+      if (mobThemeBtn) mobThemeBtn.addEventListener('click', toggleTheme);
     })();
 
     let currentEventSettings = {
@@ -6584,7 +7500,7 @@
       document.getElementById('fieldsLockedPill').classList.toggle('visible', isEventFrozen);
       document.getElementById('fieldsSub').textContent = isEventFrozen
         ? 'Participant registration fields are automatically frozen in read-only mode because the Date of Event has elapsed.'
-        : 'Add, remove, or reorder fields collected from participants. Changes sync automatically to the Participant UI, QR Pass, PDF report, and backend Google Sheet columns.';
+        : 'Add, remove, or reorder fields collected from participants. Changes update automatically across the registration form, QR pass, and PDF summary.';
       document.getElementById('addFieldWrap').style.display = isEventFrozen ? 'none' : 'block';
       renderFieldManager();
     }
@@ -6869,6 +7785,21 @@
       setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 5000);
     }
 
+    function syncMobileNavState(viewId) {
+      const homeBtn = document.getElementById('mobNavHome');
+      const userBtn = document.getElementById('mobNavUser');
+      const adminBtn = document.getElementById('mobNavAdmin');
+      if (homeBtn) {
+        homeBtn.classList.toggle('active', viewId === 'viewPortalGate' || viewId === 'viewRoleSelect' || viewId === 'viewParticipant');
+      }
+      if (userBtn) {
+        userBtn.classList.toggle('active', viewId === 'viewUserAuth' || viewId === 'viewUserEvents' || viewId === 'viewOrganizerDash' || viewId === 'viewEventCheckIn');
+      }
+      if (adminBtn) {
+        adminBtn.classList.toggle('active', viewId === 'viewAdminLogin' || viewId === 'viewAdminDash');
+      }
+    }
+
     function showView(viewId) {
       if (viewId !== 'viewEventCheckIn' && typeof stopCameraScanner === 'function') {
         stopCameraScanner();
@@ -6882,6 +7813,7 @@
         viewId === 'viewUserEvents' || viewId === 'viewOrganizerDash' || viewId === 'viewEventCheckIn' || viewId === 'viewAdminDash'
       );
       syncHeaderForCurrentView();
+      syncMobileNavState(viewId);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -6932,7 +7864,7 @@
       }
     }
 
-    document.getElementById('enterUserLoginBtn').addEventListener('click', function () {
+    function openUserPortalEntry() {
       if (userSessionToken && currentUser) {
         refreshUserWorkspace();
         showView('viewUserEvents');
@@ -6940,9 +7872,52 @@
         switchUserAuthTab('signin');
         showView('viewUserAuth');
       }
-    });
+    }
 
+    document.getElementById('enterUserLoginBtn').addEventListener('click', openUserPortalEntry);
     document.getElementById('enterAdminLoginBtn').addEventListener('click', openPortalAdminEntry);
+
+    /* Global Navbar, Mobile Bottom Bar & Structured Footer Navigation */
+    (function wireGlobalShellNav() {
+      const goHome = function () {
+        if (requestedEventId) {
+          showView(directParticipantMode ? 'viewParticipant' : 'viewRoleSelect');
+        } else {
+          showView('viewPortalGate');
+        }
+      };
+      const navHome = document.getElementById('navBrandHomeBtn');
+      const footHome = document.getElementById('footerHomeBtn');
+      const mobHome = document.getElementById('mobNavHome');
+      const navUser = document.getElementById('navUserLoginBtn');
+      const footUser = document.getElementById('footerUserLoginBtn');
+      const mobUser = document.getElementById('mobNavUser');
+      const navAdmin = document.getElementById('navAdminBtn');
+      const mobAdmin = document.getElementById('mobNavAdmin');
+      const footTop = document.getElementById('footerBackTopBtn');
+
+      if (navHome) navHome.addEventListener('click', goHome);
+      if (footHome) footHome.addEventListener('click', goHome);
+      if (mobHome) mobHome.addEventListener('click', goHome);
+      if (navUser) navUser.addEventListener('click', openUserPortalEntry);
+      if (footUser) footUser.addEventListener('click', openUserPortalEntry);
+      if (mobUser) mobUser.addEventListener('click', openUserPortalEntry);
+      if (navAdmin) navAdmin.addEventListener('click', openPortalAdminEntry);
+      if (mobAdmin) mobAdmin.addEventListener('click', openPortalAdminEntry);
+      if (footTop) {
+        footTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Keep direct event QR visitors focused strictly on their specific event
+      if (requestedEventId) {
+        if (navUser) navUser.style.display = 'none';
+        if (navAdmin) navAdmin.style.display = 'none';
+        if (mobUser) mobUser.style.display = 'none';
+        if (mobAdmin) mobAdmin.style.display = 'none';
+      }
+    })();
 
     /* ============================================================
      * User Account Authentication (Sign In / Sign Up / Forgot Password)
@@ -6967,6 +7942,12 @@
     document.querySelectorAll('[data-user-auth-tab]').forEach(function (tabBtn) {
       tabBtn.addEventListener('click', function () {
         switchUserAuthTab(tabBtn.getAttribute('data-user-auth-tab'));
+      });
+    });
+
+    document.querySelectorAll('[data-user-auth-jump]').forEach(function (jumpBtn) {
+      jumpBtn.addEventListener('click', function () {
+        switchUserAuthTab(jumpBtn.getAttribute('data-user-auth-jump'));
       });
     });
 
@@ -7284,7 +8265,7 @@
       google.script.run
         .withSuccessHandler(function (res) {
           setBtnLoading(kitSaveBackendBtn, false);
-          kitSaveBackendText.textContent = 'Save Link to Event Sheet';
+          kitSaveBackendText.textContent = 'Save Event Link';
           if (res && res.events) {
             userEvents = res.events;
             renderUserEventsTable();
@@ -7298,12 +8279,12 @@
           }
           kitSavedPill.textContent = 'Saved to Event Record';
           kitSavedPill.className = 'status-badge checked';
-          setAlert(kitSaveAlert, 'Direct Participant Link saved to ' + eid + ' in backend sheet (' + (res.savedAt || 'just now') + ')!', 'success');
-          showToast('Event link saved to Google Sheet!', 'success');
+          setAlert(kitSaveAlert, 'Event invitation link saved for ' + eid + ' (' + (res.savedAt || 'just now') + ')!', 'success');
+          showToast('Event link saved!', 'success');
         })
         .withFailureHandler(function (err) {
           setBtnLoading(kitSaveBackendBtn, false);
-          kitSaveBackendText.textContent = 'Save Link to Event Sheet';
+          kitSaveBackendText.textContent = 'Save Event Link';
           setAlert(kitSaveAlert, (err && err.message) ? err.message : 'Could not save link to event.');
         })
         .saveEventShareAssets(userSessionToken, eid, url);
@@ -8062,14 +9043,14 @@
     }
 
     function saveUpdatedFields(nextFields, successMessage) {
-      setAlert(fieldsAlert, 'Syncing fields to Participant UI and Google Sheet...', 'warn');
+      setAlert(fieldsAlert, 'Updating registration fields...', 'warn');
       setBtnLoading(addFieldBtn, true);
 
       const runner = google.script.run
         .withSuccessHandler(function (data) {
           setBtnLoading(addFieldBtn, false);
           renderOrganizerData(data);
-          setAlert(fieldsAlert, successMessage || 'Participant fields and Google Sheet columns synced!', 'success');
+          setAlert(fieldsAlert, successMessage || 'Participant registration fields updated!', 'success');
         })
         .withFailureHandler(function (err) {
           setBtnLoading(addFieldBtn, false);
@@ -8094,7 +9075,7 @@
       if (act === 'remove') {
         if (next.length <= 1) return;
         const removed = next.splice(idx, 1)[0];
-        saveUpdatedFields(next, 'Removed "' + removed.label + '" from Participant UI and synced the Google Sheet.');
+        saveUpdatedFields(next, 'Removed "' + removed.label + '" from the registration form.');
       } else if (act === 'req') {
         next[idx].required = !next[idx].required;
         saveUpdatedFields(next, 'Updated "' + next[idx].label + '" to ' + (next[idx].required ? 'Required' : 'Optional') + '.');
@@ -8149,7 +9130,7 @@
       newFieldOptionsRow.style.display = 'none';
       document.getElementById('newFieldRequired').checked = true;
 
-      saveUpdatedFields(next, 'Added "' + label + '" to Participant UI and created its column in the Google Sheet!');
+      saveUpdatedFields(next, 'Added "' + label + '" to the registration form!');
     });
 
     document.getElementById('resetFieldsBtn').addEventListener('click', function () {
@@ -8157,7 +9138,7 @@
       const defaults = DEFAULT_FORM_FIELDS_CLIENT.map(function (f) {
         return Object.assign({}, f, { options: f.options.slice() });
       });
-      saveUpdatedFields(defaults, 'Restored default participant fields and synced the Google Sheet.');
+      saveUpdatedFields(defaults, 'Restored default participant registration fields.');
     });
 
     function renderOrganizerData(data) {
@@ -9209,7 +10190,7 @@
       document.getElementById('admOrgId').value = '';
       document.getElementById('admStatus').value = 'Active';
       adminFormTitle.textContent = 'Add New Organizer & Event Record';
-      adminSaveOrgBtnText.textContent = 'Save to Organizer Details Sheet';
+      adminSaveOrgBtnText.textContent = 'Save Organizer & Event Record';
       adminCancelEditBtn.style.display = 'none';
     }
 
@@ -9601,7 +10582,7 @@
           sheetEl.href = data.sheetUrl;
           sheetEl.target = '_blank';
           sheetEl.rel = 'noopener';
-          sheetEl.innerHTML = 'Open Google Sheet &#8599;';
+          sheetEl.innerHTML = 'Open Full Records &#8599;';
         }
       }
       if (requestedEventId) {
