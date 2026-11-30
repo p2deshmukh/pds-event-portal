@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PDs' Event Invitation and Registration Portal — Create events, share event QR codes, register participants with instant QR passes, and manage organizer check-ins." />
   <title>PDs' Event Invitation and Registration Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -12,76 +16,99 @@
     }
 
     :root {
-      --bg: #f4f6fb;
+      --bg: #f3f6fb;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --border: #dce3ee;
-      --border-focus: #2563eb;
+      --surface-subtle: #f8fafd;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-focus: #1d4ed8;
       --text: #0f172a;
       --text-muted: #475569;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
       --primary-soft: #eff6ff;
-      --header-start: #1e3a8a;
-      --header-end: #2563eb;
-      --danger: #dc2626;
+      --header-start: #0f2557;
+      --header-mid: #1a3b82;
+      --header-end: #2251b3;
+      --danger: #b91c1c;
       --danger-soft: #fef2f2;
-      --success: #15803d;
-      --success-soft: #f0fdf4;
+      --success: #047857;
+      --success-soft: #ecfdf5;
       --warn-bg: #fffbeb;
-      --warn-border: #fcd34d;
+      --warn-border: #f59e0b;
       --warn-text: #92400e;
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 44px -14px rgba(15, 23, 42, 0.11);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 45%, #f8fafc 100%);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(37, 99, 235, 0.09), transparent 70%),
+        linear-gradient(180deg, #f1f5fb 0%, #f6f8fc 48%, #f8fafc 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 48px;
-      line-height: 1.5;
+      padding: 32px 16px 56px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 656px;
       margin: 0 auto;
-      transition: max-width 0.2s ease;
+      transition: max-width 0.22s ease;
     }
 
     .container.wide {
-      max-width: 960px;
+      max-width: 980px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 22px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
 
     /* Event Header */
     .event-header {
-      background: linear-gradient(135deg, var(--header-start) 0%, var(--header-end) 100%);
+      position: relative;
+      background: linear-gradient(135deg, var(--header-start) 0%, var(--header-mid) 52%, var(--header-end) 100%);
       color: #ffffff;
-      padding: 28px 28px 24px;
+      padding: 30px 32px 26px;
+      overflow: hidden;
+    }
+
+    .event-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(540px 220px at 96% -20%, rgba(255, 255, 255, 0.16), transparent 65%);
+      pointer-events: none;
+    }
+
+    .event-header > * {
+      position: relative;
+      z-index: 1;
     }
 
     .event-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
+      backdrop-filter: blur(4px);
     }
 
     .event-badge-dot {
@@ -92,16 +119,18 @@
     }
 
     .event-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 6px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      margin-bottom: 4px;
     }
 
     .event-subtitle {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 4px;
     }
 
     .event-meta-list {
@@ -133,12 +162,26 @@
       padding: 28px;
     }
 
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
+    }
+
     .view {
       display: none;
     }
 
     .view.active {
       display: block;
+      animation: viewFadeIn 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view.active { animation: none; }
     }
 
     /* Top Nav Bar inside views */
@@ -297,21 +340,35 @@
     }
 
     input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
     input[type="number"],
     input[type="tel"],
     input[type="password"],
     select,
     textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 11px 14px;
       font-size: 14px;
       font-family: inherit;
       color: var(--text);
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 10px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      border-radius: 11px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
       outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:hover:not(:focus):not(:disabled),
+    select:hover:not(:focus):not(:disabled),
+    textarea:hover:not(:focus):not(:disabled) {
+      border-color: var(--border-strong);
     }
 
     textarea {
@@ -1751,19 +1808,1020 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 12px;
+      padding: 11px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .recent-checkin-row:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ============================================================
+     * Refined UI Polish — Clean Elevation, Crisp Hierarchy & Tactile Controls
+     * ============================================================ */
+    .card-body {
+      padding: 32px;
+    }
+
+    .mono,
+    .ack-code,
+    .share-link-url,
+    .share-kit-link-input {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      border-radius: 11px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible,
+    .gate-card:focus-visible,
+    .login-tab:focus-visible,
+    .back-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.24);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary {
+      background: #f0f5ff;
+      color: var(--primary);
+      border: 1px solid #c7d9fd;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e0ecff;
+      border-color: #93c5fd;
+    }
+
+    .btn-neutral {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .btn-neutral:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .back-btn {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 12.5px;
+      padding: 7px 13px;
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .gate-stack {
+      gap: 16px;
+    }
+
+    .gate-card {
+      padding: 22px 24px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gate-card.primary-entry {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
+      border-color: #c7d9fd;
+    }
+
+    .gate-card.primary-entry:hover {
+      border-color: var(--primary);
+      box-shadow: 0 10px 28px -8px rgba(29, 78, 216, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .gate-card.admin-entry {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border-color: var(--border);
+    }
+
+    .gate-card.admin-entry:hover {
+      border-color: #475569;
+      box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .gate-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      box-shadow: 0 4px 10px -2px rgba(29, 78, 216, 0.28);
+    }
+
+    .gate-card.admin-entry .gate-num {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.24);
+    }
+
+    .gate-title {
+      font-size: 16.5px;
+      letter-spacing: -0.015em;
+    }
+
+    .gate-cta {
+      transition: transform 0.15s ease;
+    }
+
+    .gate-card:hover .gate-cta {
+      transform: translateX(3px);
+    }
+
+    .login-intro {
+      margin-bottom: 22px;
+    }
+
+    .login-title {
+      font-size: 22px;
+      letter-spacing: -0.025em;
+    }
+
+    .login-tabs,
+    .auth-tabs,
+    .part-direct-tabs {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+    }
+
+    .login-tab {
+      border-radius: 9px;
+      padding: 10px 10px;
+      font-weight: 600;
+    }
+
+    .login-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: rgba(15, 23, 42, 0.06);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      font-weight: 700;
+    }
+
+    .login-box {
+      padding: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    .org-section {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .org-section-title {
+      font-size: 15.5px;
+      letter-spacing: -0.015em;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f8fafd;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 14px;
+      color: #64748b;
+    }
+
+    td {
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    tbody tr {
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:hover {
+      background: #f8fafd;
+    }
+
+    .pass-card {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ack-block {
+      background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 100%);
+      border: 1.5px dashed #93c5fd;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .qr-wrapper {
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.1);
+    }
+
+    .checkin-desk-banner {
+      background: linear-gradient(135deg, var(--header-start) 0%, var(--header-end) 100%);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 18px -6px rgba(15, 37, 87, 0.28);
+    }
+
+    .workspace-action-bar {
+      background: linear-gradient(135deg, #f4f8ff 0%, #ffffff 100%);
+      border: 1.5px solid #c7d9fd;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 36px;
+      }
+      .card {
+        border-radius: 18px;
+      }
+      .event-header {
+        padding: 22px 20px 20px;
+      }
+      .event-title {
+        font-size: 20px;
+      }
+      .card-body {
+        padding: 20px 18px;
+      }
+      .org-section {
+        padding: 16px;
+      }
+      .login-box {
+        padding: 16px;
+      }
+      .event-logo-wrap {
+        width: 50px;
+        height: 50px;
+        padding: 5px;
+      }
+    }
+
+    /* Event Logo (Displayed on Event Name Header Only) */
+    .event-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .event-logo-wrap {
+      flex-shrink: 0;
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+    }
+
+    .event-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .logo-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .logo-preview-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-preview-empty {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* ============================================================
+     * Modern UI Upgrades: Utility Bar, Theme Picker, Perforated Pass,
+     * Check-In Pro Ring, Filter Pills, Toasts, Skeletons & Dark Mode
+     * ============================================================ */
+    .portal-util-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .theme-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .theme-mode-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .event-meta-icon {
+      width: 13px;
+      height: 13px;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    /* Per-Event Color Theme Swatch Picker (Organizer Settings) */
+    .theme-swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    }
+
+    .theme-swatch-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-swatch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .theme-swatch-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .theme-swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Perforated Digital Ticket Pass */
+    .pass-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticket-perforation {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      margin: 4px -18px 14px;
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .ticket-perforation::before {
+      left: -12px;
+    }
+
+    .ticket-perforation::after {
+      right: -12px;
+    }
+
+    .ticket-perf-line {
+      width: 100%;
+      border-top: 2px dashed var(--border-strong);
+      margin: 0 14px;
+    }
+
+    .btn-whatsapp {
+      background: #15803d;
+      color: #ffffff;
+      border: 1px solid #166534;
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    /* Check-In Desk Pro: Live Circular Progress Ring & Audio Control */
+    .checkin-progress-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .checkin-progress-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .progress-ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .progress-ring-svg {
+      width: 58px;
+      height: 58px;
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 5;
+    }
+
+    .progress-ring-fg {
+      fill: none;
+      stroke: var(--success);
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .progress-ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #047857 100%);
+      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Quick Filter Pills (Organizer Participants Table) */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .filter-pill-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-pill.active .filter-pill-count {
+      background: rgba(29, 78, 216, 0.15);
+    }
+
+    /* Floating Toast Notifications */
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: toastSlideIn 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .toast.success {
+      background: #064e3b;
+      border-color: #10b981;
+    }
+
+    .toast.warn {
+      background: #78350f;
+      border-color: #f59e0b;
+    }
+
+    .toast.error {
+      background: #7f1d1d;
+      border-color: #ef4444;
+    }
+
+    .toast.leaving {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Skeleton Shimmer Loaders */
+    .skeleton-bar {
+      display: inline-block;
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--border) 25%, var(--surface-subtle) 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: shimmerWave 1.3s ease-in-out infinite;
+    }
+
+    @keyframes shimmerWave {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (max-width: 600px) {
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+        max-width: none;
+      }
+    }
+
+    /* ============================================================
+     * Evening / Auditorium Dark Mode (High-Contrast Neutral Slate)
+     * ============================================================ */
+    html[data-color-mode="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --border: #334155;
+      --border-strong: #475569;
+      --border-focus: #60a5fa;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 48px -12px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+    }
+
+    html[data-color-mode="dark"] body {
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(59, 130, 246, 0.12), transparent 70%),
+        linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      color: var(--text);
+    }
+
+    html[data-color-mode="dark"] .card {
+      border-color: var(--border);
+    }
+
+    html[data-color-mode="dark"] .gate-card,
+    html[data-color-mode="dark"] .login-box,
+    html[data-color-mode="dark"] .org-section,
+    html[data-color-mode="dark"] .stat-card,
+    html[data-color-mode="dark"] .table-wrap,
+    html[data-color-mode="dark"] .create-event-panel,
+    html[data-color-mode="dark"] .recent-checkin-row,
+    html[data-color-mode="dark"] .btn-neutral,
+    html[data-color-mode="dark"] .back-btn,
+    html[data-color-mode="dark"] .share-link-bar,
+    html[data-color-mode="dark"] .dash-qr-drawer,
+    html[data-color-mode="dark"] .checkin-progress-card {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    html[data-color-mode="dark"] .gate-card.primary-entry {
+      background: linear-gradient(135deg, #111827 0%, #172554 100%);
+      border-color: #1d4ed8;
+    }
+
+    html[data-color-mode="dark"] .gate-card.admin-entry {
+      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+      border-color: var(--border);
+    }
+
+    html[data-color-mode="dark"] .gate-card.admin-entry .gate-cta {
+      color: #cbd5e1;
+    }
+
+    html[data-color-mode="dark"] .login-tabs,
+    html[data-color-mode="dark"] .auth-tabs,
+    html[data-color-mode="dark"] .part-direct-tabs {
+      background: #0f172a;
+      border-color: var(--border);
+    }
+
+    html[data-color-mode="dark"] .login-tab.active {
+      background: #1e293b;
+      color: #93c5fd;
+      border-color: #334155;
+    }
+
+    html[data-color-mode="dark"] .login-cta-card,
+    html[data-color-mode="dark"] .workspace-action-bar,
+    html[data-color-mode="dark"] .checkin-launch-card,
+    html[data-color-mode="dark"] .event-share-kit,
+    html[data-color-mode="dark"] .ack-block {
+      background: #172554;
+      border-color: #1d4ed8;
+    }
+
+    html[data-color-mode="dark"] .login-cta-title,
+    html[data-color-mode="dark"] .workspace-action-title,
+    html[data-color-mode="dark"] .ack-code,
+    html[data-color-mode="dark"] .share-link-url,
+    html[data-color-mode="dark"] .share-kit-link-input {
+      color: #93c5fd;
+    }
+
+    html[data-color-mode="dark"] .login-cta-desc,
+    html[data-color-mode="dark"] .workspace-action-sub {
+      color: #cbd5e1;
+    }
+
+    html[data-color-mode="dark"] .share-kit-link-input,
+    html[data-color-mode="dark"] input[type="text"],
+    html[data-color-mode="dark"] input[type="email"],
+    html[data-color-mode="dark"] input[type="url"],
+    html[data-color-mode="dark"] input[type="date"],
+    html[data-color-mode="dark"] input[type="number"],
+    html[data-color-mode="dark"] input[type="tel"],
+    html[data-color-mode="dark"] input[type="password"],
+    html[data-color-mode="dark"] select,
+    html[data-color-mode="dark"] textarea {
+      background: #0f172a;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    html[data-color-mode="dark"] input:disabled,
+    html[data-color-mode="dark"] textarea:disabled {
+      background: #1e293b;
+      color: var(--text-muted);
+    }
+
+    html[data-color-mode="dark"] th {
+      background: #0f172a;
+      color: #94a3b8;
+    }
+
+    html[data-color-mode="dark"] tbody tr:hover {
+      background: #1e293b;
+    }
+
+    html[data-color-mode="dark"] .summary-row {
+      border-bottom-color: var(--border);
+    }
+
+    html[data-color-mode="dark"] .btn-secondary {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    html[data-color-mode="dark"] .btn-secondary:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.25);
+    }
+
+    html[data-color-mode="dark"] .role-pill,
+    html[data-color-mode="dark"] .field-req-badge {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    html[data-color-mode="dark"] .field-type-badge,
+    html[data-color-mode="dark"] .pin-toggle-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    html[data-color-mode="dark"] .status-badge.checked {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    html[data-color-mode="dark"] .status-badge.pending {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    html[data-color-mode="dark"] .pass-top {
+      background: rgba(16, 185, 129, 0.16);
+      border-bottom-color: rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+    }
+
+    html[data-color-mode="dark"] .screenshot-icon {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: #d97706;
+      color: #fde68a;
+    }
+
+    html[data-color-mode="dark"] .checkin-result-card.success {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: #10b981;
+      color: #d1fae5;
+    }
+
+    html[data-color-mode="dark"] .checkin-result-card.warn {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+
+    html[data-color-mode="dark"] .checkin-result-card.error {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+
+    html[data-color-mode="dark"] .footer-note {
+      color: #94a3b8;
+      border-top-color: var(--border);
+    }
+
+    /* Keep QR code canvases & logos strictly on white backgrounds in Dark Mode for guaranteed scannability */
+    html[data-color-mode="dark"] .qr-wrapper,
+    html[data-color-mode="dark"] .share-kit-qr,
+    html[data-color-mode="dark"] .event-logo-wrap,
+    html[data-color-mode="dark"] .logo-preview-thumb {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    html[data-color-mode="dark"] .qr-wrapper .qr-caption,
+    html[data-color-mode="dark"] .share-kit-qr div {
+      color: #334155;
+    }
+
+    html[data-color-mode="dark"] #regSerialStrip {
+      background: rgba(59, 130, 246, 0.16) !important;
+      border-color: rgba(59, 130, 246, 0.38) !important;
+    }
+
+    html[data-color-mode="dark"] #regSerialStrip span:first-child {
+      color: #cbd5e1 !important;
+    }
+
+    html[data-color-mode="dark"] #regSerialNoBadge,
+    html[data-color-mode="dark"] #serialNoDisplay {
+      background: #0f172a !important;
+      color: #93c5fd !important;
+      border-color: #3b82f6 !important;
+    }
+
+    html[data-color-mode="dark"] #roleFrozenBanner {
+      background: var(--warn-bg) !important;
+      border-color: var(--warn-border) !important;
+    }
+
+    html[data-color-mode="dark"] #roleEventEndsTitle {
+      color: #fde68a !important;
+    }
+
+    html[data-color-mode="dark"] #checkInDeskLinkBar {
+      background: #0f172a !important;
     }
   </style>
 </head>
 <body>
   <div id="mainContainer" class="container">
+    <div class="portal-util-bar">
+      <button type="button" id="themeToggleBtn" class="theme-mode-btn" aria-label="Toggle Light or Dark Mode">
+        <svg id="themeToggleIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeToggleLabel">Dark Mode</span>
+      </button>
+    </div>
+
     <main class="card">
-      <!-- Static Portal Header ("PDs' Event Invitation and Registration Portal"); event details shown ONLY on Participant Registration -->
+      <!-- Static Portal Header ("PDs' Event Invitation and Registration Portal"); event details, logo & theme shown ONLY on Participant Registration -->
       <header
         id="eventHeaderEl"
         class="event-header"
@@ -1773,6 +2831,8 @@
         data-date=""
         data-time=""
         data-place=""
+        data-logo=""
+        data-theme=""
         data-frozen=""
         data-event-id=""
         data-requested-event=""
@@ -1786,8 +2846,15 @@
           <span id="eventStatusDot" class="event-badge-dot"></span>
           <span id="eventStatusBadgeText">Participant Registration</span>
         </div>
-        <h1 id="eventTitleHeading" class="event-title">PDs' Event Invitation and Registration Portal</h1>
-        <p id="eventSubtitleHeading" class="event-subtitle" style="display: none;"></p>
+        <div class="event-header-brand">
+          <div id="eventLogoWrap" class="event-logo-wrap" style="display: none;">
+            <img id="eventLogoImg" class="event-logo-img" alt="Event Logo" />
+          </div>
+          <div style="min-width: 0; flex: 1;">
+            <h1 id="eventTitleHeading" class="event-title">PDs' Event Invitation and Registration Portal</h1>
+            <p id="eventSubtitleHeading" class="event-subtitle" style="display: none;"></p>
+          </div>
+        </div>
         <div id="eventMetaBar" class="event-meta-list" style="display: none;"></div>
       </header>
 
@@ -2093,6 +3160,7 @@
                 <div class="share-kit-actions">
                   <button type="button" id="kitSavePosterBtn" class="btn btn-primary btn-sm">Save QR Poster (PNG)</button>
                   <button type="button" id="kitSaveQrOnlyBtn" class="btn btn-secondary btn-sm">Save QR Image (PNG)</button>
+                  <button type="button" id="kitShareWaBtn" class="btn btn-whatsapp btn-sm">Share on WhatsApp</button>
                   <button type="button" id="kitSaveLinkTxtBtn" class="btn btn-secondary btn-sm">Save Link (.txt)</button>
                   <button type="button" id="kitSaveBackendBtn" class="btn btn-neutral btn-sm">
                     <span class="spinner" aria-hidden="true"></span>
@@ -2395,6 +3463,10 @@
                   </div>
                 </div>
 
+                <div class="ticket-perforation" aria-hidden="true">
+                  <div class="ticket-perf-line"></div>
+                </div>
+
                 <div class="qr-wrapper">
                   <canvas id="qrCanvas" width="210" height="210" aria-label="Unique registration QR code"></canvas>
                   <span class="qr-caption">Scan at Event Entry Desk</span>
@@ -2406,7 +3478,18 @@
 
             <div class="pass-actions">
               <button type="button" id="downloadPassBtn" class="btn btn-primary">Save Pass Image (PNG)</button>
-              <button type="button" id="resetBtn" class="btn btn-secondary">Register Another Participant</button>
+              <button type="button" id="addCalendarBtn" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Add to Calendar (.ics)</span>
+              </button>
+              <button type="button" id="sharePassWaBtn" class="btn btn-whatsapp">Share on WhatsApp</button>
+              <button type="button" id="sharePassNativeBtn" class="btn btn-neutral" style="display: none;">Share Pass</button>
+              <button type="button" id="resetBtn" class="btn btn-neutral">Register Another Participant</button>
             </div>
           </div>
         </section>
@@ -2446,6 +3529,7 @@
               <div class="share-kit-actions">
                 <button type="button" id="dashSaveQrPosterBtn" class="btn btn-primary btn-sm">Save QR Poster (PNG)</button>
                 <button type="button" id="dashSaveQrOnlyBtn" class="btn btn-secondary btn-sm">Save QR Image (PNG)</button>
+                <button type="button" id="dashShareWaBtn" class="btn btn-whatsapp btn-sm">Share on WhatsApp</button>
                 <button type="button" id="dashSaveLinkTxtBtn" class="btn btn-secondary btn-sm">Save Link (.txt)</button>
                 <a id="dashOpenPartLink" href="#" target="_blank" rel="noopener" class="btn btn-neutral btn-sm">Open Event Page &#8599;</a>
               </div>
@@ -2543,6 +3627,50 @@
                   <input type="text" id="editEventPlace" placeholder="e.g., Main Auditorium, City Convention Center" />
                 </div>
               </div>
+              <div class="field">
+                <span class="field-label">Event Logo <span style="font-weight: 500; color: var(--text-muted);">(displays on the Event Name header only)</span></span>
+                <div class="logo-upload-box">
+                  <div class="logo-preview-thumb">
+                    <img id="editEventLogoPreview" alt="Event Logo Preview" style="display: none;" />
+                    <span id="editEventLogoEmpty" class="logo-preview-empty">No Logo</span>
+                  </div>
+                  <div style="flex: 1; min-width: 180px;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                      <label id="editEventLogoLabel" for="editEventLogoInput" class="btn btn-secondary btn-sm" style="cursor: pointer;">Upload Event Logo</label>
+                      <input type="file" id="editEventLogoInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;" />
+                      <button type="button" id="removeEventLogoBtn" class="btn btn-neutral btn-sm" style="display: none;">Remove Logo</button>
+                    </div>
+                    <div id="editEventLogoStatus" style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
+                      PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header only.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field-label">Event Header Color Theme <span style="font-weight: 500; color: var(--text-muted);">(applies to the Event Name header, QR Poster &amp; Pass PNGs only)</span></span>
+                <div id="editEventThemeGrid" class="theme-swatch-grid" role="radiogroup" aria-label="Event header color theme">
+                  <button type="button" class="theme-swatch-btn active" data-theme-pick="navy" aria-checked="true">
+                    <span class="theme-swatch-dot" style="background: linear-gradient(135deg, #0f2557, #2251b3);"></span>
+                    <span>Royal Navy</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme-pick="emerald" aria-checked="false">
+                    <span class="theme-swatch-dot" style="background: linear-gradient(135deg, #064e3b, #059669);"></span>
+                    <span>Emerald Forest</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme-pick="burgundy" aria-checked="false">
+                    <span class="theme-swatch-dot" style="background: linear-gradient(135deg, #4c0519, #be123c);"></span>
+                    <span>Royal Burgundy</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme-pick="teal" aria-checked="false">
+                    <span class="theme-swatch-dot" style="background: linear-gradient(135deg, #134e4a, #0d9488);"></span>
+                    <span>Ocean Teal</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme-pick="amber" aria-checked="false">
+                    <span class="theme-swatch-dot" style="background: linear-gradient(135deg, #78350f, #d97706);"></span>
+                    <span>Sunset Amber</span>
+                  </button>
+                </div>
+              </div>
               <div id="saveSettingsWrap">
                 <button type="submit" id="saveSettingsBtn" class="btn btn-primary btn-sm">
                   <span class="spinner" aria-hidden="true"></span>
@@ -2614,6 +3742,21 @@
           <div class="org-section" style="margin-bottom: 0;">
             <div class="org-section-title">Registered Participants</div>
             <div class="org-section-sub">Live data synced directly from your Event Registrations Google Sheet.</div>
+
+            <div id="attendeeFilterPills" class="filter-pills" role="group" aria-label="Quick filter participants by check-in status">
+              <button type="button" class="filter-pill active" data-status-pill="all">
+                <span>All</span>
+                <span id="pillCountAll" class="filter-pill-count">0</span>
+              </button>
+              <button type="button" class="filter-pill" data-status-pill="Checked In">
+                <span>Checked In</span>
+                <span id="pillCountChecked" class="filter-pill-count">0</span>
+              </button>
+              <button type="button" class="filter-pill" data-status-pill="Registered">
+                <span>Pending Check-In</span>
+                <span id="pillCountPending" class="filter-pill-count">0</span>
+              </button>
+            </div>
 
             <div class="table-controls">
               <input type="text" id="searchAttendees" placeholder="Search by Ack No or any participant field..." />
@@ -2689,6 +3832,34 @@
               <div class="stat-label">Pending Check-In</div>
               <div id="cidStatPending" class="stat-value blue">0</div>
             </div>
+          </div>
+
+          <!-- Live Attendance Progress Ring & Scan Feedback Control -->
+          <div class="checkin-progress-card">
+            <div class="checkin-progress-left">
+              <div class="progress-ring-wrap" aria-hidden="true">
+                <svg class="progress-ring-svg" viewBox="0 0 58 58">
+                  <circle class="progress-ring-bg" cx="29" cy="29" r="24"></circle>
+                  <circle id="cidProgressCircle" class="progress-ring-fg" cx="29" cy="29" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+                </svg>
+                <span id="cidProgressPct" class="progress-ring-pct">0%</span>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 13.5px; font-weight: 700; color: var(--text);">Live Attendance Progress</div>
+                <div id="cidProgressSummary" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">0 of 0 participants checked in</div>
+                <div class="progress-bar-track" aria-hidden="true">
+                  <div id="cidProgressBarFill" class="progress-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+            <button type="button" id="cidSoundToggleBtn" class="btn btn-neutral btn-sm" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span id="cidSoundToggleLabel">Scan Sound: On</span>
+            </button>
           </div>
 
           <!-- Dedicated QR Code Camera Scanner & Acknowledgement Number Verification -->
@@ -3005,6 +4176,8 @@
       <div style="margin-top:4px;font-size:11px;opacity:0.85;">All the Rights are Reserved with Prashant Deshmukh</div>
     </footer>
   </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script>
 /**
@@ -3524,6 +4697,13 @@
     return matched;
   }
 
+  const ALLOWED_EVENT_THEMES = ['navy', 'emerald', 'burgundy', 'teal', 'amber'];
+
+  function sanitizeEventTheme(rawTheme) {
+    const clean = String(rawTheme || '').trim().toLowerCase();
+    return ALLOWED_EVENT_THEMES.includes(clean) ? clean : 'navy';
+  }
+
   function recToSettings(rec) {
     if (!rec) {
       return {
@@ -3532,7 +4712,9 @@
         organizerName: CONFIG.ORGANIZER_NAME,
         eventDate: CONFIG.EVENT_DATE,
         eventTime: CONFIG.EVENT_TIME,
-        eventPlace: CONFIG.EVENT_PLACE
+        eventPlace: CONFIG.EVENT_PLACE,
+        eventLogo: '',
+        eventTheme: 'navy'
       };
     }
     return {
@@ -3541,7 +4723,9 @@
       organizerName: rec.organizerName || CONFIG.ORGANIZER_NAME,
       eventDate: rec.eventDate || '',
       eventTime: rec.eventTime || '',
-      eventPlace: rec.eventPlace || ''
+      eventPlace: rec.eventPlace || '',
+      eventLogo: rec.eventLogo || '',
+      eventTheme: sanitizeEventTheme(rec.eventTheme)
     };
   }
 
@@ -3584,6 +4768,8 @@
           eventDate: o.eventDate,
           eventTime: o.eventTime,
           eventPlace: o.eventPlace,
+          eventLogo: o.eventLogo || '',
+          eventTheme: sanitizeEventTheme(o.eventTheme),
           status: o.status,
           isFrozen: isEventElapsed(o.eventDate),
           totalParticipants: evRows.length,
@@ -3735,6 +4921,16 @@
     rec.eventDate = eventDate;
     rec.eventTime = String(input.eventTime || '').trim();
     rec.eventPlace = String(input.eventPlace || '').trim();
+    if (Object.prototype.hasOwnProperty.call(input, 'eventLogo')) {
+      const rawLogo = String(input.eventLogo || '').trim();
+      if (rawLogo && !/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(rawLogo) && !/^https:\/\/[^\s"'<>]+$/i.test(rawLogo)) {
+        throw new Error('Unsupported event logo format.');
+      }
+      rec.eventLogo = rawLogo;
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'eventTheme')) {
+      rec.eventTheme = sanitizeEventTheme(input.eventTheme);
+    }
     rec.status = isEventElapsed(eventDate) ? 'Concluded' : 'Active';
     rec.lastUpdated = nowFormatted();
     rec.participantLink = buildShareUrl(getBaseUrl(), rec.eventId, rec);
@@ -3976,6 +5172,8 @@
           eventDate,
           eventTime: String(input.eventTime || '').trim(),
           eventPlace: String(input.eventPlace || '').trim(),
+          eventLogo: '',
+          eventTheme: sanitizeEventTheme(input.eventTheme),
           status: isEventElapsed(eventDate) ? 'Concluded' : 'Active',
           lastUpdated: now,
           fields: cloneDefaultFields(),
@@ -4402,6 +5600,8 @@
       hdr.dataset.date = settings.eventDate;
       hdr.dataset.time = settings.eventTime;
       hdr.dataset.place = settings.eventPlace;
+      hdr.dataset.logo = settings.eventLogo || '';
+      hdr.dataset.theme = settings.eventTheme || 'navy';
       hdr.dataset.frozen = frozen ? 'true' : 'false';
       hdr.dataset.eventId = activeEventId;
       hdr.dataset.requestedEvent = requestedEventId;
@@ -4417,21 +5617,60 @@
     }
     wireAdminApiConnectCard(liveApiUrl);
 
+    const BOOTSTRAP_CACHE_PREFIX = 'pds_portal_bs_v1_';
+    const bsCacheKey = BOOTSTRAP_CACHE_PREFIX + (requestedEventId || 'default').toLowerCase();
+
+    if (liveApiUrl && requestedEventId) {
+      // Stale-while-revalidate: immediately paint last cached live event details in 0ms while refreshing live from Sheets
+      try {
+        const cachedRaw = localStorage.getItem(bsCacheKey);
+        if (cachedRaw) {
+          const cachedObj = JSON.parse(cachedRaw);
+          if (cachedObj && cachedObj.data && cachedObj.data.ok && hdr) {
+            const d = cachedObj.data;
+            const s = d.settings || {};
+            if (s.eventName) hdr.dataset.eventName = s.eventName;
+            if (s.eventSubtitle != null) hdr.dataset.eventSubtitle = s.eventSubtitle;
+            if (s.organizerName) hdr.dataset.organizer = s.organizerName;
+            if (s.eventDate != null) hdr.dataset.date = s.eventDate;
+            if (s.eventTime != null) hdr.dataset.time = s.eventTime;
+            if (s.eventPlace != null) hdr.dataset.place = s.eventPlace;
+            if (s.eventLogo != null) hdr.dataset.logo = s.eventLogo;
+            if (s.eventTheme != null) hdr.dataset.theme = s.eventTheme;
+            if (typeof d.isFrozen === 'boolean') hdr.dataset.frozen = d.isFrozen ? 'true' : 'false';
+            if (d.activeEventId) hdr.dataset.eventId = d.activeEventId;
+            if (Array.isArray(d.fields) && d.fields.length) hdr.dataset.fields = JSON.stringify(d.fields);
+            if (d.nextSerialNumber != null) hdr.dataset.nextSerial = String(d.nextSerialNumber);
+          }
+        }
+      } catch (_) {}
+    }
+
     if (liveApiUrl && typeof fetch === 'function') {
-      setTimeout(function () {
-        invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
-          .then(function (data) {
-            if (typeof window.__syncLiveBootstrap === 'function') {
-              window.__syncLiveBootstrap(data);
-            }
-          })
-          .catch(function () {});
-      }, 0);
+      if (requestedEventId) {
+        setTimeout(function () {
+          invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
+            .then(function (data) {
+              try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+              if (typeof window.__syncLiveBootstrap === 'function') {
+                window.__syncLiveBootstrap(data);
+              }
+            })
+            .catch(function () {});
+        }, 0);
+      } else {
+        // Root Welcome page: silently pre-warm Apps Script container so User/Admin login responds faster without unnecessary Sheet reads
+        setTimeout(function () {
+          fetch(liveApiUrl + '?api=ping', { method: 'GET', mode: 'cors', redirect: 'follow' }).catch(function () {});
+        }, 250);
+      }
     }
   }
 
   function invokeLiveAppsScript(apiUrl, fnName, args) {
-    return fetch(apiUrl, {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+    const opts = {
       method: 'POST',
       mode: 'cors',
       redirect: 'follow',
@@ -4441,8 +5680,12 @@
         args: Array.isArray(args) ? args : [],
         originUrl: getBaseUrl()
       })
-    })
+    };
+    if (controller) opts.signal = controller.signal;
+
+    return fetch(apiUrl, opts)
       .then(function (resp) {
+        if (timeoutId) clearTimeout(timeoutId);
         if (!resp.ok) {
           throw new Error('Google Sheets API returned HTTP ' + resp.status);
         }
@@ -4459,6 +5702,13 @@
           return parsed.result;
         }
         throw new Error((parsed && parsed.error) || 'Google Sheets backend error.');
+      })
+      .catch(function (err) {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (err && err.name === 'AbortError') {
+          throw new Error('Request timed out on slow connection. Please try again.');
+        }
+        throw err;
       });
   }
 
@@ -4875,11 +6125,158 @@
     const mainContainer = document.getElementById('mainContainer');
     const eventHeaderEl = document.getElementById('eventHeaderEl');
     const eventBadgeWrap = document.getElementById('eventBadgeWrap');
+    const eventLogoWrap = document.getElementById('eventLogoWrap');
+    const eventLogoImg = document.getElementById('eventLogoImg');
     const eventTitleHeading = document.getElementById('eventTitleHeading');
     const eventSubtitleHeading = document.getElementById('eventSubtitleHeading');
     const eventMetaBar = document.getElementById('eventMetaBar');
     const STATIC_PORTAL_HEADER_TITLE = "PDs' Event Invitation and Registration Portal";
     let currentViewId = 'viewPortalGate';
+
+    const EVENT_THEMES = {
+      navy: {
+        label: 'Royal Navy',
+        start: '#0f2557',
+        mid: '#1a3b82',
+        end: '#2251b3',
+        accent: '#1d4ed8',
+        soft: '#eff6ff',
+        border: '#93c5fd',
+        badge: '#bfdbfe',
+        sub: '#e0e7ff'
+      },
+      emerald: {
+        label: 'Emerald Forest',
+        start: '#064e3b',
+        mid: '#047857',
+        end: '#059669',
+        accent: '#047857',
+        soft: '#ecfdf5',
+        border: '#6ee7b7',
+        badge: '#a7f3d0',
+        sub: '#d1fae5'
+      },
+      burgundy: {
+        label: 'Royal Burgundy',
+        start: '#4c0519',
+        mid: '#881337',
+        end: '#be123c',
+        accent: '#9f1239',
+        soft: '#fff1f2',
+        border: '#fda4af',
+        badge: '#fecdd3',
+        sub: '#ffe4e6'
+      },
+      teal: {
+        label: 'Ocean Teal',
+        start: '#134e4a',
+        mid: '#0f766e',
+        end: '#0d9488',
+        accent: '#0f766e',
+        soft: '#f0fdfa',
+        border: '#5eead4',
+        badge: '#99f6e4',
+        sub: '#ccfbf1'
+      },
+      amber: {
+        label: 'Sunset Amber',
+        start: '#78350f',
+        mid: '#b45309',
+        end: '#d97706',
+        accent: '#b45309',
+        soft: '#fffbeb',
+        border: '#fcd34d',
+        badge: '#fde68a',
+        sub: '#fef3c7'
+      }
+    };
+
+    function getEventThemeConfig(themeKey) {
+      const k = String(themeKey || '').trim().toLowerCase();
+      return EVENT_THEMES[k] || EVENT_THEMES.navy;
+    }
+
+    function readRawLogoAttr() {
+      const raw = (eventHeaderEl.getAttribute('data-logo') || '').trim();
+      if (!raw || raw.indexOf('<' + '?=') !== -1) return '';
+      return raw;
+    }
+
+    function readRawThemeAttr() {
+      const raw = (eventHeaderEl.getAttribute('data-theme') || '').trim().toLowerCase();
+      if (!raw || raw.indexOf('<' + '?=') !== -1) return 'navy';
+      return EVENT_THEMES[raw] ? raw : 'navy';
+    }
+
+    /* Floating Toast Notification System */
+    function showToast(message, kind) {
+      const container = document.getElementById('toastContainer');
+      if (!container || !message) return;
+      const el = document.createElement('div');
+      el.className = 'toast' + (kind ? ' ' + kind : '');
+      el.setAttribute('role', 'status');
+      el.textContent = String(message);
+      container.appendChild(el);
+      while (container.children.length > 3) {
+        container.removeChild(container.firstChild);
+      }
+      setTimeout(function () {
+        el.classList.add('leaving');
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 200);
+      }, 2800);
+    }
+
+    /* Skeleton Shimmer Loader for Async Tables */
+    function renderTableSkeleton(tbodyEl, colCount, rowCount) {
+      if (!tbodyEl) return;
+      const cols = Math.max(1, colCount || 6);
+      const rows = Math.max(1, rowCount || 3);
+      let html = '';
+      for (let r = 0; r < rows; r++) {
+        html += '<tr>';
+        for (let c = 0; c < cols; c++) {
+          const w = c === 0 ? 52 : (c === cols - 1 ? 86 : (55 + ((r * 17 + c * 23) % 35)));
+          html += '<td><span class="skeleton-bar" style="width:' + w + '%;"></span></td>';
+        }
+        html += '</tr>';
+      }
+      tbodyEl.innerHTML = html;
+    }
+
+    /* Light & Dark Mode Controller */
+    const COLOR_MODE_KEY = 'pds_portal_color_mode';
+    function applyColorMode(mode, notify) {
+      const isDark = mode === 'dark';
+      document.documentElement.setAttribute('data-color-mode', isDark ? 'dark' : 'light');
+      const lbl = document.getElementById('themeToggleLabel');
+      const ico = document.getElementById('themeToggleIcon');
+      if (lbl) lbl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      if (ico) {
+        ico.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+      try { localStorage.setItem(COLOR_MODE_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
+      if (notify) showToast(isDark ? 'Switched to Dark Mode' : 'Switched to Light Mode', 'info');
+    }
+
+    (function initColorMode() {
+      let saved = 'light';
+      try {
+        const stored = localStorage.getItem(COLOR_MODE_KEY);
+        if (stored === 'dark' || stored === 'light') saved = stored;
+      } catch (_) {}
+      applyColorMode(saved, false);
+      const toggleBtn = document.getElementById('themeToggleBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const cur = document.documentElement.getAttribute('data-color-mode') === 'dark' ? 'dark' : 'light';
+          applyColorMode(cur === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+    })();
 
     let currentEventSettings = {
       eventName: (eventHeaderEl.getAttribute('data-event-name') || '').trim(),
@@ -4887,8 +6284,56 @@
       organizerName: (eventHeaderEl.getAttribute('data-organizer') || '').trim(),
       eventDate: (eventHeaderEl.getAttribute('data-date') || '').trim(),
       eventTime: (eventHeaderEl.getAttribute('data-time') || '').trim(),
-      eventPlace: (eventHeaderEl.getAttribute('data-place') || '').trim()
+      eventPlace: (eventHeaderEl.getAttribute('data-place') || '').trim(),
+      eventLogo: readRawLogoAttr(),
+      eventTheme: readRawThemeAttr()
     };
+    let pendingEventLogo = currentEventSettings.eventLogo || '';
+    let pendingEventTheme = currentEventSettings.eventTheme || 'navy';
+
+    function syncOrganizerThemePicker(themeKey) {
+      const clean = EVENT_THEMES[String(themeKey || '').toLowerCase()] ? String(themeKey).toLowerCase() : 'navy';
+      pendingEventTheme = clean;
+      document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+        const active = btn.getAttribute('data-theme-pick') === clean;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (isEventFrozen) return;
+        const picked = btn.getAttribute('data-theme-pick');
+        syncOrganizerThemePicker(picked);
+      });
+    });
+
+    function syncOrganizerLogoPreview(logoUrl, statusMsg) {
+      pendingEventLogo = String(logoUrl || '').trim();
+      const prevImg = document.getElementById('editEventLogoPreview');
+      const emptyEl = document.getElementById('editEventLogoEmpty');
+      const remBtn = document.getElementById('removeEventLogoBtn');
+      const stEl = document.getElementById('editEventLogoStatus');
+      if (prevImg && emptyEl) {
+        if (pendingEventLogo) {
+          prevImg.src = pendingEventLogo;
+          prevImg.style.display = 'block';
+          emptyEl.style.display = 'none';
+          if (remBtn) remBtn.style.display = isEventFrozen ? 'none' : 'inline-flex';
+        } else {
+          prevImg.removeAttribute('src');
+          prevImg.style.display = 'none';
+          emptyEl.style.display = 'block';
+          if (remBtn) remBtn.style.display = 'none';
+        }
+      }
+      if (stEl) {
+        stEl.textContent = statusMsg || (pendingEventLogo
+          ? 'Event logo ready — click "Save Event Header Settings" to apply on the Event Name header.'
+          : 'PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header only.');
+      }
+    }
 
     function formatEventDateDisplay(isoDate) {
       const s = String(isoDate || '').trim();
@@ -4899,10 +6344,19 @@
       return dt.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
+    const META_SVGS = {
+      Organizer: '<svg class="event-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
+      Date: '<svg class="event-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+      Time: '<svg class="event-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+      Place: '<svg class="event-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>'
+    };
+
     function syncHeaderForCurrentView() {
       const isParticipantView = currentViewId === 'viewParticipant';
       if (!isParticipantView) {
+        eventHeaderEl.style.background = '';
         if (eventBadgeWrap) eventBadgeWrap.style.display = 'none';
+        if (eventLogoWrap) eventLogoWrap.style.display = 'none';
         eventTitleHeading.textContent = STATIC_PORTAL_HEADER_TITLE;
         eventSubtitleHeading.textContent = '';
         eventSubtitleHeading.style.display = 'none';
@@ -4912,7 +6366,19 @@
         return;
       }
 
+      const theme = getEventThemeConfig(currentEventSettings.eventTheme);
+      eventHeaderEl.style.background = 'linear-gradient(135deg, ' + theme.start + ' 0%, ' + theme.mid + ' 52%, ' + theme.end + ' 100%)';
+
       if (eventBadgeWrap) eventBadgeWrap.style.display = 'inline-flex';
+      if (eventLogoWrap && eventLogoImg) {
+        if (currentEventSettings.eventLogo) {
+          eventLogoImg.src = currentEventSettings.eventLogo;
+          eventLogoWrap.style.display = 'flex';
+        } else {
+          eventLogoImg.removeAttribute('src');
+          eventLogoWrap.style.display = 'none';
+        }
+      }
       const statusDot = document.getElementById('eventStatusDot');
       const statusText = document.getElementById('eventStatusBadgeText');
       if (statusDot) statusDot.style.background = isEventFrozen ? '#fbbf24' : '#4ade80';
@@ -4938,20 +6404,28 @@
       }
 
       eventMetaBar.innerHTML = items.map(function (it) {
-        return '<span class="event-meta-item"><span class="event-meta-label">' + escapeHtml(it[0]) + ':</span> ' + escapeHtml(it[1]) + '</span>';
+        const iconHtml = META_SVGS[it[0]] || '';
+        return '<span class="event-meta-item">' + iconHtml + '<span class="event-meta-label">' + escapeHtml(it[0]) + ':</span> ' + escapeHtml(it[1]) + '</span>';
       }).join('');
       eventMetaBar.style.display = items.length ? 'flex' : 'none';
     }
 
     function applyEventHeaderSettings(settings) {
       if (!settings) return;
+      const incomingTheme = Object.prototype.hasOwnProperty.call(settings, 'eventTheme')
+        ? String(settings.eventTheme || '').trim().toLowerCase()
+        : (currentEventSettings.eventTheme || 'navy');
       currentEventSettings = {
         eventName: String(settings.eventName || '').trim(),
         eventSubtitle: String(settings.eventSubtitle || '').trim(),
         organizerName: String(settings.organizerName || '').trim(),
         eventDate: String(settings.eventDate || '').trim(),
         eventTime: String(settings.eventTime || '').trim(),
-        eventPlace: String(settings.eventPlace || '').trim()
+        eventPlace: String(settings.eventPlace || '').trim(),
+        eventLogo: Object.prototype.hasOwnProperty.call(settings, 'eventLogo')
+          ? String(settings.eventLogo || '').trim()
+          : (currentEventSettings.eventLogo || ''),
+        eventTheme: EVENT_THEMES[incomingTheme] ? incomingTheme : 'navy'
       };
 
       syncHeaderForCurrentView();
@@ -4976,6 +6450,13 @@
         document.getElementById('editEventDate').value = currentEventSettings.eventDate;
         document.getElementById('editEventTime').value = currentEventSettings.eventTime;
         document.getElementById('editEventPlace').value = currentEventSettings.eventPlace;
+        syncOrganizerLogoPreview(
+          currentEventSettings.eventLogo,
+          currentEventSettings.eventLogo
+            ? 'Current event logo saved (displays on the Event Name header only).'
+            : 'No logo uploaded yet. Upload a PNG, JPG, WebP, or GIF to show beside the Event Name header.'
+        );
+        syncOrganizerThemePicker(currentEventSettings.eventTheme);
       }
     }
 
@@ -5085,11 +6566,18 @@
       document.getElementById('settingsLockedPill').classList.toggle('visible', isEventFrozen);
       document.getElementById('settingsSub').textContent = isEventFrozen
         ? 'Event Header Settings are automatically frozen in read-only mode because the Date of Event has elapsed.'
-        : 'Edit the Event Name, Header Subtitle, Organizer Name, Date, Time, and Place of Event. Changes update live across the header and participant passes.';
-      ['editEventName', 'editEventSubtitle', 'editOrganizerName', 'editEventDate', 'editEventTime', 'editEventPlace'].forEach(function (id) {
+        : 'Edit the Event Name, Header Subtitle, Organizer Name, Date, Time, Place, Event Logo, and Color Theme. Changes update live across the Event Name header and passes.';
+      ['editEventName', 'editEventSubtitle', 'editOrganizerName', 'editEventDate', 'editEventTime', 'editEventPlace', 'editEventLogoInput'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.disabled = isEventFrozen;
       });
+      document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+        btn.disabled = isEventFrozen;
+      });
+      const logoLbl = document.getElementById('editEventLogoLabel');
+      const remLogoBtn = document.getElementById('removeEventLogoBtn');
+      if (logoLbl) logoLbl.style.display = isEventFrozen ? 'none' : 'inline-flex';
+      if (remLogoBtn) remLogoBtn.style.display = (!isEventFrozen && pendingEventLogo) ? 'inline-flex' : 'none';
       document.getElementById('saveSettingsWrap').style.display = isEventFrozen ? 'none' : 'block';
 
       // Dynamic Form Fields Manager lock
@@ -5168,6 +6656,7 @@
       const dtLine = [formatEventDateDisplay(e.eventDate || currentEventSettings.eventDate), e.eventTime || currentEventSettings.eventTime].filter(Boolean).join('  •  ');
       const place = String(e.eventPlace || currentEventSettings.eventPlace || '');
       const url = buildDirectParticipantUrl(eid, shareUrl);
+      const theme = getEventThemeConfig(e.eventTheme || currentEventSettings.eventTheme);
 
       const qrTmp = document.createElement('canvas');
       if (sourceQrCanvas && sourceQrCanvas.width > 0) {
@@ -5186,36 +6675,40 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = '#1e3a8a';
+      const grad = ctx.createLinearGradient(0, 0, w, 190);
+      grad.addColorStop(0, theme.start);
+      grad.addColorStop(0.55, theme.mid);
+      grad.addColorStop(1, theme.end);
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, 190);
-      ctx.fillStyle = '#bfdbfe';
+      ctx.fillStyle = theme.badge;
       ctx.font = 'bold 14px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('OFFICIAL EVENT INVITATION QR  •  ' + eid, w / 2, 42);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 28px sans-serif';
       ctx.fillText(title.slice(0, 40), w / 2, 86);
-      ctx.fillStyle = '#e0e7ff';
+      ctx.fillStyle = theme.sub;
       ctx.font = '15px sans-serif';
       if (dtLine) ctx.fillText(dtLine.slice(0, 64), w / 2, 124);
       const venueLine = [place, org ? ('Hosted by ' + org) : ''].filter(Boolean).join('  •  ');
       if (venueLine) ctx.fillText(venueLine.slice(0, 68), w / 2, 154);
 
-      ctx.fillStyle = '#eff6ff';
+      ctx.fillStyle = theme.soft;
       ctx.fillRect(140, 224, w - 280, 460);
-      ctx.strokeStyle = '#93c5fd';
+      ctx.strokeStyle = theme.border;
       ctx.lineWidth = 2;
       ctx.strokeRect(140, 224, w - 280, 460);
 
       ctx.drawImage(qrTmp, (w - 360) / 2, 252, 360, 360);
-      ctx.fillStyle = '#1e3a8a';
+      ctx.fillStyle = theme.start;
       ctx.font = 'bold 18px sans-serif';
       ctx.fillText('SCAN QR CODE TO OPEN EVENT', w / 2, 650);
 
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 14px sans-serif';
       ctx.fillText('Event Portal Link (1. Participant / 2. Organizer — ' + eid + ' Only):', w / 2, 728);
-      ctx.fillStyle = '#1d4ed8';
+      ctx.fillStyle = theme.accent;
       ctx.font = '13px monospace';
       const chunks = [];
       for (let i = 0; i < url.length; i += 62) {
@@ -5234,6 +6727,120 @@
       a.download = eid + '-event-qr-poster.png';
       a.href = out.toDataURL('image/png');
       a.click();
+      showToast('QR Poster PNG saved (' + eid + ')', 'success');
+    }
+
+    function shareEventOnWhatsApp(ev, shareUrl) {
+      const e = ev || {};
+      const eid = e.eventId || activeEventId || 'EVT-001';
+      const title = String(e.eventName || currentEventSettings.eventName || 'Event Invitation');
+      const org = String(e.organizerName || currentEventSettings.organizerName || '');
+      const dateStr = formatEventDateDisplay(e.eventDate || currentEventSettings.eventDate);
+      const timeStr = String(e.eventTime || currentEventSettings.eventTime || '');
+      const place = String(e.eventPlace || currentEventSettings.eventPlace || '');
+      const url = buildDirectParticipantUrl(eid, shareUrl);
+      const lines = [
+        '*' + title + '*',
+        org ? ('Organizer: ' + org) : '',
+        dateStr ? ('Date: ' + dateStr + (timeStr ? (' • ' + timeStr) : '')) : (timeStr ? ('Time: ' + timeStr) : ''),
+        place ? ('Venue: ' + place) : '',
+        '',
+        'Register or open the Event Portal here:',
+        url
+      ].filter(function (v, idx, arr) { return v !== '' || (idx > 0 && arr[idx - 1] !== ''); });
+      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(waUrl, '_blank', 'noopener');
+      showToast('Opening WhatsApp share...', 'info');
+    }
+
+    function parseTimeParts(timeStr) {
+      const s = String(timeStr || '').trim();
+      const m = s.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+      if (!m) return null;
+      let hr = parseInt(m[1], 10);
+      const min = m[2] ? parseInt(m[2], 10) : 0;
+      const mer = (m[3] || '').toUpperCase();
+      if (mer === 'PM' && hr < 12) hr += 12;
+      if (mer === 'AM' && hr === 12) hr = 0;
+      if (hr < 0 || hr > 23 || min < 0 || min > 59) return null;
+      return { hr: hr, min: min };
+    }
+
+    function downloadEventIcsFile(passState) {
+      if (!passState) return;
+      const ev = passState.settings || currentEventSettings || {};
+      const title = String(ev.eventName || passState.eventName || 'Registered Event');
+      const isoDate = String(ev.eventDate || '').trim();
+      const dateMatch = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const pad2 = function (n) { return String(n).padStart(2, '0'); };
+      const icsEsc = function (s) {
+        return String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
+      };
+
+      const now = new Date();
+      const dtStamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' +
+        pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
+
+      let dtStartLine = '';
+      let dtEndLine = '';
+      if (dateMatch) {
+        const y = Number(dateMatch[1]), mo = Number(dateMatch[2]), d = Number(dateMatch[3]);
+        const ymd = dateMatch[1] + dateMatch[2] + dateMatch[3];
+        const parts = String(ev.eventTime || '').split(/[-–—to]+/i);
+        const startT = parseTimeParts(parts[0]);
+        const endT = parts.length > 1 ? parseTimeParts(parts[1]) : null;
+        if (startT) {
+          dtStartLine = 'DTSTART:' + ymd + 'T' + pad2(startT.hr) + pad2(startT.min) + '00';
+          const endH = endT ? endT.hr : Math.min(23, startT.hr + 2);
+          const endM = endT ? endT.min : startT.min;
+          dtEndLine = 'DTEND:' + ymd + 'T' + pad2(endH) + pad2(endM) + '00';
+        } else {
+          const nextDay = new Date(y, mo - 1, d + 1);
+          const nextYmd = nextDay.getFullYear() + pad2(nextDay.getMonth() + 1) + pad2(nextDay.getDate());
+          dtStartLine = 'DTSTART;VALUE=DATE:' + ymd;
+          dtEndLine = 'DTEND;VALUE=DATE:' + nextYmd;
+        }
+      } else {
+        const todayYmd = now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
+        dtStartLine = 'DTSTART;VALUE=DATE:' + todayYmd;
+        dtEndLine = 'DTEND;VALUE=DATE:' + todayYmd;
+      }
+
+      const desc = [
+        'Official Registration Confirmed',
+        'Serial No.: #' + (passState.serialNo || 1),
+        'Acknowledgement No.: ' + (passState.ackNo || ''),
+        ev.organizerName ? ('Organizer: ' + ev.organizerName) : '',
+        'Present your QR pass & Acknowledgement Number at the check-in desk.'
+      ].filter(Boolean).join('\n');
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//PDs Event Registration Portal//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:' + (passState.ackNo || ('evt-' + Date.now())) + '@pds-event-portal',
+        'DTSTAMP:' + dtStamp,
+        dtStartLine,
+        dtEndLine,
+        'SUMMARY:' + icsEsc(title),
+        ev.eventPlace ? ('LOCATION:' + icsEsc(ev.eventPlace)) : '',
+        'DESCRIPTION:' + icsEsc(desc),
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(Boolean);
+
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = (passState.ackNo || 'event') + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 5000);
+      showToast('Calendar invite (.ics) downloaded!', 'success');
     }
 
     function downloadEventLinkTxt(ev, shareUrl) {
@@ -5632,11 +7239,13 @@
         navigator.clipboard.writeText(url).then(function () {
           const b = document.getElementById('kitCopyLinkBtn');
           b.textContent = 'Copied!';
+          showToast('Event invitation link copied!', 'success');
           setTimeout(function () { b.textContent = 'Copy Link'; }, 1600);
         });
       } else {
         eventShareKitUrlInput.select();
         document.execCommand('copy');
+        showToast('Event invitation link copied!', 'success');
       }
     });
 
@@ -5650,12 +7259,19 @@
       if (!currentShareKitEvent) return;
       downloadCanvasQrPng(eventShareQrCanvas, currentShareKitEvent.eventId);
       setAlert(kitSaveAlert, 'Saved QR code PNG image for ' + currentShareKitEvent.eventId + '!', 'success');
+      showToast('QR code PNG saved!', 'success');
+    });
+
+    document.getElementById('kitShareWaBtn').addEventListener('click', function () {
+      if (!currentShareKitEvent) return;
+      shareEventOnWhatsApp(currentShareKitEvent, eventShareKitUrlInput.value.trim());
     });
 
     document.getElementById('kitSaveLinkTxtBtn').addEventListener('click', function () {
       if (!currentShareKitEvent) return;
       downloadEventLinkTxt(currentShareKitEvent, eventShareKitUrlInput.value.trim());
       setAlert(kitSaveAlert, 'Saved Participant Registration Link (.txt) for ' + currentShareKitEvent.eventId + '!', 'success');
+      showToast('Event link (.txt) downloaded!', 'success');
     });
 
     kitSaveBackendBtn.addEventListener('click', function () {
@@ -5683,6 +7299,7 @@
           kitSavedPill.textContent = 'Saved to Event Record';
           kitSavedPill.className = 'status-badge checked';
           setAlert(kitSaveAlert, 'Direct Participant Link saved to ' + eid + ' in backend sheet (' + (res.savedAt || 'just now') + ')!', 'success');
+          showToast('Event link saved to Google Sheet!', 'success');
         })
         .withFailureHandler(function (err) {
           setBtnLoading(kitSaveBackendBtn, false);
@@ -5699,6 +7316,7 @@
 
     function refreshUserWorkspace(onDone) {
       if (!userSessionToken) return;
+      if (!userEvents.length) renderTableSkeleton(userEventsTableBody, 7, 3);
       google.script.run
         .withSuccessHandler(function (res) {
           applyUserWorkspace(res);
@@ -6175,14 +7793,55 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lastPassState.ackNo).then(function () {
           copyAckBtn.textContent = 'Copied!';
+          showToast('Acknowledgement Number copied!', 'success');
           setTimeout(function () { copyAckBtn.textContent = 'Copy'; }, 1800);
         });
       }
     });
 
+    const addCalendarBtn = document.getElementById('addCalendarBtn');
+    if (addCalendarBtn) {
+      addCalendarBtn.addEventListener('click', function () {
+        if (!lastPassState) return;
+        downloadEventIcsFile(lastPassState);
+      });
+    }
+
+    const sharePassWaBtn = document.getElementById('sharePassWaBtn');
+    if (sharePassWaBtn) {
+      sharePassWaBtn.addEventListener('click', function () {
+        if (!lastPassState) return;
+        const ev = lastPassState.settings || currentEventSettings || {};
+        const dtLine = [formatEventDateDisplay(ev.eventDate), ev.eventTime].filter(Boolean).join(' • ');
+        const lines = [
+          '*' + (ev.eventName || lastPassState.eventName || 'Event Registration Pass') + '*',
+          'Serial No.: #' + (lastPassState.serialNo || 1),
+          'Acknowledgement No.: ' + lastPassState.ackNo,
+          dtLine ? ('Date & Time: ' + dtLine) : '',
+          ev.eventPlace ? ('Venue: ' + ev.eventPlace) : ''
+        ].filter(Boolean);
+        window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+        showToast('Opening WhatsApp...', 'info');
+      });
+    }
+
+    const sharePassNativeBtn = document.getElementById('sharePassNativeBtn');
+    if (sharePassNativeBtn && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      sharePassNativeBtn.style.display = 'inline-flex';
+      sharePassNativeBtn.addEventListener('click', function () {
+        if (!lastPassState) return;
+        const ev = lastPassState.settings || currentEventSettings || {};
+        navigator.share({
+          title: (ev.eventName || 'Event') + ' — Registration Pass',
+          text: 'Serial No.: #' + (lastPassState.serialNo || 1) + ' | Ack No.: ' + lastPassState.ackNo
+        }).catch(function () {});
+      });
+    }
+
     downloadPassBtn.addEventListener('click', function () {
       if (!lastPassState) return;
       const ev = lastPassState.settings || currentEventSettings;
+      const theme = getEventThemeConfig(ev.eventTheme || currentEventSettings.eventTheme);
       const fields = lastPassState.fields || currentFormFields;
       const vals = lastPassState.values || {};
       const w = 640, h = 840;
@@ -6192,9 +7851,13 @@
       const ctx = out.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#1e3a8a';
+      const grad = ctx.createLinearGradient(0, 0, w, 154);
+      grad.addColorStop(0, theme.start);
+      grad.addColorStop(0.55, theme.mid);
+      grad.addColorStop(1, theme.end);
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, 154);
-      ctx.fillStyle = '#bfdbfe';
+      ctx.fillStyle = theme.badge;
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('OFFICIAL REGISTRATION PASS', w / 2, 36);
@@ -6204,20 +7867,20 @@
 
       const dtLine = [formatEventDateDisplay(ev.eventDate), ev.eventTime].filter(Boolean).join('  •  ');
       const venueLine = [ev.eventPlace, ev.organizerName ? 'By ' + ev.organizerName : ''].filter(Boolean).join('  •  ');
-      ctx.fillStyle = '#e0e7ff';
+      ctx.fillStyle = theme.sub;
       ctx.font = '14px sans-serif';
       if (dtLine) ctx.fillText(dtLine.slice(0, 68), w / 2, 108);
       if (venueLine) ctx.fillText(venueLine.slice(0, 68), w / 2, 134);
 
-      ctx.fillStyle = '#eff6ff';
+      ctx.fillStyle = theme.soft;
       ctx.fillRect(60, 174, w - 120, 96);
-      ctx.strokeStyle = '#93c5fd';
+      ctx.strokeStyle = theme.border;
       ctx.lineWidth = 2;
       ctx.strokeRect(60, 174, w - 120, 96);
-      ctx.fillStyle = '#1e40af';
+      ctx.fillStyle = theme.accent;
       ctx.font = 'bold 13px sans-serif';
       ctx.fillText('SERIAL NO.: #' + (lastPassState.serialNo || 1) + '   •   ACKNOWLEDGEMENT NUMBER', w / 2, 204);
-      ctx.fillStyle = '#1e3a8a';
+      ctx.fillStyle = theme.start;
       ctx.font = 'bold 28px monospace';
       ctx.fillText(lastPassState.ackNo, w / 2, 246);
 
@@ -6253,6 +7916,7 @@
       link.download = lastPassState.ackNo + '-pass.png';
       link.href = out.toDataURL('image/png');
       link.click();
+      showToast('Registration Pass PNG saved!', 'success');
     });
 
     const directPartLookupWrap = document.getElementById('directPartLookupWrap');
@@ -6572,6 +8236,70 @@
       syncCheckInDeskView(s);
     }
 
+    /* Check-In Desk Pro: Web Audio Chime + Vibration Feedback */
+    const CHECKIN_SOUND_KEY = 'pds_portal_checkin_sound';
+    let checkInSoundEnabled = true;
+    try {
+      const savedSnd = localStorage.getItem(CHECKIN_SOUND_KEY);
+      if (savedSnd === 'off') checkInSoundEnabled = false;
+    } catch (_) {}
+
+    function syncCheckInSoundBtn() {
+      const btn = document.getElementById('cidSoundToggleBtn');
+      const lbl = document.getElementById('cidSoundToggleLabel');
+      if (btn) btn.setAttribute('aria-pressed', checkInSoundEnabled ? 'true' : 'false');
+      if (lbl) lbl.textContent = checkInSoundEnabled ? 'Scan Sound: On' : 'Scan Sound: Muted';
+    }
+    syncCheckInSoundBtn();
+
+    const cidSoundToggleBtn = document.getElementById('cidSoundToggleBtn');
+    if (cidSoundToggleBtn) {
+      cidSoundToggleBtn.addEventListener('click', function () {
+        checkInSoundEnabled = !checkInSoundEnabled;
+        try { localStorage.setItem(CHECKIN_SOUND_KEY, checkInSoundEnabled ? 'on' : 'off'); } catch (_) {}
+        syncCheckInSoundBtn();
+        showToast(checkInSoundEnabled ? 'Check-In scan sound enabled' : 'Check-In scan sound muted', 'info');
+      });
+    }
+
+    function playCheckInTone(kind) {
+      if (navigator.vibrate) {
+        try {
+          navigator.vibrate(kind === 'success' ? 75 : (kind === 'warn' ? [50, 40, 50] : [120, 60, 120]));
+        } catch (_) {}
+      }
+      if (!checkInSoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const playNote = function (freq, startOffset, dur, type) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+        };
+        if (kind === 'success') {
+          playNote(660, 0, 0.12, 'sine');
+          playNote(880, 0.11, 0.18, 'sine');
+        } else if (kind === 'warn') {
+          playNote(520, 0, 0.11, 'triangle');
+          playNote(520, 0.14, 0.11, 'triangle');
+        } else {
+          playNote(240, 0, 0.24, 'sawtooth');
+        }
+        setTimeout(function () { try { ctx.close(); } catch (_) {} }, 500);
+      } catch (_) {}
+    }
+
     function syncCheckInDeskView(statsObj) {
       const total = statsObj && statsObj.total != null ? statsObj.total : allAttendees.length;
       const checked = statsObj && statsObj.checkedIn != null
@@ -6592,6 +8320,21 @@
       document.getElementById('cidStatTotal').textContent = total;
       document.getElementById('cidStatChecked').textContent = checked;
       document.getElementById('cidStatPending').textContent = pending;
+
+      // Update Live Attendance Progress Ring & Bar
+      const pct = total > 0 ? Math.min(100, Math.round((checked / total) * 100)) : 0;
+      const circ = 2 * Math.PI * 24; // r = 24 -> 150.796
+      const ringEl = document.getElementById('cidProgressCircle');
+      const pctEl = document.getElementById('cidProgressPct');
+      const sumEl = document.getElementById('cidProgressSummary');
+      const barEl = document.getElementById('cidProgressBarFill');
+      if (ringEl) {
+        ringEl.setAttribute('stroke-dasharray', circ.toFixed(1));
+        ringEl.setAttribute('stroke-dashoffset', (circ * (1 - pct / 100)).toFixed(1));
+      }
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (sumEl) sumEl.textContent = checked + ' of ' + total + ' participant' + (total === 1 ? '' : 's') + ' checked in';
+      if (barEl) barEl.style.width = pct + '%';
 
       const backBtn = document.getElementById('backFromCheckInDeskBtn');
       if (checkInReturnView === 'viewUserEvents') {
@@ -6672,6 +8415,7 @@
       const btn = document.getElementById('copyCheckInDeskUrlBtn');
       navigator.clipboard.writeText(activeCheckInUrl).then(function () {
         btn.textContent = 'Copied!';
+        showToast('Organizer Check-In link copied!', 'success');
         setTimeout(function () { btn.textContent = 'Copy Link'; }, 1600);
       });
     });
@@ -6703,6 +8447,7 @@
       const btn = document.getElementById('copyShareUrlBtn');
       navigator.clipboard.writeText(activeShareUrl).then(function () {
         btn.textContent = 'Copied!';
+        showToast('Event invitation link copied!', 'success');
         setTimeout(function () { btn.textContent = 'Copy Link'; }, 1600);
       });
     });
@@ -6727,6 +8472,14 @@
 
     document.getElementById('dashSaveQrOnlyBtn').addEventListener('click', function () {
       downloadCanvasQrPng(document.getElementById('dashEventQrCanvas'), activeEventId);
+      showToast('QR code PNG saved!', 'success');
+    });
+
+    document.getElementById('dashShareWaBtn').addEventListener('click', function () {
+      shareEventOnWhatsApp(
+        Object.assign({ eventId: activeEventId }, currentEventSettings),
+        activeShareUrl
+      );
     });
 
     document.getElementById('dashSaveLinkTxtBtn').addEventListener('click', function () {
@@ -6734,6 +8487,7 @@
         Object.assign({ eventId: activeEventId }, currentEventSettings),
         activeShareUrl
       );
+      showToast('Event link (.txt) downloaded!', 'success');
     });
 
     document.getElementById('openPartFormFromDashBtn').addEventListener('click', function () {
@@ -6748,7 +8502,31 @@
       showView('viewParticipant');
     });
 
+    function syncAttendeeFilterPills() {
+      const total = allAttendees.length;
+      const checked = allAttendees.filter(function (a) { return a.status === 'Checked In'; }).length;
+      const pending = Math.max(0, total - checked);
+      const cAll = document.getElementById('pillCountAll');
+      const cChk = document.getElementById('pillCountChecked');
+      const cPen = document.getElementById('pillCountPending');
+      if (cAll) cAll.textContent = total;
+      if (cChk) cChk.textContent = checked;
+      if (cPen) cPen.textContent = pending;
+      const activeSt = filterStatus.value;
+      document.querySelectorAll('[data-status-pill]').forEach(function (pill) {
+        pill.classList.toggle('active', pill.getAttribute('data-status-pill') === activeSt);
+      });
+    }
+
+    document.querySelectorAll('[data-status-pill]').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        filterStatus.value = pill.getAttribute('data-status-pill');
+        renderAttendeeTable();
+      });
+    });
+
     function renderAttendeeTable() {
+      syncAttendeeFilterPills();
       const q = searchAttendees.value.trim().toLowerCase();
       const st = filterStatus.value;
 
@@ -6931,23 +8709,62 @@
           const a = res.attendee;
           const srBadge = a && a.serialNumber ? ('Sr. #' + a.serialNumber + ' • ') : '';
           if (res.alreadyCheckedIn) {
+            playCheckInTone('warn');
+            showToast('Already checked in: ' + (a.name || a.ackNo), 'warn');
             renderCheckInResultCard(
               'warn',
               'Already Checked In',
               '<strong>' + escapeHtml(a.name) + '</strong> (<span class="mono">' + escapeHtml(srBadge + a.ackNo) + '</span>) was already verified earlier at <strong>' + escapeHtml(a.checkInTime || '—') + '</strong>.'
             );
           } else {
+            playCheckInTone('success');
+            showToast('Checked in: ' + (a.name || a.ackNo), 'success');
             renderCheckInResultCard(
               'success',
               '✓ Verified & Checked In',
               '<strong>' + escapeHtml(a.name) + '</strong> (<span class="mono">' + escapeHtml(srBadge + a.ackNo) + '</span>) checked in for <strong>' + escapeHtml(activeEventId) + '</strong> at <strong>' + escapeHtml(a.checkInTime || 'just now') + '</strong>.'
             );
           }
-          reloadActiveDashboard();
+
+          // Instant 0ms local state & KPI sync (avoids a slow redundant full dashboard server round-trip)
+          if (a && a.ackNo) {
+            let matched = false;
+            for (let i = 0; i < allAttendees.length; i++) {
+              if (String(allAttendees[i].ackNo || '').toUpperCase() === String(a.ackNo).toUpperCase()) {
+                allAttendees[i].status = 'Checked In';
+                allAttendees[i].checkInTime = a.checkInTime || allAttendees[i].checkInTime;
+                if (a.serialNumber) allAttendees[i].serialNumber = a.serialNumber;
+                matched = true;
+                break;
+              }
+            }
+            if (!matched) {
+              allAttendees.unshift({
+                serialNumber: a.serialNumber || (allAttendees.length + 1),
+                ackNo: a.ackNo,
+                displayName: a.name || a.ackNo,
+                values: a.values || {},
+                status: 'Checked In',
+                checkInTime: a.checkInTime || ''
+              });
+            }
+            const total = allAttendees.length;
+            const checkedIn = allAttendees.filter(function (x) { return x.status === 'Checked In'; }).length;
+            const pending = Math.max(0, total - checkedIn);
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statCheckedIn').textContent = checkedIn;
+            document.getElementById('statPending').textContent = pending;
+            renderAttendeeTable();
+            syncCheckInDeskView({ total: total, checkedIn: checkedIn, pending: pending });
+          } else {
+            reloadActiveDashboard();
+          }
         })
         .withFailureHandler(function (err) {
           setBtnLoading(checkInBtn, false);
+          playCheckInTone('error');
           const msg = (err && err.message) ? err.message : 'Verification failed.';
+          showToast(msg, 'error');
           renderCheckInResultCard('error', 'Check-In Verification Failed', escapeHtml(msg));
         });
 
@@ -7222,8 +9039,93 @@
       runCheckIn(btn.getAttribute('data-checkin'));
     });
 
-    searchAttendees.addEventListener('input', renderAttendeeTable);
+    let attendeeSearchTimer = null;
+    searchAttendees.addEventListener('input', function () {
+      clearTimeout(attendeeSearchTimer);
+      attendeeSearchTimer = setTimeout(renderAttendeeTable, 120);
+    });
     filterStatus.addEventListener('change', renderAttendeeTable);
+
+    function compressLogoFileToDataUrl(file, onDone, onError) {
+      if (!file || !/^image\/(png|jpeg|jpg|webp|gif)$/i.test(file.type || '')) {
+        onError('Please select a valid PNG, JPG, WebP, or GIF image.');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        onError('Image is too large (max 10 MB).');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = function () { onError('Could not read the selected image file.'); };
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onerror = function () { onError('Could not decode the selected image.'); };
+        img.onload = function () {
+          const maxDim = 220;
+          const ratio = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round((img.width || 1) * ratio));
+          const h = Math.max(1, Math.round((img.height || 1) * ratio));
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // Try PNG first to preserve logo transparency; fallback to JPEG if larger than 36 KB for fast Google Sheets storage
+          let dataUrl = c.toDataURL('image/png');
+          if (dataUrl.length > 36000) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            dataUrl = c.toDataURL('image/jpeg', 0.85);
+            if (dataUrl.length > 36000) {
+              dataUrl = c.toDataURL('image/jpeg', 0.68);
+            }
+          }
+          if (dataUrl.length > 44000) {
+            onError('Could not compress logo small enough. Please choose a simpler logo image.');
+            return;
+          }
+          onDone(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    const editEventLogoInput = document.getElementById('editEventLogoInput');
+    if (editEventLogoInput) {
+      editEventLogoInput.addEventListener('change', function (e) {
+        if (isEventFrozen) return;
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        setAlert(settingsAlert, '');
+        compressLogoFileToDataUrl(
+          file,
+          function (dataUrl) {
+            syncOrganizerLogoPreview(
+              dataUrl,
+              'Logo selected (' + Math.round(dataUrl.length / 1024) + ' KB) — click "Save Event Header Settings" to apply on the Event Name header.'
+            );
+            showToast('Logo ready — click Save Event Header Settings', 'info');
+          },
+          function (errMsg) {
+            setAlert(settingsAlert, errMsg);
+          }
+        );
+      });
+    }
+
+    const removeEventLogoBtn = document.getElementById('removeEventLogoBtn');
+    if (removeEventLogoBtn) {
+      removeEventLogoBtn.addEventListener('click', function () {
+        if (isEventFrozen) return;
+        syncOrganizerLogoPreview('', 'Logo removed — click "Save Event Header Settings" to save.');
+        showToast('Logo removed — click Save to apply', 'info');
+      });
+    }
 
     document.getElementById('settingsForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -7238,7 +9140,9 @@
         organizerName: document.getElementById('editOrganizerName').value.trim(),
         eventDate: document.getElementById('editEventDate').value.trim(),
         eventTime: document.getElementById('editEventTime').value.trim(),
-        eventPlace: document.getElementById('editEventPlace').value.trim()
+        eventPlace: document.getElementById('editEventPlace').value.trim(),
+        eventLogo: pendingEventLogo || '',
+        eventTheme: pendingEventTheme || 'navy'
       };
       if (!settingsPayload.eventName) {
         setAlert(settingsAlert, 'Event Name is required.');
@@ -7258,9 +9162,10 @@
             settingsAlert,
             res.isFrozen
               ? 'Saved. Because the Date of Event is in the past, this event has now automatically frozen into read-only PDF archive mode.'
-              : 'Event Header Settings saved live! All visitors and new QR passes now show the updated event details.',
+              : 'Event Header Settings saved live! All visitors and new QR passes now show the updated event details, logo, and theme.',
             res.isFrozen ? 'warn' : 'success'
           );
+          showToast('Event Header Settings saved!', res.isFrozen ? 'warn' : 'success');
         })
         .withFailureHandler(function (err) {
           setBtnLoading(saveSettingsBtn, false);
@@ -7448,7 +9353,11 @@
       }).join('');
     }
 
-    adminUserSearch.addEventListener('input', renderAdminUsersTable);
+    let adminSearchTimer = null;
+    adminUserSearch.addEventListener('input', function () {
+      clearTimeout(adminSearchTimer);
+      adminSearchTimer = setTimeout(renderAdminUsersTable, 120);
+    });
 
     adminUsersTableBody.addEventListener('click', function (e) {
       if (!adminPin) return;
