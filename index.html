@@ -4115,12 +4115,12 @@
             </div>
           </div>
 
-          <!-- TAB 2: ORGANIZER LOGIN (THIS EVENT ONLY) -->
+          <!-- TAB 2: ORGANIZER CHECK-IN LOGIN (THIS EVENT ONLY — CHECK-IN CONFIRMATION RIGHTS ONLY) -->
           <div id="loginPanelOrganizer" class="login-panel" role="tabpanel">
             <div class="login-box">
-              <div class="login-panel-heading">2. Organizer Sign In (This Event Only)</div>
+              <div class="login-panel-heading">2. Organizer Check-In Sign In (This Event Only)</div>
               <p id="orgLoginDesc" class="login-panel-desc">
-                Sign in with this event's Organizer PIN (and optional Organizer ID or Email) to open the QR Check-In Desk, manage registration fields, update event details, and download reports for this event only.
+                Sign in with this event's Organizer PIN to confirm participant check-in by scanning their QR code or entering their Acknowledgement Number (check-in confirmation access only).
               </p>
               <div id="orgLoginError" class="alert-banner" role="alert"></div>
 
@@ -4138,7 +4138,7 @@
                 </div>
                 <button type="submit" id="orgLoginBtn" class="btn btn-primary btn-full">
                   <span class="spinner" aria-hidden="true"></span>
-                  <span id="orgLoginBtnText">Sign In as Event Organizer</span>
+                  <span id="orgLoginBtnText">Sign In to Check-In Desk</span>
                 </button>
               </form>
             </div>
@@ -4250,23 +4250,8 @@
             </form>
           </div>
 
-          <!-- Confirmation, Unique QR Code & Screenshot Prompt -->
+          <!-- Confirmation & Digital Ticket Pass -->
           <div id="successView" style="display: none;" aria-live="polite">
-            <div class="screenshot-banner" role="note">
-              <div class="screenshot-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-              </div>
-              <div>
-                <div class="screenshot-title">Please take a screenshot of this pass now</div>
-                <div class="screenshot-sub">
-                  Save your <strong>Serial Number</strong>, unique <strong>Acknowledgement Number</strong>, and <strong>QR Code</strong> below. You will need to show this screenshot at the event check-in desk.
-                </div>
-              </div>
-            </div>
-
             <div class="pass-card">
               <div class="pass-top">
                 <span class="pass-check">&#10003;</span>
@@ -6134,6 +6119,52 @@
           if (f.required && !raw) throw new Error(`Please fill in "${f.label}".`);
           cleaned[f.id] = raw;
         }
+
+        // Prevent duplicate / repeat participant registration within the same event
+        const normText = (v) => String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' ');
+        const normPhone = (v) => String(v == null ? '' : v).replace(/\D/g, '');
+        const phonesMatch = (a, b) => {
+          if (!a || !b || a.length < 7 || b.length < 7) return false;
+          if (a === b) return true;
+          return a.length >= 10 && b.length >= 10 && a.slice(-10) === b.slice(-10);
+        };
+        const nonEmptyFields = fields.filter((f) => normText(cleaned[f.id]) !== '');
+        const existingInEvent = db.participants.filter((p) => p.eventId === targetEventId);
+        for (const existing of existingInEvent) {
+          const exVals = existing.values || {};
+          const exSr = resolveParticipantSerial(db, existing);
+          const srHint = exSr ? ` (Serial No. #${exSr})` : '';
+
+          for (const f of fields) {
+            const fid = String(f.id || '').toLowerCase();
+            const flbl = String(f.label || '').toLowerCase();
+            if (f.type === 'tel' || /mobile|phone/.test(fid) || /mobile|phone/.test(flbl)) {
+              const incPh = normPhone(cleaned[f.id]);
+              const exPh = normPhone(exVals[f.id]);
+              if (phonesMatch(incPh, exPh)) {
+                throw new Error(`You are already registered for this event with this ${f.label}${srHint}. Duplicate registration is not allowed — use "Already Registered? View My QR Pass" to view your pass.`);
+              }
+            }
+            if (f.type === 'email' || /email/.test(fid) || /email/.test(flbl)) {
+              const incEm = normText(cleaned[f.id]);
+              const exEm = normText(exVals[f.id]);
+              if (incEm && exEm && incEm === exEm) {
+                throw new Error(`You are already registered for this event with this ${f.label}${srHint}. Duplicate registration is not allowed — use "Already Registered? View My QR Pass" to view your pass.`);
+              }
+            }
+          }
+
+          if (nonEmptyFields.length > 0) {
+            const allMatch = nonEmptyFields.every((f) => {
+              if (f.type === 'tel') return phonesMatch(normPhone(cleaned[f.id]), normPhone(exVals[f.id]));
+              return normText(cleaned[f.id]) === normText(exVals[f.id]);
+            });
+            if (allMatch) {
+              throw new Error(`A participant with the same details is already registered for this event${srHint}. Duplicate registration is not allowed.`);
+            }
+          }
+        }
+
         const serialNumber = getNextEventSerialNumber(db, targetEventId);
         const alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         let suf = '';
@@ -6205,7 +6236,33 @@
 
       case 'getOrganizerDashboard': {
         const rec = assertOrganizerPin(db, args[0], args[1], args[2]);
-        return buildEventDashboard(db, rec, baseUrl);
+        const full = buildEventDashboard(db, rec, baseUrl);
+        const recentCheckedIn = (full.attendees || [])
+          .filter((a) => a.status === 'Checked In')
+          .slice(0, 20)
+          .map((a) => ({
+            serialNumber: a.serialNumber,
+            ackNo: a.ackNo,
+            displayName: a.displayName || a.name || a.ackNo,
+            values: { name: a.displayName || a.name || '' },
+            status: a.status,
+            checkInTime: a.checkInTime || ''
+          }));
+        return {
+          ok: true,
+          checkInOnly: true,
+          eventId: full.eventId,
+          organizerId: full.organizerId,
+          organizerName: full.organizerName,
+          settings: full.settings,
+          isFrozen: full.isFrozen,
+          stats: {
+            total: (full.stats && full.stats.total) || 0,
+            checkedIn: (full.stats && full.stats.checkedIn) || 0,
+            pending: (full.stats && full.stats.pending) || 0
+          },
+          attendees: recentCheckedIn
+        };
       }
 
       case 'checkInAttendee': {
@@ -6214,22 +6271,18 @@
       }
 
       case 'updateEventSettings': {
-        const rec = assertOrganizerPin(db, args[0], '', args[2]);
-        return updateSettingsForEvent(db, rec, args[1] || {});
+        assertOrganizerPin(db, args[0], '', args[2]);
+        throw new Error('Access restricted: Organizer PIN login grants QR & Acknowledgement Number check-in confirmation rights only. Sign in via User Login to edit event settings.');
       }
 
       case 'updateFormFields': {
-        const rec = assertOrganizerPin(db, args[0], '', args[2]);
-        if (isEventElapsed(rec.eventDate)) throw new Error('Registration fields are frozen because the Date of Event has elapsed.');
-        rec.fields = sanitizeFields(args[1]);
-        rec.lastUpdated = nowFormatted();
-        saveDb(db);
-        return buildEventDashboard(db, rec, baseUrl);
+        assertOrganizerPin(db, args[0], '', args[2]);
+        throw new Error('Access restricted: Organizer PIN login grants QR & Acknowledgement Number check-in confirmation rights only. Sign in via User Login to manage event fields.');
       }
 
       case 'exportParticipantsPdf': {
-        const rec = assertOrganizerPin(db, args[0], '', args[1]);
-        return buildPdfBase64(buildEventDashboard(db, rec, baseUrl));
+        assertOrganizerPin(db, args[0], '', args[1]);
+        throw new Error('Access restricted: Organizer PIN login grants QR & Acknowledgement Number check-in confirmation rights only. Sign in via User Login to download reports.');
       }
 
       case 'getPortalAdminData': {
@@ -7443,11 +7496,11 @@
         ? 'Event ends — new participant registrations for this event are closed. Already registered? Sign in below to view your QR pass.'
         : 'Complete the registration form to receive your Serial Number, unique Acknowledgement Number, and scannable QR Code pass.';
       document.getElementById('orgLoginDesc').textContent = isEventFrozen
-        ? 'This event has ended. Sign in with your Organizer PIN for this event to view the read-only summary and download the Participants Data Sheet (.pdf).'
-        : 'Sign in with your Organizer PIN (and optional Organizer ID or Email) to scan participant QR codes, manage registration fields, update event details, and download reports.';
+        ? 'This event has ended. Check-in confirmation is closed — sign in with your Organizer PIN to view final check-in status for this event.'
+        : 'Sign in with this event\'s Organizer PIN to confirm participant check-in by scanning their QR code or entering their Acknowledgement Number (check-in confirmation access only).';
       document.getElementById('orgLoginBtnText').textContent = isEventFrozen
-        ? 'Sign In to View Summary & Download PDF'
-        : 'Sign In to Organizer Dashboard';
+        ? 'View Check-In Status (Event Ends)'
+        : 'Sign In to Check-In Desk';
 
       // Participant view
       document.getElementById('participantClosedNotice').classList.toggle('visible', isEventFrozen);
@@ -8764,7 +8817,13 @@
         .withFailureHandler(function (err) {
           setBtnLoading(submitBtn, false);
           submitBtnText.textContent = 'Submit Registration';
-          setAlert(serverError, (err && err.message) ? err.message : 'Something went wrong while saving your registration.');
+          const msg = (err && err.message) ? err.message : 'Something went wrong while saving your registration.';
+          const isDup = /already registered|duplicate/i.test(msg);
+          setAlert(serverError, msg, isDup ? 'warn' : '');
+          showToast(isDup ? 'Duplicate registration blocked for this event' : msg, isDup ? 'warn' : 'error');
+          if (serverError && typeof serverError.scrollIntoView === 'function') {
+            serverError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         })
         .submitRegistration(payload, activeEventId);
     });
@@ -8987,6 +9046,8 @@
     let organizerPin = '';
     let organizerIdentifier = '';
     let allAttendees = [];
+    let activeEventTotalCount = 0;
+    let activeEventCheckedInCount = 0;
 
     const orgLoginForm = document.getElementById('orgLoginForm');
     const orgLoginError = document.getElementById('orgLoginError');
@@ -9183,11 +9244,15 @@
       }
 
       const s = data.stats || {};
+      activeEventTotalCount = Number(s.total != null ? s.total : allAttendees.length) || 0;
+      activeEventCheckedInCount = Number(
+        s.checkedIn != null ? s.checkedIn : allAttendees.filter(function (a) { return a.status === 'Checked In'; }).length
+      ) || 0;
       nextSerialNumber = Number(data.nextSerialNumber) || ((s.total || allAttendees.length) + 1);
       updateRegSerialBadge();
-      document.getElementById('statTotal').textContent = s.total || 0;
-      document.getElementById('statCheckedIn').textContent = s.checkedIn || 0;
-      document.getElementById('statPending').textContent = s.pending || 0;
+      document.getElementById('statTotal').textContent = activeEventTotalCount;
+      document.getElementById('statCheckedIn').textContent = activeEventCheckedInCount;
+      document.getElementById('statPending').textContent = Math.max(0, activeEventTotalCount - activeEventCheckedInCount);
 
       const chips = [];
       const breakdowns = s.choiceBreakdowns || {};
@@ -9282,13 +9347,17 @@
     }
 
     function syncCheckInDeskView(statsObj) {
-      const total = statsObj && statsObj.total != null ? statsObj.total : allAttendees.length;
+      const total = statsObj && statsObj.total != null
+        ? statsObj.total
+        : Math.max(activeEventTotalCount, allAttendees.length);
       const checked = statsObj && statsObj.checkedIn != null
         ? statsObj.checkedIn
-        : allAttendees.filter(function (a) { return a.status === 'Checked In'; }).length;
+        : Math.max(activeEventCheckedInCount, allAttendees.filter(function (a) { return a.status === 'Checked In'; }).length);
       const pending = statsObj && statsObj.pending != null ? statsObj.pending : Math.max(0, total - checked);
 
-      document.getElementById('checkInDeskEventPill').textContent = (activeEventId || 'EVT-001') + ' • Organizer Check-In Desk';
+      const isCheckInOnlyOrganizer = activeDashboardMode === 'organizer';
+      document.getElementById('checkInDeskEventPill').textContent =
+        (activeEventId || 'EVT-001') + (isCheckInOnlyOrganizer ? ' • Check-In Confirmation Only' : ' • Organizer Check-In Desk');
       document.getElementById('cidEventName').textContent = currentEventSettings.eventName || activeEventId || 'Event Check-In Desk';
       document.getElementById('cidEventMeta').textContent = [
         activeEventId,
@@ -9318,10 +9387,10 @@
       if (barEl) barEl.style.width = pct + '%';
 
       const backBtn = document.getElementById('backFromCheckInDeskBtn');
-      if (checkInReturnView === 'viewUserEvents') {
+      if (isCheckInOnlyOrganizer || checkInReturnView === 'viewRoleSelect') {
+        backBtn.innerHTML = '&larr; Lock &amp; Exit';
+      } else if (checkInReturnView === 'viewUserEvents') {
         backBtn.innerHTML = '&larr; Back to My Events';
-      } else if (directCheckInMode && activeDashboardMode === 'organizer') {
-        backBtn.innerHTML = '&larr; Event Dashboard';
       } else {
         backBtn.innerHTML = '&larr; Back to Event Dashboard';
       }
@@ -9365,7 +9434,7 @@
         '<div style="font-size:12.5px;">' + detailsHtml + '</div>';
     }
 
-    function openDedicatedCheckInDesk(returnTarget) {
+    function openDedicatedCheckInDesk(returnTarget, allowFrozenView) {
       // Strict Organizer-Only access check
       const isAuthorizedOrganizer = Boolean((activeDashboardMode === 'user' && userSessionToken) || organizerPin);
       if (!isAuthorizedOrganizer) {
@@ -9375,11 +9444,13 @@
         showView('viewRoleSelect');
         return;
       }
-      if (isEventFrozen) {
+      if (isEventFrozen && !allowFrozenView) {
         setAlert(pdfErrorBanner, 'Check-in is frozen because the Date of Event has elapsed.', 'warn');
         return;
       }
-      checkInReturnView = returnTarget || 'viewOrganizerDash';
+      checkInReturnView = activeDashboardMode === 'organizer'
+        ? 'viewRoleSelect'
+        : (returnTarget || 'viewOrganizerDash');
       setAlert(checkInAlert, '');
       renderCheckInResultCard(null);
       document.getElementById('checkInInput').value = '';
@@ -9405,6 +9476,18 @@
       stopCameraScanner();
       setAlert(checkInAlert, '');
       renderCheckInResultCard(null);
+      if (activeDashboardMode === 'organizer' || checkInReturnView === 'viewRoleSelect') {
+        organizerPin = '';
+        organizerIdentifier = '';
+        allAttendees = [];
+        activeEventTotalCount = 0;
+        activeEventCheckedInCount = 0;
+        setAlert(orgLoginError, '');
+        document.getElementById('orgLoginPin').value = '';
+        switchLoginTab('organizer');
+        showView('viewRoleSelect');
+        return;
+      }
       if (checkInReturnView === 'viewUserEvents' && userSessionToken) {
         refreshUserWorkspace();
         showView('viewUserEvents');
@@ -9595,7 +9678,7 @@
       }
     }
 
-    function loadOrganizerDashboard(pin, identifier, onDone, targetView) {
+    function loadOrganizerDashboard(pin, identifier, onDone) {
       if (typeof identifier === 'function') {
         onDone = identifier;
         identifier = organizerIdentifier || '';
@@ -9607,13 +9690,9 @@
           organizerPin = pin;
           organizerIdentifier = ident;
           renderOrganizerData(data);
-          if (pendingRedirectToCheckInDesk && !isEventFrozen) {
-            pendingRedirectToCheckInDesk = false;
-            openDedicatedCheckInDesk('viewOrganizerDash');
-          } else {
-            pendingRedirectToCheckInDesk = false;
-            showView(targetView || 'viewOrganizerDash');
-          }
+          pendingRedirectToCheckInDesk = false;
+          // Organizer PIN login from "Are you?" page grants QR & Acknowledgement check-in confirmation rights ONLY
+          openDedicatedCheckInDesk('viewRoleSelect', true);
           if (onDone) onDone(null);
         })
         .withFailureHandler(function (err) {
@@ -9635,8 +9714,8 @@
       loadOrganizerDashboard(pin, ident, function (err) {
         setBtnLoading(orgLoginBtn, false);
         orgLoginBtnText.textContent = isEventFrozen
-          ? 'Sign In to View Summary & Download PDF'
-          : 'Sign In to Organizer Dashboard';
+          ? 'View Check-In Status (Event Ends)'
+          : 'Sign In to Check-In Desk';
         if (err) {
           setAlert(orgLoginError, err.message || 'Incorrect Organizer credentials.');
         } else {
@@ -9662,6 +9741,8 @@
       organizerPin = '';
       organizerIdentifier = '';
       allAttendees = [];
+      activeEventTotalCount = 0;
+      activeEventCheckedInCount = 0;
       setAlert(orgLoginError, '');
       document.getElementById('orgLoginPin').value = '';
       switchLoginTab('organizer');
@@ -9729,8 +9810,15 @@
                 checkInTime: a.checkInTime || ''
               });
             }
-            const total = allAttendees.length;
-            const checkedIn = allAttendees.filter(function (x) { return x.status === 'Checked In'; }).length;
+            if (!res.alreadyCheckedIn) {
+              activeEventCheckedInCount = Math.max(
+                activeEventCheckedInCount + 1,
+                allAttendees.filter(function (x) { return x.status === 'Checked In'; }).length
+              );
+            }
+            activeEventTotalCount = Math.max(activeEventTotalCount, allAttendees.length, activeEventCheckedInCount);
+            const total = activeEventTotalCount;
+            const checkedIn = Math.min(total, activeEventCheckedInCount);
             const pending = Math.max(0, total - checkedIn);
             document.getElementById('statTotal').textContent = total;
             document.getElementById('statCheckedIn').textContent = checkedIn;
