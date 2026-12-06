@@ -1801,10 +1801,20 @@
   };
   const IN_FLIGHT_READ_RPCS = {};
   const MEM_READ_CACHE = {};
-  const MEM_READ_TTL_MS = 12000;
+  const MEM_READ_TTL_MS = 30000;
 
   function clearMemReadCache() {
     Object.keys(MEM_READ_CACHE).forEach(function (k) { delete MEM_READ_CACHE[k]; });
+    try {
+      if (typeof localStorage !== 'undefined') {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && (k.indexOf('pds_swr_v1_') === 0 || k.indexOf('pds_portal_bs_v1_') === 0)) {
+            localStorage.removeItem(k);
+          }
+        }
+      }
+    } catch (_) {}
   }
 
   function invokeLiveAppsScript(apiUrl, fnName, args) {
@@ -1860,12 +1870,28 @@
             throw new Error('Unexpected server response. Please try again.');
           }
           if (parsed && parsed.ok) {
-            if (isReadOnly && dedupeKey) {
-              MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: parsed.result };
+            const res = parsed.result;
+            if (isReadOnly && res && typeof res === 'object') {
+              const isOutdated = !res.backendVersion;
+              window.__portalBackendOutdated = isOutdated;
+              if (typeof window.__onPortalBackendVersionCheck === 'function') {
+                window.__onPortalBackendVersionCheck(isOutdated, res.backendVersion || '');
+              }
             }
-            return parsed.result;
+            if (isReadOnly && dedupeKey) {
+              MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: res };
+            }
+            return res;
           }
-          const appErr = new Error((parsed && parsed.error) || 'Server error. Please try again.');
+          let rawErr = (parsed && parsed.error) || 'Server error. Please try again.';
+          if (/Unknown or unauthorized API function/i.test(rawErr)) {
+            window.__portalBackendOutdated = true;
+            if (typeof window.__onPortalBackendVersionCheck === 'function') {
+              window.__onPortalBackendVersionCheck(true, '');
+            }
+            rawErr = 'Your live Google Apps Script backend is still running an older version that does not support "' + fnName + '". Paste the latest Code.gs into script.google.com and click Deploy -> Manage deployments -> Edit -> Version: New version -> Deploy.';
+          }
+          const appErr = new Error(rawErr);
           appErr.isAppError = true;
           throw appErr;
         })

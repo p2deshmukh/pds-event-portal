@@ -7299,6 +7299,109 @@
       }
     }
 
+    /* Live Event Header Preview (inside Event Header Settings) */
+    .live-header-preview {
+      margin-top: 10px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .live-header-preview-tag {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.42);
+      color: #FEF3C7;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .live-header-preview-logo {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 5px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+    .live-header-preview-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+    .live-header-preview-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #ffffff;
+      padding-right: 92px;
+    }
+    .live-header-preview-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 3px;
+    }
+    .live-header-preview-meta {
+      font-size: 11px;
+      color: rgba(254, 243, 199, 0.94);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .org-pill-logo {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 1px;
+      vertical-align: middle;
+      margin-right: 6px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+    }
+    .backend-sync-banner {
+      display: none;
+      margin: 0 0 14px 0;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(180, 83, 9, 0.10);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      color: #92400E;
+      font-size: 12.5px;
+      line-height: 1.5;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    html[data-color-mode="dark"] .backend-sync-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #FDE68A;
+    }
+    .backend-sync-banner.visible {
+      display: flex;
+    }
+
   </style>
 </head>
 <body>
@@ -7358,6 +7461,12 @@
 
   <div class="page-main">
   <div id="mainContainer" class="container">
+    <div id="backendUpdateBanner" class="backend-sync-banner" role="alert">
+      <div>
+        <strong>Backend Update Required (Google Apps Script):</strong> Your live Apps Script Web App is still running an older deployed version. To activate <strong>Delete / Edit Participant</strong>, <strong>Event Logo on Header</strong>, <strong>Pass Themes &amp; Animations</strong>, <strong>Duplicate Prevention</strong>, and <strong>fast Google Sheets caching</strong>, paste the latest <code>Code.gs</code> into <strong>script.google.com</strong> and click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; Version: New version &rarr; Deploy</strong>.
+      </div>
+      <button type="button" id="dismissBackendBannerBtn" class="btn btn-neutral btn-sm" style="flex-shrink: 0;">Dismiss</button>
+    </div>
     <main class="card">
       <!-- Static Portal Header ("PDs' Event Invitation and Registration Portal"); event details, logo & theme shown ONLY on Participant Registration -->
       <header
@@ -8600,8 +8709,19 @@
                       <button type="button" id="removeEventLogoBtn" class="btn btn-neutral btn-sm" style="display: none;">Remove Logo</button>
                     </div>
                     <div id="editEventLogoStatus" style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
-                      PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header only.
+                      PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header on your Event Page &amp; Participant Passes.
                     </div>
+                  </div>
+                </div>
+                <div id="editHeaderLivePreview" class="live-header-preview" aria-label="Live Event Header Preview">
+                  <span class="live-header-preview-tag">Live Header Preview</span>
+                  <div id="editHeaderPrevLogoWrap" class="live-header-preview-logo">
+                    <img id="editHeaderPrevLogoImg" alt="Event Logo Header Preview" />
+                  </div>
+                  <div style="min-width: 0; flex: 1;">
+                    <div id="editHeaderPrevTitle" class="live-header-preview-title">Event Name</div>
+                    <div id="editHeaderPrevSub" class="live-header-preview-sub"></div>
+                    <div id="editHeaderPrevMeta" class="live-header-preview-meta"></div>
                   </div>
                 </div>
               </div>
@@ -11170,10 +11290,20 @@
   };
   const IN_FLIGHT_READ_RPCS = {};
   const MEM_READ_CACHE = {};
-  const MEM_READ_TTL_MS = 12000;
+  const MEM_READ_TTL_MS = 30000;
 
   function clearMemReadCache() {
     Object.keys(MEM_READ_CACHE).forEach(function (k) { delete MEM_READ_CACHE[k]; });
+    try {
+      if (typeof localStorage !== 'undefined') {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && (k.indexOf('pds_swr_v1_') === 0 || k.indexOf('pds_portal_bs_v1_') === 0)) {
+            localStorage.removeItem(k);
+          }
+        }
+      }
+    } catch (_) {}
   }
 
   function invokeLiveAppsScript(apiUrl, fnName, args) {
@@ -11229,12 +11359,28 @@
             throw new Error('Unexpected server response. Please try again.');
           }
           if (parsed && parsed.ok) {
-            if (isReadOnly && dedupeKey) {
-              MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: parsed.result };
+            const res = parsed.result;
+            if (isReadOnly && res && typeof res === 'object') {
+              const isOutdated = !res.backendVersion;
+              window.__portalBackendOutdated = isOutdated;
+              if (typeof window.__onPortalBackendVersionCheck === 'function') {
+                window.__onPortalBackendVersionCheck(isOutdated, res.backendVersion || '');
+              }
             }
-            return parsed.result;
+            if (isReadOnly && dedupeKey) {
+              MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: res };
+            }
+            return res;
           }
-          const appErr = new Error((parsed && parsed.error) || 'Server error. Please try again.');
+          let rawErr = (parsed && parsed.error) || 'Server error. Please try again.';
+          if (/Unknown or unauthorized API function/i.test(rawErr)) {
+            window.__portalBackendOutdated = true;
+            if (typeof window.__onPortalBackendVersionCheck === 'function') {
+              window.__onPortalBackendVersionCheck(true, '');
+            }
+            rawErr = 'Your live Google Apps Script backend is still running an older version that does not support "' + fnName + '". Paste the latest Code.gs into script.google.com and click Deploy -> Manage deployments -> Edit -> Version: New version -> Deploy.';
+          }
+          const appErr = new Error(rawErr);
           appErr.isAppError = true;
           throw appErr;
         })
@@ -12068,6 +12214,7 @@
       btn.addEventListener('click', function () {
         if (isEventFrozen) return;
         syncOrganizerVisualMode(btn.getAttribute('data-edit-visual-mode'));
+        if (typeof renderEditHeaderLivePreview === 'function') renderEditHeaderLivePreview();
       });
     });
 
@@ -12167,11 +12314,84 @@
       renderOrganizerPassAnimMiniPreview(false);
     }
 
+    function renderEditHeaderLivePreview() {
+      const box = document.getElementById('editHeaderLivePreview');
+      if (!box) return;
+      const logoWrap = document.getElementById('editHeaderPrevLogoWrap');
+      const logoImg = document.getElementById('editHeaderPrevLogoImg');
+      const titleEl = document.getElementById('editHeaderPrevTitle');
+      const subEl = document.getElementById('editHeaderPrevSub');
+      const metaEl = document.getElementById('editHeaderPrevMeta');
+
+      const previewSettings = {
+        eventTheme: pendingEventTheme || currentEventSettings.eventTheme || 'navy',
+        eventPassBg: pendingEditVisualMode === 'custom' ? (pendingEventPassBg || '') : ''
+      };
+      const theme = getEventThemeConfig(previewSettings.eventTheme);
+      const art = getEffectiveEventBgArt(previewSettings);
+      box.style.background =
+        'linear-gradient(135deg, ' + theme.veilStart + ' 0%, ' + theme.veilMid + ' 52%, ' + theme.veilEnd + ' 100%), url("' + art + '")';
+      box.style.backgroundSize = 'cover';
+      box.style.backgroundPosition = 'center';
+
+      const logoSrc = pendingEventLogo || '';
+      if (logoWrap && logoImg) {
+        if (logoSrc) {
+          logoImg.src = logoSrc;
+          logoWrap.style.display = 'flex';
+        } else {
+          logoImg.removeAttribute('src');
+          logoWrap.style.display = 'none';
+        }
+      }
+      const evNameVal = (document.getElementById('editEventName') && document.getElementById('editEventName').value.trim()) || currentEventSettings.eventName || 'Your Event Name';
+      const evSubVal = (document.getElementById('editEventSubtitle') && document.getElementById('editEventSubtitle').value.trim()) || currentEventSettings.eventSubtitle || '';
+      const evDateVal = (document.getElementById('editEventDate') && document.getElementById('editEventDate').value.trim()) || currentEventSettings.eventDate || '';
+      const evTimeVal = (document.getElementById('editEventTime') && document.getElementById('editEventTime').value.trim()) || currentEventSettings.eventTime || '';
+      const evPlaceVal = (document.getElementById('editEventPlace') && document.getElementById('editEventPlace').value.trim()) || currentEventSettings.eventPlace || '';
+      if (titleEl) titleEl.textContent = evNameVal;
+      if (subEl) {
+        subEl.textContent = evSubVal;
+        subEl.style.display = evSubVal ? 'block' : 'none';
+      }
+      if (metaEl) {
+        const metaText = [formatEventDateDisplay(evDateVal), evTimeVal, evPlaceVal].filter(Boolean).join(' • ');
+        metaEl.textContent = metaText;
+        metaEl.style.display = metaText ? 'block' : 'none';
+      }
+    }
+
+    ['editEventName', 'editEventSubtitle', 'editEventDate', 'editEventTime', 'editEventPlace'].forEach(function (fid) {
+      const inp = document.getElementById(fid);
+      if (inp) inp.addEventListener('input', renderEditHeaderLivePreview);
+    });
+
+    (function initBackendVersionBanner() {
+      const banner = document.getElementById('backendUpdateBanner');
+      const dismissBtn = document.getElementById('dismissBackendBannerBtn');
+      let dismissed = false;
+      if (dismissBtn && banner) {
+        dismissBtn.addEventListener('click', function () {
+          dismissed = true;
+          banner.classList.remove('visible');
+        });
+      }
+      window.__onPortalBackendVersionCheck = function (isOutdated) {
+        if (!banner) return;
+        if (isOutdated && !dismissed) banner.classList.add('visible');
+        else if (!isOutdated) banner.classList.remove('visible');
+      };
+      if (window.__portalBackendOutdated && banner) {
+        banner.classList.add('visible');
+      }
+    })();
+
     document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (isEventFrozen) return;
         const picked = btn.getAttribute('data-theme-pick');
         syncOrganizerThemePicker(picked);
+        renderEditHeaderLivePreview();
       });
     });
 
@@ -12197,8 +12417,9 @@
       if (stEl) {
         stEl.textContent = statusMsg || (pendingEventLogo
           ? 'Event logo ready — click "Save Event Header Settings" to apply on the Event Name header.'
-          : 'PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header only.');
+          : 'PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header on your Event Page & Participant Passes.');
       }
+      renderEditHeaderLivePreview();
     }
 
     function syncOrganizerPassBgPreview(bgUrl, statusMsg) {
@@ -12229,6 +12450,7 @@
           : 'No custom photo uploaded. Currently using the selected Event Theme artwork.');
       }
       renderOrganizerPassAnimMiniPreview(false);
+      renderEditHeaderLivePreview();
     }
 
     function formatEventDateDisplay(isoDate) {
@@ -12362,6 +12584,15 @@
 
       syncHeaderForCurrentView();
       applyRegistrationWindowUi();
+      renderEditHeaderLivePreview();
+      const orgPillEl = document.getElementById('orgDashEventPill');
+      if (orgPillEl && activeEventId) {
+        const pillText = (activeEventId ? activeEventId + ' • ' : '') +
+          (activeDashboardMode === 'user' ? 'Event Data Manager' : '1. Organizer Dashboard');
+        orgPillEl.innerHTML = (currentEventSettings.eventLogo
+          ? '<img class="org-pill-logo" src="' + escapeHtml(currentEventSettings.eventLogo) + '" alt="" />'
+          : '') + escapeHtml(pillText);
+      }
 
       const roleEvName = document.getElementById('roleEventName');
       const roleEvMeta = document.getElementById('roleEventMeta');
@@ -14157,6 +14388,23 @@
       document.getElementById('ueStatParticipants').textContent = totalParts;
 
       renderUserEventsTable();
+
+      // Smart background prefetch of the top active event so opening Event Data Manager is instant
+      if (userSessionToken && userEvents.length > 0) {
+        const topEv = userEvents.find(function (ev) { return !ev.isFrozen && ev.status === 'Active'; }) || userEvents[0];
+        if (topEv && topEv.eventId && !swrGet('udash_' + topEv.eventId, 45000)) {
+          const prefetchEvId = topEv.eventId;
+          setTimeout(function () {
+            if (!userSessionToken || currentViewId !== 'viewUserEvents') return;
+            google.script.run
+              .withSuccessHandler(function (d) {
+                if (d && d.ok) swrSet('udash_' + (d.eventId || prefetchEvId), d);
+              })
+              .withFailureHandler(function () {})
+              .getUserEventDashboard(userSessionToken, prefetchEvId);
+          }, 350);
+        }
+      }
     }
 
     function renderUserEventsTable() {
@@ -15569,6 +15817,7 @@
       const runner = google.script.run
         .withSuccessHandler(function (data) {
           setBtnLoading(addFieldBtn, false);
+          if (typeof swrClearAll === 'function') swrClearAll();
           renderOrganizerData(data);
           setAlert(fieldsAlert, successMessage || 'Participant registration fields updated!', 'success');
         })
@@ -16293,6 +16542,7 @@
             document.getElementById('statTotal').textContent = total;
             document.getElementById('statCheckedIn').textContent = checkedIn;
             document.getElementById('statPending').textContent = pending;
+            if (typeof swrClearAll === 'function') swrClearAll();
             renderAttendeeTable();
             syncCheckInDeskView({ total: total, checkedIn: checkedIn, pending: pending });
           } else {
@@ -16719,6 +16969,7 @@
           setBtnLoading(saveEditPartBtn, false);
           saveEditPartText.textContent = 'Save Changes';
           closeEditParticipantModal();
+          if (typeof swrClearAll === 'function') swrClearAll();
           if (res && res.dashboard) {
             renderOrganizerData(res.dashboard);
           } else {
@@ -17138,10 +17389,50 @@
       const runner = google.script.run
         .withSuccessHandler(function (res) {
           setBtnLoading(saveSettingsBtn, false);
-          applyEventHeaderSettings(res.settings);
+          if (typeof swrClearAll === 'function') swrClearAll();
+          const savedSettings = (res && res.settings) ? res.settings : settingsPayload;
+          const backendDroppedLogo = Boolean(
+            settingsPayload.eventLogo &&
+            res && res.settings &&
+            !Object.prototype.hasOwnProperty.call(res.settings, 'eventLogo')
+          );
+          applyEventHeaderSettings(savedSettings);
+          if (eventHeaderEl) {
+            eventHeaderEl.dataset.logo = currentEventSettings.eventLogo || '';
+          }
+          if (Array.isArray(userEvents) && activeEventId) {
+            const matchedEv = userEvents.find(function (ev) { return ev.eventId === activeEventId; });
+            if (matchedEv) {
+              matchedEv.eventName = currentEventSettings.eventName;
+              matchedEv.eventSubtitle = currentEventSettings.eventSubtitle;
+              matchedEv.organizerName = currentEventSettings.organizerName;
+              matchedEv.eventDate = currentEventSettings.eventDate;
+              matchedEv.eventTime = currentEventSettings.eventTime;
+              matchedEv.eventPlace = currentEventSettings.eventPlace;
+              matchedEv.eventLogo = currentEventSettings.eventLogo;
+              matchedEv.eventTheme = currentEventSettings.eventTheme;
+              matchedEv.hasCustomPassBg = Boolean(currentEventSettings.eventPassBg);
+              matchedEv.regStartDate = currentEventSettings.regStartDate;
+              matchedEv.regEndDate = currentEventSettings.regEndDate;
+              matchedEv.eventPassAnim = currentEventSettings.eventPassAnim;
+              renderUserEventsTable();
+            }
+          }
           if (typeof res.isFrozen === 'boolean') {
             applyFrozenState(res.isFrozen);
             renderAttendeeTable();
+          }
+          if (backendDroppedLogo) {
+            if (typeof window.__onPortalBackendVersionCheck === 'function') {
+              window.__onPortalBackendVersionCheck(true, '');
+            }
+            setAlert(
+              settingsAlert,
+              'Event text saved, but your live Google Apps Script backend is still on an older version that does not save Event Logo / Theme / Pass Animation yet. Paste the latest Code.gs into script.google.com and click Deploy -> Manage deployments -> Edit -> New version -> Deploy.',
+              'warn'
+            );
+            showToast('Update Code.gs New version in Apps Script to save Event Logo', 'warn');
+            return;
           }
           setAlert(
             settingsAlert,
