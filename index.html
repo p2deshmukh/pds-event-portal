@@ -7168,25 +7168,209 @@
       border-color: var(--header-start);
       animation: aboutFocusPulse 1.1s ease-out;
     }
-    .about-facilities-grid {
+    .about-hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 28px 30px 26px;
+      background: linear-gradient(135deg, #9A1810 0%, #6E0F09 55%, #3B0907 100%);
+      color: #FFFBF5;
+      border: 1px solid rgba(254, 240, 138, 0.28);
+      box-shadow: 0 18px 40px -18px rgba(110, 15, 9, 0.45);
+    }
+    .about-hero-ornament {
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .about-hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .about-hero-crest {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 251, 245, 0.12);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    }
+    .about-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #FEF08A;
+      margin-bottom: 6px;
+    }
+    .about-hero-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(22px, 2.8vw, 31px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .about-hero-lead {
+      position: relative;
+      z-index: 1;
+      margin: 14px 0 0 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: rgba(255, 251, 245, 0.90);
+      max-width: 78ch;
+    }
+    .about-metrics-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .about-metric-pill {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+    }
+    .about-metric-val {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #FEF08A;
+      line-height: 1.2;
+    }
+    .about-metric-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 251, 245, 0.86);
+      margin-top: 2px;
+    }
+
+    .about-section-block {
+      margin-top: 24px;
+    }
+    .about-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .about-section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--header-start);
+      margin-bottom: 3px;
+    }
+    .about-section-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .about-roles-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 16px;
+    }
+    .about-role-card {
+      padding: 16px 17px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .about-role-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9A1810;
+    }
+    .about-role-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: #FEF2F2;
+      border: 1px solid #F4A39A;
+      color: #9A1810;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .about-role-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .about-role-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .about-facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
     }
     .about-facility-card {
-      padding: 14px 15px;
-      border-radius: 14px;
+      padding: 16px 17px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: #FFFFFF;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .about-facility-card:hover {
+      transform: translateY(-2px);
+      border-color: #E8A59C;
+      box-shadow: 0 12px 24px -16px rgba(154, 24, 16, 0.25);
+    }
+    .about-facility-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
     .about-facility-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -7195,46 +7379,108 @@
       border: 1px solid #F4A39A;
       flex-shrink: 0;
     }
+    .about-facility-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      opacity: 0.72;
+    }
     .about-facility-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
       line-height: 1.3;
     }
     .about-facility-desc {
-      font-size: 12.2px;
-      line-height: 1.5;
+      font-size: 12.5px;
+      line-height: 1.55;
       color: var(--text-muted);
       margin: 0;
     }
-    .about-impact-callout {
-      margin-top: 18px;
-      padding: 15px 18px;
+
+    .about-usecases-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding: 13px 16px;
       border-radius: 14px;
-      border: 1.5px solid #E8B57C;
-      background: linear-gradient(135deg, #FFF8EE 0%, #FEF2F2 100%);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-subtle);
+    }
+    .about-usecases-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .about-usecase-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .about-impact-callout {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1.5px solid #E5A96D;
+      background: linear-gradient(135deg, #FFF9F0 0%, #FEF2F2 65%, #FFF4E6 100%);
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 15px;
+      box-shadow: 0 12px 28px -18px rgba(154, 24, 16, 0.28);
     }
     .about-impact-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #B52016, #7F120C);
       color: #FEF08A;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
+      box-shadow: 0 6px 14px rgba(154, 24, 16, 0.28);
+    }
+    .about-impact-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9A1810;
+      margin-bottom: 4px;
     }
     .about-impact-text {
-      font-size: 13px;
+      font-size: 13.8px;
       font-weight: 600;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #4A1812;
       margin: 0;
+    }
+    .about-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .about-cta-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     html[data-color-mode="dark"] .hero-quick-btn {
@@ -7261,24 +7507,41 @@
       border-color: #D93223;
       color: #FFFFFF;
     }
+    html[data-color-mode="dark"] .about-role-card,
     html[data-color-mode="dark"] .about-facility-card {
       background: rgba(34, 26, 44, 0.92);
       border-color: rgba(255, 255, 255, 0.12);
     }
+    html[data-color-mode="dark"] .about-role-step {
+      color: #FCA5A5;
+    }
+    html[data-color-mode="dark"] .about-role-num,
     html[data-color-mode="dark"] .about-facility-icon {
       background: rgba(181, 32, 22, 0.25);
       color: #FCA5A5;
       border-color: rgba(248, 113, 113, 0.36);
     }
+    html[data-color-mode="dark"] .about-usecase-chip {
+      background: rgba(34, 26, 44, 0.90);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #F3EFEA;
+    }
     html[data-color-mode="dark"] .about-impact-callout {
-      background: linear-gradient(135deg, rgba(120, 53, 15, 0.28) 0%, rgba(154, 24, 16, 0.28) 100%);
-      border-color: rgba(251, 191, 36, 0.36);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.30) 0%, rgba(154, 24, 16, 0.30) 100%);
+      border-color: rgba(251, 191, 36, 0.40);
+    }
+    html[data-color-mode="dark"] .about-impact-kicker {
+      color: #FCD34D;
     }
     html[data-color-mode="dark"] .about-impact-text {
       color: #FEF3C7;
     }
 
     @media (max-width: 900px) {
+      .about-metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-roles-grid,
       .about-facilities-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -7287,8 +7550,24 @@
       .portal-home-section {
         padding: 16px;
       }
+      .about-hero-banner {
+        padding: 20px 18px;
+      }
+      .about-hero-top {
+        align-items: flex-start;
+        gap: 13px;
+      }
+      .about-hero-crest {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+      }
+      .about-roles-grid,
       .about-facilities-grid {
         grid-template-columns: 1fr;
+      }
+      .about-impact-callout {
+        padding: 16px;
       }
       .guide-controls-bar {
         flex-wrap: wrap;
@@ -7401,6 +7680,89 @@
     .backend-sync-banner.visible {
       display: flex;
     }
+    .event-organizer-line {
+      margin: 6px 0 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #FEF3C7;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-header-preview-org {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #FEF08A;
+      margin-top: 3px;
+    }
+    .pass-event-subtitle {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 251, 245, 0.92);
+      margin-top: 4px;
+      line-height: 1.38;
+      max-width: 92%;
+    }
+    .pass-event-organizer {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FEF08A;
+      margin-top: 5px;
+      letter-spacing: 0.02em;
+    }
+    .event-boot-loader {
+      display: none;
+      padding: 36px 20px;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .event-boot-loader.visible {
+      display: flex;
+    }
+    .event-boot-spinner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid rgba(181, 32, 22, 0.18);
+      border-top-color: #B52016;
+      animation: bootSpin 0.8s linear infinite;
+    }
+    @keyframes bootSpin {
+      to { transform: rotate(360deg); }
+    }
+    .event-boot-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .event-boot-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 380px;
+    }
+    .event-boot-bars {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .event-boot-bar {
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(181, 32, 22, 0.07) 25%, rgba(181, 32, 22, 0.14) 50%, rgba(181, 32, 22, 0.07) 75%);
+      background-size: 200% 100%;
+      animation: bootShimmer 1.3s ease-in-out infinite;
+    }
+    @keyframes bootShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
   </style>
 </head>
@@ -7472,12 +7834,12 @@
       <header
         id="eventHeaderEl"
         class="event-header"
-        data-event-name="Annual Community Event 2026"
-        data-event-subtitle="Official Event Portal — Register or Manage Check-In"
-        data-organizer="Event Organizing Committee"
-        data-date="2026-12-15"
-        data-time="10:00 AM – 4:00 PM"
-        data-place="Main Auditorium, City Convention Center"
+        data-event-name=""
+        data-event-subtitle=""
+        data-organizer=""
+        data-date=""
+        data-time=""
+        data-place=""
         data-logo=""
         data-theme="navy"
         data-pass-bg=""
@@ -7485,7 +7847,7 @@
         data-reg-end=""
         data-pass-anim="classic"
         data-frozen="false"
-        data-event-id="EVT-001"
+        data-event-id=""
         data-requested-event=""
         data-direct-participant="false"
         data-direct-checkin="false"
@@ -7511,12 +7873,24 @@
           <div style="min-width: 0; flex: 1;">
             <h1 id="eventTitleHeading" class="event-title">PDs' Event Invitation and Registration Portal</h1>
             <p id="eventSubtitleHeading" class="event-subtitle" style="display: none;"></p>
+            <p id="eventOrganizerHeading" class="event-organizer-line" style="display: none;"></p>
           </div>
         </div>
         <div id="eventMetaBar" class="event-meta-list" style="display: none;"></div>
       </header>
 
       <div class="card-body">
+        <div id="eventBootLoader" class="event-boot-loader" role="status" aria-live="polite">
+          <div class="event-boot-spinner" aria-hidden="true"></div>
+          <div id="eventBootLoaderTitle" class="event-boot-title">Loading Event Details...</div>
+          <div id="eventBootLoaderSub" class="event-boot-sub">Fetching the latest event header, theme, and registration form.</div>
+          <div class="event-boot-bars" aria-hidden="true">
+            <div class="event-boot-bar" style="width: 100%;"></div>
+            <div class="event-boot-bar" style="width: 82%;"></div>
+            <div class="event-boot-bar" style="width: 68%;"></div>
+          </div>
+          <button type="button" id="eventBootRetryBtn" class="btn btn-primary btn-sm" style="display: none; margin-top: 6px;">Retry Loading Event</button>
+        </div>
         <!-- ============================================================
              VIEW 0: VERY FIRST PORTAL GATE (2026 ARTISTIC EDITORIAL BENTO SHOWCASE)
              ============================================================ -->
@@ -7650,79 +8024,206 @@
             <span class="role-pill">About Portal</span>
           </div>
 
-          <div id="aboutPortalSection" class="portal-home-section" style="margin-top: 6px;">
-            <div class="portal-home-section-head" style="margin-bottom: 8px;">
-              <div>
-                <div class="portal-home-eyebrow">&#10022; About the Platform</div>
-                <h2 id="aboutPortalHeading" class="portal-home-title">About PDs' Event Invitation and Registration Portal</h2>
+          <div id="aboutPortalSection" style="margin-top: 4px;">
+            <!-- Editorial Brand Hero -->
+            <div class="about-hero-banner">
+              <svg class="about-hero-ornament" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" stroke="#FEF08A" stroke-width="1.2" stroke-dasharray="4 5"/>
+                <circle cx="60" cy="60" r="35" stroke="#FEF3C7" stroke-width="1"/>
+                <path d="M60 8C67 34 86 53 112 60C86 67 67 86 60 112C53 86 34 67 8 60C34 53 53 34 60 8Z" stroke="#FEF08A" stroke-width="1.4" fill="#FEF08A" fill-opacity="0.12"/>
+              </svg>
+              <div class="about-hero-top">
+                <div class="about-hero-crest" aria-hidden="true">
+                  <svg width="46" height="46" viewBox="0 0 120 120" fill="none">
+                    <defs>
+                      <linearGradient id="aboutCrestG" x1="8" y1="8" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#D93223"/>
+                        <stop offset="55%" stop-color="#9A1810"/>
+                        <stop offset="100%" stop-color="#580A06"/>
+                      </linearGradient>
+                      <linearGradient id="aboutGoldG" x1="28" y1="16" x2="92" y2="104" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FEF9C3"/>
+                        <stop offset="50%" stop-color="#FBBF24"/>
+                        <stop offset="100%" stop-color="#D97706"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#aboutCrestG)"/>
+                    <rect x="33" y="18" width="54" height="84" rx="13" fill="#1E1426" stroke="url(#aboutGoldG)" stroke-width="2.8"/>
+                    <rect x="38" y="25" width="44" height="70" rx="8.5" fill="#FFFBF5"/>
+                    <rect x="42" y="30" width="36" height="19" rx="5" fill="url(#aboutCrestG)"/>
+                    <path d="M60 33.8L61.7 37.8L65.7 39.5L61.7 41.2L60 45.2L58.3 41.2L54.3 39.5L58.3 37.8L60 33.8Z" fill="#FEF08A"/>
+                    <rect x="47" y="55" width="26" height="26" rx="5.5" fill="#FEF3F1" stroke="#F4A39A" stroke-width="1.6"/>
+                    <rect x="52" y="60" width="6.5" height="6.5" rx="1.4" stroke="#9A1810" stroke-width="2.1"/>
+                    <rect x="61.5" y="60" width="6.5" height="6.5" rx="1.4" stroke="#D97706" stroke-width="2.1"/>
+                    <rect x="52" y="69.5" width="6.5" height="6.5" rx="1.4" stroke="#9A1810" stroke-width="2.1"/>
+                    <rect x="62" y="70" width="5.5" height="5.5" rx="1.2" fill="#B52016"/>
+                    <circle cx="84" cy="30" r="11.5" fill="#10B981" stroke="#FFFBF5" stroke-width="2.6"/>
+                    <path d="M79.5 30.2L82.6 33.2L89 26.8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div style="min-width: 0; flex: 1;">
+                  <div class="about-hero-eyebrow">&#10022; About the Platform</div>
+                  <h2 id="aboutPortalHeading" class="about-hero-title">PDs' Event Invitation and Registration Portal</h2>
+                </div>
+              </div>
+              <p class="about-hero-lead">
+                A modern, all-in-one digital event hospitality platform built to simplify every step of hosting memorable events &mdash; from crafting branded invitations and capturing clean participant registrations to issuing animated scannable QR entry passes and running instant gate check-ins. Designed with a paperless, mobile-first experience so organizers can focus on welcoming guests effortlessly.
+              </p>
+              <div class="about-metrics-strip" aria-label="Key platform highlights">
+                <div class="about-metric-pill">
+                  <div class="about-metric-val">Real-Time</div>
+                  <div class="about-metric-lbl">Live Registrations &amp; Entry</div>
+                </div>
+                <div class="about-metric-pill">
+                  <div class="about-metric-val">7 Pass Styles</div>
+                  <div class="about-metric-lbl">Classic + P1&ndash;P6 Animations</div>
+                </div>
+                <div class="about-metric-pill">
+                  <div class="about-metric-val">&lt; 1 Second</div>
+                  <div class="about-metric-lbl">Camera QR Gate Check-In</div>
+                </div>
+                <div class="about-metric-pill">
+                  <div class="about-metric-val">Zero Paper</div>
+                  <div class="about-metric-lbl">PNG Passes, PDF &amp; CSV</div>
+                </div>
               </div>
             </div>
-            <p class="portal-home-sub">
-              <strong>PDs' Event Invitation and Registration Portal</strong> is a modern, cloud-connected digital platform engineered to simplify every stage of event hospitality &mdash; from designing refined event invitations and collecting participant registrations to issuing scannable QR entry passes and conducting effortless gate check-ins. Built for community gatherings, cultural celebrations, marathons, educational seminars, and institutional conferences, the portal eliminates paper clutter and manual spreadsheets with an intuitive, mobile-first workflow.
-            </p>
 
-            <div class="about-facilities-grid">
-              <div class="about-facility-card">
-                <span class="about-facility-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                </span>
-                <div class="about-facility-title">Branded Themes &amp; Custom Artwork</div>
-                <p class="about-facility-desc">Choose from 5 curated artistic portal themes or upload a custom event background photo and event logo, with optional registration start and end dates.</p>
+            <!-- 3-Role Ecosystem Strip -->
+            <div class="about-section-block">
+              <div class="about-section-head">
+                <div>
+                  <div class="about-section-kicker">End-to-End Ecosystem</div>
+                  <h3 class="about-section-heading">Seamless for Organizers, Guests &amp; Gate Teams</h3>
+                </div>
               </div>
-
-              <div class="about-facility-card">
-                <span class="about-facility-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                </span>
-                <div class="about-facility-title">Dynamic Registration Forms</div>
-                <p class="about-facility-desc">Customize participant fields on the fly with automated serial numbering, smart field validation, and built-in duplicate registration protection.</p>
-              </div>
-
-              <div class="about-facility-card">
-                <span class="about-facility-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                </span>
-                <div class="about-facility-title">Animated &amp; Downloadable QR Passes</div>
-                <p class="about-facility-desc">Every participant receives a unique Acknowledgement Number, scannable QR pass with 6 selectable animation styles, one-tap PNG download, calendar export (.ics), and WhatsApp sharing.</p>
-              </div>
-
-              <div class="about-facility-card">
-                <span class="about-facility-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </span>
-                <div class="about-facility-title">Express Mobile QR Check-In Desk</div>
-                <p class="about-facility-desc">Dedicated PIN-protected Check-In Desk allows hosts and volunteers to scan guest QR codes or verify Acknowledgement Numbers in under a second.</p>
-              </div>
-
-              <div class="about-facility-card">
-                <span class="about-facility-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                </span>
-                <div class="about-facility-title">Live Event Data &amp; PDF/CSV Reports</div>
-                <p class="about-facility-desc">Manage registrations in real time, generate printable Event QR invitation posters, and export organized attendance sheets in PDF and CSV formats.</p>
-              </div>
-
-              <div class="about-facility-card">
-                <span class="about-facility-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </span>
-                <div class="about-facility-title">Secure, Responsive &amp; Accessible</div>
-                <p class="about-facility-desc">Role-isolated access for Organizers, Check-In Desks, and Portal Admins, crafted for smooth performance across smartphones, tablets, and desktops in Light &amp; Dark modes.</p>
+              <div class="about-roles-grid">
+                <div class="about-role-card">
+                  <div class="about-role-step"><span class="about-role-num">01</span> Event Organizers</div>
+                  <div class="about-role-title">Design, Publish &amp; Manage</div>
+                  <p class="about-role-desc">Set up an event in minutes with custom logos, curated themes or custom artwork, registration windows, live participant editing, QR posters, and one-click PDF/CSV reports.</p>
+                </div>
+                <div class="about-role-card">
+                  <div class="about-role-step"><span class="about-role-num">02</span> Participants &amp; Guests</div>
+                  <div class="about-role-title">Register &amp; Collect Digital Pass</div>
+                  <p class="about-role-desc">Scan the invitation QR or tap the event link, submit details cleanly from any phone, download a high-resolution collectible PNG pass, save to calendar, or retrieve passes anytime.</p>
+                </div>
+                <div class="about-role-card">
+                  <div class="about-role-step"><span class="about-role-num">03</span> Gate Check-In Desk</div>
+                  <div class="about-role-title">Scan &amp; Verify Instantly</div>
+                  <p class="about-role-desc">Volunteers sign into a PIN-scoped Check-In Desk on any smartphone camera to scan QR passes or enter Acknowledgement Numbers with instant duplicate-entry protection.</p>
+                </div>
               </div>
             </div>
 
+            <!-- Core Platform Facilities -->
+            <div class="about-section-block">
+              <div class="about-section-head">
+                <div>
+                  <div class="about-section-kicker">Platform Facilities</div>
+                  <h3 class="about-section-heading">Everything Needed to Host with Confidence</h3>
+                </div>
+              </div>
+              <div class="about-facilities-grid">
+                <div class="about-facility-card">
+                  <div class="about-facility-head">
+                    <span class="about-facility-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </span>
+                    <span class="about-facility-tag">01</span>
+                  </div>
+                  <div class="about-facility-title">Branded Themes, Custom Photos &amp; Logo</div>
+                  <p class="about-facility-desc">Choose between 5 curated artistic portal themes or upload a custom event background photo and official event logo, with optional registration start and end dates.</p>
+                </div>
+
+                <div class="about-facility-card">
+                  <div class="about-facility-head">
+                    <span class="about-facility-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </span>
+                    <span class="about-facility-tag">02</span>
+                  </div>
+                  <div class="about-facility-title">Dynamic Forms &amp; Duplicate Guard</div>
+                  <p class="about-facility-desc">Tailor registration fields per event with automatic per-event serial numbering, smart validation, and built-in duplicate mobile/email registration prevention.</p>
+                </div>
+
+                <div class="about-facility-card">
+                  <div class="about-facility-head">
+                    <span class="about-facility-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    </span>
+                    <span class="about-facility-tag">03</span>
+                  </div>
+                  <div class="about-facility-title">Animated &amp; Collectible QR Passes</div>
+                  <p class="about-facility-desc">Every participant receives a unique Acknowledgement Number, scannable QR entry pass with 6 live animation styles, high-res PNG download, calendar (.ics), and WhatsApp share.</p>
+                </div>
+
+                <div class="about-facility-card">
+                  <div class="about-facility-head">
+                    <span class="about-facility-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </span>
+                    <span class="about-facility-tag">04</span>
+                  </div>
+                  <div class="about-facility-title">Express Mobile QR Check-In Desk</div>
+                  <p class="about-facility-desc">Dedicated event-scoped Check-In Desk supports live smartphone camera QR scanning, photo QR upload, and instant Acknowledgement Number lookup with audio feedback.</p>
+                </div>
+
+                <div class="about-facility-card">
+                  <div class="about-facility-head">
+                    <span class="about-facility-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </span>
+                    <span class="about-facility-tag">05</span>
+                  </div>
+                  <div class="about-facility-title">Live Dashboard, Posters &amp; Exports</div>
+                  <p class="about-facility-desc">Track registrations and attendance breakdowns live, edit or remove entries safely, generate printable Event QR Posters, and export clean PDF summaries and CSV reports.</p>
+                </div>
+
+                <div class="about-facility-card">
+                  <div class="about-facility-head">
+                    <span class="about-facility-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <span class="about-facility-tag">06</span>
+                  </div>
+                  <div class="about-facility-title">Role-Isolated Security &amp; Auto-Freeze</div>
+                  <p class="about-facility-desc">Strict separation between Event Owners, Check-In Desks, and Portal Admins, automatic read-only archiving after the event date, and responsive Light &amp; Dark modes.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ideal For Use Cases -->
+            <div class="about-usecases-bar" aria-label="Ideal event types">
+              <span class="about-usecases-label">Ideal For:</span>
+              <span class="about-usecase-chip">Marathons &amp; Sports Meets</span>
+              <span class="about-usecase-chip">Community Gatherings</span>
+              <span class="about-usecase-chip">Cultural Celebrations</span>
+              <span class="about-usecase-chip">Educational Seminars</span>
+              <span class="about-usecase-chip">Institutional Conferences</span>
+              <span class="about-usecase-chip">Social &amp; Youth Drives</span>
+            </div>
+
+            <!-- Purpose & Community Empowerment Spotlight -->
             <div class="about-impact-callout" role="note">
               <span class="about-impact-badge" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </span>
-              <p class="about-impact-text">
-                All the Rights are reserved with Mr. Prashant Deshmukh, and part of the income from this portal will be used in community empowerment through Tapi Yuva Krida Evm Samajik Vikas Samiti.
-              </p>
+              <div>
+                <div class="about-impact-kicker">Ownership &amp; Community Empowerment</div>
+                <p class="about-impact-text">
+                  All the Rights are reserved with Mr. Prashant Deshmukh, and part of the income from this portal will be used in community empowerment through Tapi Yuva Krida Evm Samajik Vikas Samiti.
+                </p>
+              </div>
             </div>
 
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;">
+            <!-- Action Footer -->
+            <div class="about-cta-bar">
               <button type="button" class="btn btn-neutral btn-sm" data-go="viewPortalGate">&larr; Back to Home</button>
-              <button type="button" id="aboutContinueLoginBtn" class="btn btn-primary btn-sm">Continue to User Login &rarr;</button>
+              <div class="about-cta-right">
+                <button type="button" id="aboutWatchGuideBtn" class="btn btn-secondary btn-sm">&#9654; Watch How to Use</button>
+                <button type="button" id="aboutContinueLoginBtn" class="btn btn-primary btn-sm">Continue to User Login &rarr;</button>
+              </div>
             </div>
           </div>
         </section>
@@ -8483,6 +8984,8 @@
                     </svg>
                   </div>
                   <h2 id="passEventTitle" class="pass-event-title">Official Event Pass</h2>
+                  <div id="passEventSubtitle" class="pass-event-subtitle" style="display: none;"></div>
+                  <div id="passEventOrganizer" class="pass-event-organizer" style="display: none;"></div>
                   <div id="passEventMeta" class="pass-event-meta"></div>
                 </div>
               </div>
@@ -8721,6 +9224,7 @@
                   <div style="min-width: 0; flex: 1;">
                     <div id="editHeaderPrevTitle" class="live-header-preview-title">Event Name</div>
                     <div id="editHeaderPrevSub" class="live-header-preview-sub"></div>
+                    <div id="editHeaderPrevOrg" class="live-header-preview-org"></div>
                     <div id="editHeaderPrevMeta" class="live-header-preview-meta"></div>
                   </div>
                 </div>
@@ -11181,44 +11685,71 @@
     const encodedMeta = (params.get('e') || '').trim();
     const requestedMode = (params.get('mode') || params.get('role') || '').trim().toLowerCase();
 
-    if (requestedEventId && encodedMeta) {
+    const hasEncodedMeta = Boolean(requestedEventId && encodedMeta);
+    if (hasEncodedMeta) {
       hydrateEventFromUrlParam(db, requestedEventId, encodedMeta);
     }
 
     const directParticipantMode = Boolean(requestedEventId && ['participant', 'register', 'p'].includes(requestedMode));
     const directCheckInMode = Boolean(requestedEventId && ['checkin', 'check-in', 'scanner'].includes(requestedMode));
 
-    const eventRec = requestedEventId
-      ? (getEventRecordById(db, requestedEventId) || getActiveOrganizerRecord(db))
-      : getActiveOrganizerRecord(db);
-    const settings = recToSettings(eventRec);
-    const fields = getFieldsForEvent(eventRec);
-    const frozen = isEventElapsed(settings.eventDate);
-    const activeEventId = eventRec ? eventRec.eventId : 'EVT-001';
-    const baseUrl = getBaseUrl();
-
     const liveApiUrl = getLiveApiUrl();
+    const baseUrl = getBaseUrl();
     const hdr = document.getElementById('eventHeaderEl');
+
+    const BOOTSTRAP_CACHE_PREFIX = 'pds_portal_bs_v1_';
+    const bsCacheKey = BOOTSTRAP_CACHE_PREFIX + (requestedEventId || 'default').toLowerCase();
+
+    let cachedLiveData = null;
+    if (liveApiUrl && requestedEventId) {
+      try {
+        const cachedRaw = localStorage.getItem(bsCacheKey);
+        if (cachedRaw) {
+          const cachedObj = JSON.parse(cachedRaw);
+          const d = cachedObj && cachedObj.data;
+          const cachedId = d && d.activeEventId ? String(d.activeEventId).trim().toUpperCase() : '';
+          if (d && d.ok && (!cachedId || cachedId === requestedEventId.toUpperCase())) {
+            cachedLiveData = d;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Never flash the fallback demo event (EVT-001) on live ?event=EVT-xxx links before the real event loads
+    const needsLiveWait = Boolean(liveApiUrl && requestedEventId && !cachedLiveData && !hasEncodedMeta);
+
+    const eventRec = requestedEventId
+      ? (getEventRecordById(db, requestedEventId) || (liveApiUrl ? null : getActiveOrganizerRecord(db)))
+      : getActiveOrganizerRecord(db);
+    const settings = eventRec ? recToSettings(eventRec) : {
+      eventName: '', eventSubtitle: '', organizerName: '', eventDate: '', eventTime: '', eventPlace: '',
+      eventLogo: '', eventTheme: 'navy', eventPassBg: '', regStartDate: '', regEndDate: '', eventPassAnim: 'classic'
+    };
+    const fields = eventRec ? getFieldsForEvent(eventRec) : [];
+    const frozen = eventRec ? isEventElapsed(settings.eventDate) : false;
+    const activeEventId = requestedEventId || (eventRec ? eventRec.eventId : 'EVT-001');
+
     if (hdr) {
-      hdr.dataset.eventName = settings.eventName;
-      hdr.dataset.eventSubtitle = settings.eventSubtitle;
-      hdr.dataset.organizer = settings.organizerName;
-      hdr.dataset.date = settings.eventDate;
-      hdr.dataset.time = settings.eventTime;
-      hdr.dataset.place = settings.eventPlace;
-      hdr.dataset.logo = settings.eventLogo || '';
-      hdr.dataset.theme = settings.eventTheme || 'navy';
-      hdr.dataset.passBg = settings.eventPassBg || '';
-      hdr.dataset.regStart = settings.regStartDate || '';
-      hdr.dataset.regEnd = settings.regEndDate || '';
-      hdr.dataset.passAnim = sanitizeEventPassAnim(settings.eventPassAnim);
+      hdr.dataset.eventLoading = needsLiveWait ? 'true' : 'false';
+      hdr.dataset.eventName = needsLiveWait ? '' : settings.eventName;
+      hdr.dataset.eventSubtitle = needsLiveWait ? '' : settings.eventSubtitle;
+      hdr.dataset.organizer = needsLiveWait ? '' : settings.organizerName;
+      hdr.dataset.date = needsLiveWait ? '' : settings.eventDate;
+      hdr.dataset.time = needsLiveWait ? '' : settings.eventTime;
+      hdr.dataset.place = needsLiveWait ? '' : settings.eventPlace;
+      hdr.dataset.logo = needsLiveWait ? '' : (settings.eventLogo || '');
+      hdr.dataset.theme = needsLiveWait ? 'navy' : (settings.eventTheme || 'navy');
+      hdr.dataset.passBg = needsLiveWait ? '' : (settings.eventPassBg || '');
+      hdr.dataset.regStart = needsLiveWait ? '' : (settings.regStartDate || '');
+      hdr.dataset.regEnd = needsLiveWait ? '' : (settings.regEndDate || '');
+      hdr.dataset.passAnim = needsLiveWait ? 'classic' : sanitizeEventPassAnim(settings.eventPassAnim);
       hdr.dataset.frozen = frozen ? 'true' : 'false';
       hdr.dataset.eventId = activeEventId;
       hdr.dataset.requestedEvent = requestedEventId;
       hdr.dataset.directParticipant = directParticipantMode ? 'true' : 'false';
       hdr.dataset.directCheckin = directCheckInMode ? 'true' : 'false';
       hdr.dataset.webappUrl = baseUrl;
-      hdr.dataset.fields = JSON.stringify(fields);
+      hdr.dataset.fields = JSON.stringify(needsLiveWait ? [] : fields);
       hdr.dataset.nextSerial = liveApiUrl ? '1' : String(getNextEventSerialNumber(db, activeEventId));
     }
 
@@ -11227,51 +11758,53 @@
     }
     wireAdminApiConnectCard(liveApiUrl);
 
-    const BOOTSTRAP_CACHE_PREFIX = 'pds_portal_bs_v1_';
-    const bsCacheKey = BOOTSTRAP_CACHE_PREFIX + (requestedEventId || 'default').toLowerCase();
-
-    if (liveApiUrl && requestedEventId) {
-      // Stale-while-revalidate: immediately paint last cached live event details in 0ms while refreshing live from Sheets
-      try {
-        const cachedRaw = localStorage.getItem(bsCacheKey);
-        if (cachedRaw) {
-          const cachedObj = JSON.parse(cachedRaw);
-          if (cachedObj && cachedObj.data && cachedObj.data.ok && hdr) {
-            const d = cachedObj.data;
-            const s = d.settings || {};
-            if (s.eventName) hdr.dataset.eventName = s.eventName;
-            if (s.eventSubtitle != null) hdr.dataset.eventSubtitle = s.eventSubtitle;
-            if (s.organizerName) hdr.dataset.organizer = s.organizerName;
-            if (s.eventDate != null) hdr.dataset.date = s.eventDate;
-            if (s.eventTime != null) hdr.dataset.time = s.eventTime;
-            if (s.eventPlace != null) hdr.dataset.place = s.eventPlace;
-            if (s.eventLogo != null) hdr.dataset.logo = s.eventLogo;
-            if (s.eventTheme != null) hdr.dataset.theme = s.eventTheme;
-            if (s.eventPassBg != null) hdr.dataset.passBg = s.eventPassBg;
-            if (s.regStartDate != null) hdr.dataset.regStart = s.regStartDate;
-            if (s.regEndDate != null) hdr.dataset.regEnd = s.regEndDate;
-            if (s.eventPassAnim != null) hdr.dataset.passAnim = sanitizeEventPassAnim(s.eventPassAnim);
-            if (typeof d.isFrozen === 'boolean') hdr.dataset.frozen = d.isFrozen ? 'true' : 'false';
-            if (d.activeEventId) hdr.dataset.eventId = d.activeEventId;
-            if (Array.isArray(d.fields) && d.fields.length) hdr.dataset.fields = JSON.stringify(d.fields);
-            if (d.nextSerialNumber != null) hdr.dataset.nextSerial = String(d.nextSerialNumber);
-          }
-        }
-      } catch (_) {}
+    if (cachedLiveData && hdr) {
+      const d = cachedLiveData;
+      const s = d.settings || {};
+      hdr.dataset.eventLoading = 'false';
+      if (s.eventName != null) hdr.dataset.eventName = s.eventName;
+      if (s.eventSubtitle != null) hdr.dataset.eventSubtitle = s.eventSubtitle;
+      if (s.organizerName != null) hdr.dataset.organizer = s.organizerName;
+      if (s.eventDate != null) hdr.dataset.date = s.eventDate;
+      if (s.eventTime != null) hdr.dataset.time = s.eventTime;
+      if (s.eventPlace != null) hdr.dataset.place = s.eventPlace;
+      if (s.eventLogo != null) hdr.dataset.logo = s.eventLogo;
+      if (s.eventTheme != null) hdr.dataset.theme = s.eventTheme;
+      if (s.eventPassBg != null) hdr.dataset.passBg = s.eventPassBg;
+      if (s.regStartDate != null) hdr.dataset.regStart = s.regStartDate;
+      if (s.regEndDate != null) hdr.dataset.regEnd = s.regEndDate;
+      if (s.eventPassAnim != null) hdr.dataset.passAnim = sanitizeEventPassAnim(s.eventPassAnim);
+      if (typeof d.isFrozen === 'boolean') hdr.dataset.frozen = d.isFrozen ? 'true' : 'false';
+      if (d.activeEventId) hdr.dataset.eventId = d.activeEventId;
+      if (Array.isArray(d.fields) && d.fields.length) hdr.dataset.fields = JSON.stringify(d.fields);
+      if (d.nextSerialNumber != null) hdr.dataset.nextSerial = String(d.nextSerialNumber);
     }
 
     if (liveApiUrl && typeof fetch === 'function') {
       if (requestedEventId) {
-        setTimeout(function () {
-          invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
-            .then(function (data) {
-              try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+        // Fire live event bootstrap immediately (no setTimeout delay) so real event renders as fast as possible
+        invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
+          .then(function (data) {
+            if (hdr) hdr.dataset.eventLoading = 'false';
+            try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+            const deliver = function () {
               if (typeof window.__syncLiveBootstrap === 'function') {
                 window.__syncLiveBootstrap(data);
+              } else {
+                setTimeout(deliver, 20);
               }
-            })
-            .catch(function () {});
-        }, 0);
+            };
+            deliver();
+          })
+          .catch(function (err) {
+            if (hdr) hdr.dataset.eventLoading = 'false';
+            const deliverErr = function () {
+              if (typeof window.__syncLiveBootstrapError === 'function') {
+                window.__syncLiveBootstrapError(err);
+              }
+            };
+            deliverErr();
+          });
       } else {
         // Root Welcome page: silently pre-warm backend immediately so User/Admin login responds faster
         setTimeout(function () {
@@ -12346,6 +12879,7 @@
       }
       const evNameVal = (document.getElementById('editEventName') && document.getElementById('editEventName').value.trim()) || currentEventSettings.eventName || 'Your Event Name';
       const evSubVal = (document.getElementById('editEventSubtitle') && document.getElementById('editEventSubtitle').value.trim()) || currentEventSettings.eventSubtitle || '';
+      const evOrgVal = (document.getElementById('editOrganizerName') && document.getElementById('editOrganizerName').value.trim()) || currentEventSettings.organizerName || '';
       const evDateVal = (document.getElementById('editEventDate') && document.getElementById('editEventDate').value.trim()) || currentEventSettings.eventDate || '';
       const evTimeVal = (document.getElementById('editEventTime') && document.getElementById('editEventTime').value.trim()) || currentEventSettings.eventTime || '';
       const evPlaceVal = (document.getElementById('editEventPlace') && document.getElementById('editEventPlace').value.trim()) || currentEventSettings.eventPlace || '';
@@ -12354,6 +12888,11 @@
         subEl.textContent = evSubVal;
         subEl.style.display = evSubVal ? 'block' : 'none';
       }
+      const orgEl = document.getElementById('editHeaderPrevOrg');
+      if (orgEl) {
+        orgEl.textContent = evOrgVal ? ('Organized by ' + evOrgVal) : '';
+        orgEl.style.display = evOrgVal ? 'block' : 'none';
+      }
       if (metaEl) {
         const metaText = [formatEventDateDisplay(evDateVal), evTimeVal, evPlaceVal].filter(Boolean).join(' • ');
         metaEl.textContent = metaText;
@@ -12361,7 +12900,7 @@
       }
     }
 
-    ['editEventName', 'editEventSubtitle', 'editEventDate', 'editEventTime', 'editEventPlace'].forEach(function (fid) {
+    ['editEventName', 'editEventSubtitle', 'editOrganizerName', 'editEventDate', 'editEventTime', 'editEventPlace'].forEach(function (fid) {
       const inp = document.getElementById(fid);
       if (inp) inp.addEventListener('input', renderEditHeaderLivePreview);
     });
@@ -12488,6 +13027,11 @@
         eventTitleHeading.textContent = STATIC_PORTAL_HEADER_TITLE;
         eventSubtitleHeading.textContent = '';
         eventSubtitleHeading.style.display = 'none';
+        const orgHeadReset = document.getElementById('eventOrganizerHeading');
+        if (orgHeadReset) {
+          orgHeadReset.textContent = '';
+          orgHeadReset.style.display = 'none';
+        }
         eventMetaBar.innerHTML = '';
         eventMetaBar.style.display = 'none';
         document.title = STATIC_PORTAL_HEADER_TITLE;
@@ -12525,12 +13069,19 @@
       eventTitleHeading.textContent = currentEventSettings.eventName || STATIC_PORTAL_HEADER_TITLE;
       eventSubtitleHeading.textContent = currentEventSettings.eventSubtitle;
       eventSubtitleHeading.style.display = currentEventSettings.eventSubtitle ? 'block' : 'none';
+      const orgHeadEl = document.getElementById('eventOrganizerHeading');
+      if (orgHeadEl) {
+        if (currentEventSettings.organizerName) {
+          orgHeadEl.innerHTML = META_SVGS.Organizer + '<span>Organized by ' + escapeHtml(currentEventSettings.organizerName) + '</span>';
+          orgHeadEl.style.display = 'flex';
+        } else {
+          orgHeadEl.textContent = '';
+          orgHeadEl.style.display = 'none';
+        }
+      }
       document.title = (currentEventSettings.eventName || STATIC_PORTAL_HEADER_TITLE) + ' — Participant Registration';
 
       const items = [];
-      if (currentEventSettings.organizerName) {
-        items.push(['Organizer', currentEventSettings.organizerName]);
-      }
       if (currentEventSettings.eventDate) {
         items.push(['Date', formatEventDateDisplay(currentEventSettings.eventDate)]);
       }
@@ -13330,6 +13881,85 @@
       } catch (_) {}
     }
 
+    const USER_SESSION_STORAGE_KEY = 'pds_portal_user_session_v1';
+    const ADMIN_SESSION_STORAGE_KEY = 'pds_portal_admin_session_v1';
+    const USER_SESSION_MAX_AGE_MS = 11.5 * 60 * 60 * 1000;
+
+    function persistUserSession(viewOverride, eventOverride) {
+      try {
+        if (typeof localStorage === 'undefined') return;
+        if (!userSessionToken || !currentUser) return;
+        const prev = readPersistedUserSession() || {};
+        const nextView = viewOverride || currentViewId || prev.viewId || 'viewUserEvents';
+        const nextEvent = (eventOverride !== undefined ? eventOverride : (activeEventId || prev.eventId || ''));
+        localStorage.setItem(USER_SESSION_STORAGE_KEY, JSON.stringify({
+          token: userSessionToken,
+          user: currentUser,
+          viewId: nextView,
+          eventId: nextEvent,
+          savedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function readPersistedUserSession() {
+      try {
+        if (typeof localStorage === 'undefined') return null;
+        const raw = localStorage.getItem(USER_SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (!obj || !obj.token || !obj.user || !obj.savedAt) return null;
+        if ((Date.now() - obj.savedAt) > USER_SESSION_MAX_AGE_MS) {
+          localStorage.removeItem(USER_SESSION_STORAGE_KEY);
+          return null;
+        }
+        return obj;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearPersistedUserSession() {
+      try {
+        if (typeof localStorage !== 'undefined') localStorage.removeItem(USER_SESSION_STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    function persistAdminSession(pin, viewOverride) {
+      try {
+        if (typeof sessionStorage === 'undefined' || !pin) return;
+        sessionStorage.setItem(ADMIN_SESSION_STORAGE_KEY, JSON.stringify({
+          pin: String(pin),
+          viewId: viewOverride || currentViewId || 'viewAdminDash',
+          savedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function readPersistedAdminSession() {
+      try {
+        if (typeof sessionStorage === 'undefined') return null;
+        const raw = sessionStorage.getItem(ADMIN_SESSION_STORAGE_KEY);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (!obj || !obj.pin) return null;
+        return obj;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearPersistedAdminSession() {
+      try {
+        if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    function isSessionExpiredError(err) {
+      const msg = String((err && err.message) ? err.message : (err || '')).toLowerCase();
+      return msg.indexOf('session has expired') !== -1 || msg.indexOf('invalid session') !== -1 || msg.indexOf('sign in again') !== -1;
+    }
+
     function showView(viewId) {
       if (viewId !== 'viewEventCheckIn' && typeof stopCameraScanner === 'function') {
         stopCameraScanner();
@@ -13343,10 +13973,24 @@
       });
       mainContainer.classList.toggle(
         'wide',
-        viewId === 'viewUserEvents' || viewId === 'viewOrganizerDash' || viewId === 'viewEventCheckIn' || viewId === 'viewAdminDash'
+        viewId === 'viewAboutPortal' || viewId === 'viewUserEvents' || viewId === 'viewOrganizerDash' || viewId === 'viewEventCheckIn' || viewId === 'viewAdminDash'
       );
+      if (viewId === 'viewAboutPortal') {
+        const contBtn = document.getElementById('aboutContinueLoginBtn');
+        if (contBtn) {
+          contBtn.innerHTML = (userSessionToken && currentUser)
+            ? 'Open My Events Workspace &rarr;'
+            : 'Continue to User Login &rarr;';
+        }
+      }
       syncHeaderForCurrentView();
       syncMobileNavState(viewId);
+      if (userSessionToken && currentUser && !directParticipantMode && !directCheckInMode && !requestedEventId) {
+        persistUserSession(viewId, activeEventId);
+      }
+      if (adminPin && viewId === 'viewAdminDash') {
+        persistAdminSession(adminPin, 'viewAdminDash');
+      }
       if (window.scrollY > 0) {
         try {
           window.scrollTo({ top: 0, behavior: 'instant' });
@@ -13437,6 +14081,7 @@
       const mobAbout = document.getElementById('mobNavAbout');
       const footAbout = document.getElementById('footerAboutBtn');
       const aboutContinueBtn = document.getElementById('aboutContinueLoginBtn');
+      const aboutWatchBtn = document.getElementById('aboutWatchGuideBtn');
       const navGuide = document.getElementById('navGuideBtn');
       const navUser = document.getElementById('navUserLoginBtn');
       const footUser = document.getElementById('footerUserLoginBtn');
@@ -13466,6 +14111,7 @@
       if (mobAbout) mobAbout.addEventListener('click', openAboutPage);
       if (footAbout) footAbout.addEventListener('click', openAboutPage);
       if (aboutContinueBtn) aboutContinueBtn.addEventListener('click', openUserPortalEntry);
+      if (aboutWatchBtn) aboutWatchBtn.addEventListener('click', scrollToGuideVideo);
       if (navGuide) navGuide.addEventListener('click', scrollToGuideVideo);
       if (navUser) navUser.addEventListener('click', openUserPortalEntry);
       if (footUser) footUser.addEventListener('click', openUserPortalEntry);
@@ -14372,6 +15018,9 @@
       if (!res) return;
       if (res.token) userSessionToken = res.token;
       if (res.user) currentUser = res.user;
+      if (userSessionToken && currentUser) {
+        persistUserSession(currentViewId === 'viewUserAuth' ? 'viewUserEvents' : currentViewId, activeEventId);
+      }
       userEvents = res.events || [];
 
       if (currentUser) {
@@ -14627,6 +15276,16 @@
           if (onDone) onDone(null);
         })
         .withFailureHandler(function (err) {
+          if (isSessionExpiredError(err)) {
+            clearPersistedUserSession();
+            userSessionToken = '';
+            currentUser = null;
+            userEvents = [];
+            setAlert(userSignInAlert, (err && err.message) ? err.message : 'Your session has expired. Please Sign In again.');
+            showView('viewUserAuth');
+            if (onDone) onDone(err);
+            return;
+          }
           setAlert(userEventsAlert, (err && err.message) ? err.message : 'Could not refresh events.');
           if (onDone) onDone(err);
         })
@@ -14686,6 +15345,16 @@
           if (triggerBtn) {
             triggerBtn.disabled = false;
             triggerBtn.textContent = origLabel;
+          }
+          if (isSessionExpiredError(err)) {
+            clearPersistedUserSession();
+            userSessionToken = '';
+            currentUser = null;
+            userEvents = [];
+            setAlert(userSignInAlert, (err && err.message) ? err.message : 'Your session has expired. Please Sign In again.');
+            showView('viewUserAuth');
+            if (onDone) onDone(err);
+            return;
           }
           setAlert(userEventsAlert, (err && err.message) ? err.message : 'Failed to open event data.');
           if (onDone) onDone(err);
@@ -14876,6 +15545,7 @@
     document.getElementById('userSignOutBtn').addEventListener('click', function () {
       stopCameraScanner();
       swrClearAll();
+      clearPersistedUserSession();
       userSessionToken = '';
       currentUser = null;
       userEvents = [];
@@ -15191,6 +15861,18 @@
       if (titleEl) {
         titleEl.textContent = ev.eventName || currentEventSettings.eventName || 'Official Event Pass';
       }
+      const passSubEl = document.getElementById('passEventSubtitle');
+      const subText = String(ev.eventSubtitle || currentEventSettings.eventSubtitle || '').trim();
+      if (passSubEl) {
+        passSubEl.textContent = subText;
+        passSubEl.style.display = subText ? 'block' : 'none';
+      }
+      const passOrgEl = document.getElementById('passEventOrganizer');
+      const orgText = String(ev.organizerName || currentEventSettings.organizerName || '').trim();
+      if (passOrgEl) {
+        passOrgEl.textContent = orgText ? ('Organized by ' + orgText) : '';
+        passOrgEl.style.display = orgText ? 'block' : 'none';
+      }
 
       const logoImgEl = document.getElementById('passEventLogoImg');
       const defaultCrestEl = document.getElementById('passDefaultCrest');
@@ -15214,7 +15896,6 @@
         if (dt) pills.push(dt);
         if (ev.eventTime) pills.push(ev.eventTime);
         if (ev.eventPlace) pills.push(ev.eventPlace);
-        if (ev.organizerName) pills.push('By ' + ev.organizerName);
         metaEl.innerHTML = pills.map(function (p) {
           return '<span class="pass-meta-pill">' + escapeHtml(p) + '</span>';
         }).join('');
@@ -15408,8 +16089,11 @@
 
         // 2. Inner Frosted Luxury Ticket Card
         const cardX = 32, cardY = 32, cardW = w - 64, cardH = h - 64;
-        const heroH = logoImg ? 248 : 212;
-        const notchY = cardY + heroH + 146;
+        const passSubStr = String(ev.eventSubtitle || currentEventSettings.eventSubtitle || '').trim();
+        const passOrgStr = String(ev.organizerName || currentEventSettings.organizerName || '').trim();
+        const extraHero = (passSubStr ? 22 : 0) + (passOrgStr ? 18 : 0);
+        const heroH = (logoImg ? 240 : 204) + extraHero;
+        const notchY = cardY + heroH + 142;
 
         ctx.save();
         canvasRoundedPath(ctx, cardX, cardY, cardW, cardH, 28);
@@ -15443,9 +16127,9 @@
 
         // Top badge pill
         ctx.textAlign = 'center';
-        const pillW = 286, pillH = 28, pillY = cardY + 22;
+        const pillW = 286, pillH = 26, pillY = cardY + 18;
         ctx.save();
-        canvasRoundedPath(ctx, (w - pillW) / 2, pillY, pillW, pillH, 14);
+        canvasRoundedPath(ctx, (w - pillW) / 2, pillY, pillW, pillH, 13);
         ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
         ctx.fill();
         ctx.strokeStyle = 'rgba(254, 240, 138, 0.55)';
@@ -15453,41 +16137,53 @@
         ctx.stroke();
         ctx.restore();
         ctx.fillStyle = '#FFFDF7';
-        ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('✦  OFFICIAL EVENT ENTRY PASS  ✦', w / 2, pillY + 18);
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('✦  OFFICIAL EVENT ENTRY PASS  ✦', w / 2, pillY + 17);
 
-        let curY = pillY + pillH + 16;
+        let curY = pillY + pillH + 14;
         if (logoImg) {
-          const lb = 56;
+          const lb = 52;
           ctx.save();
-          canvasRoundedPath(ctx, (w - lb) / 2, curY, lb, lb, 14);
+          canvasRoundedPath(ctx, (w - lb) / 2, curY, lb, lb, 13);
           ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
           ctx.fill();
           ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
           ctx.lineWidth = 1.5;
           ctx.stroke();
           ctx.clip();
-          const pad = 6;
+          const pad = 5;
           const sc = Math.min((lb - pad * 2) / logoImg.naturalWidth, (lb - pad * 2) / logoImg.naturalHeight);
           const lw = logoImg.naturalWidth * sc;
           const lh = logoImg.naturalHeight * sc;
           ctx.drawImage(logoImg, (w - lw) / 2, curY + (lb - lh) / 2, lw, lh);
           ctx.restore();
-          curY += lb + 36;
+          curY += lb + 34;
         } else {
-          curY += 36;
+          curY += 32;
         }
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = '600 32px "Fraunces", Georgia, serif';
+        ctx.font = '600 30px "Fraunces", Georgia, serif';
         ctx.fillText(String(ev.eventName || passState.eventName).slice(0, 38), w / 2, curY);
 
-        const dtLine = [formatEventDateDisplay(ev.eventDate), ev.eventTime].filter(Boolean).join('  •  ');
-        const venueLine = [ev.eventPlace, ev.organizerName ? 'By ' + ev.organizerName : ''].filter(Boolean).join('  •  ');
+        let nextY = curY + 24;
+        if (passSubStr) {
+          ctx.fillStyle = 'rgba(255, 251, 245, 0.94)';
+          ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(passSubStr.slice(0, 62), w / 2, nextY);
+          nextY += 22;
+        }
+        if (passOrgStr) {
+          ctx.fillStyle = '#FEF08A';
+          ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(('Organized by ' + passOrgStr).slice(0, 62), w / 2, nextY);
+          nextY += 22;
+        }
+
+        const dtVenueLine = [formatEventDateDisplay(ev.eventDate), ev.eventTime, ev.eventPlace].filter(Boolean).join('  •  ');
         ctx.fillStyle = theme.sub;
-        ctx.font = '500 14.5px "Plus Jakarta Sans", sans-serif';
-        if (dtLine) ctx.fillText(dtLine.slice(0, 62), w / 2, curY + 34);
-        if (venueLine) ctx.fillText(venueLine.slice(0, 64), w / 2, curY + 58);
+        ctx.font = '500 13.5px "Plus Jakarta Sans", sans-serif';
+        if (dtVenueLine) ctx.fillText(dtVenueLine.slice(0, 68), w / 2, nextY);
 
         // 4. Frosted Serial & Acknowledgement Number Stub
         const ackY = cardY + heroH + 24;
@@ -15917,6 +16613,22 @@
       }
       if (activeDashboardMode === 'user' && activeEventId && data && !data.checkInOnly) {
         swrSet('udash_' + activeEventId, data);
+        try {
+          if (typeof localStorage !== 'undefined' && data.settings) {
+            localStorage.setItem('pds_portal_bs_v1_' + activeEventId.toLowerCase(), JSON.stringify({
+              ts: Date.now(),
+              data: {
+                ok: true,
+                activeEventId: activeEventId,
+                eventFound: true,
+                settings: data.settings,
+                fields: data.fields || [],
+                isFrozen: Boolean(data.isFrozen),
+                nextSerialNumber: data.nextSerialNumber || 1
+              }
+            }));
+          }
+        } catch (_) {}
       }
       if (Array.isArray(data.fields) && data.fields.length) {
         currentFormFields = normalizeClientFields(data.fields);
@@ -17676,6 +18388,7 @@
       google.script.run
         .withSuccessHandler(function (data) {
           adminPin = pin;
+          persistAdminSession(pin, 'viewAdminDash');
           swrSet('admin_v1', data);
           renderAdminData(data);
           showView('viewAdminDash');
@@ -17711,6 +18424,7 @@
 
     document.getElementById('lockAdminBtn').addEventListener('click', function () {
       swrClearAll();
+      clearPersistedAdminSession();
       adminPin = '';
       adminOrganizers = [];
       adminUsers = [];
@@ -17819,44 +18533,121 @@
         .saveOrganizerRecord(adminPin, record);
     });
 
-    // Render initial Event Header, dynamic participant fields, and frozen state on page load
-    applyEventHeaderSettings(currentEventSettings);
-    renderParticipantFormFields();
-    updateRegSerialBadge();
-    applyFrozenState(isEventFrozen);
-    if (directParticipantMode) {
-      const partBackBtn = document.getElementById('partViewBackBtn');
-      if (partBackBtn) partBackBtn.style.display = 'none';
-      const partPill = document.getElementById('partViewRolePill');
-      if (partPill) partPill.textContent = 'Direct Participant Portal • ' + activeEventId;
-      switchParticipantModeTab(isEventFrozen ? 'lookup' : 'new');
-      showView('viewParticipant');
-    } else if (directCheckInMode) {
-      const roleBackBtn = document.getElementById('roleBackBtn');
-      if (roleBackBtn) roleBackBtn.style.display = 'none';
-      const rolePill = document.getElementById('roleEventPill');
-      if (rolePill) rolePill.textContent = 'Event Portal • ' + activeEventId;
-      pendingRedirectToCheckInDesk = true;
-      switchLoginTab('organizer');
-      setAlert(
-        orgLoginError,
-        'Event Organizer Only: Sign in with your Organizer PIN for ' + activeEventId + ' (' + (currentEventSettings.eventName || activeEventId) + ') to open the QR & Acknowledgement Check-In Desk.',
-        'warn'
-      );
-      showView('viewRoleSelect');
-    } else if (requestedEventId) {
-      const roleBackBtn = document.getElementById('roleBackBtn');
-      if (roleBackBtn) roleBackBtn.style.display = 'none';
-      const rolePill = document.getElementById('roleEventPill');
-      if (rolePill) rolePill.textContent = 'Event Portal • ' + activeEventId;
-      switchLoginTab('participant');
-      showView('viewRoleSelect');
+    const eventBootLoaderEl = document.getElementById('eventBootLoader');
+    const eventBootLoaderTitleEl = document.getElementById('eventBootLoaderTitle');
+    const eventBootLoaderSubEl = document.getElementById('eventBootLoaderSub');
+    const eventBootRetryBtn = document.getElementById('eventBootRetryBtn');
+    if (eventBootRetryBtn) {
+      eventBootRetryBtn.addEventListener('click', function () {
+        window.location.reload();
+      });
+    }
+
+    function openRequestedEventTargetView() {
+      if (eventBootLoaderEl) eventBootLoaderEl.classList.remove('visible');
+      if (directParticipantMode) {
+        const partBackBtn = document.getElementById('partViewBackBtn');
+        if (partBackBtn) partBackBtn.style.display = 'none';
+        const partPill = document.getElementById('partViewRolePill');
+        if (partPill) partPill.textContent = 'Direct Participant Portal • ' + activeEventId;
+        switchParticipantModeTab(isEventFrozen ? 'lookup' : 'new');
+        showView('viewParticipant');
+      } else if (directCheckInMode) {
+        const roleBackBtn = document.getElementById('roleBackBtn');
+        if (roleBackBtn) roleBackBtn.style.display = 'none';
+        const rolePill = document.getElementById('roleEventPill');
+        if (rolePill) rolePill.textContent = 'Event Portal • ' + activeEventId;
+        pendingRedirectToCheckInDesk = true;
+        switchLoginTab('organizer');
+        setAlert(
+          orgLoginError,
+          'Event Organizer Only: Sign in with your Organizer PIN for ' + activeEventId + ' (' + (currentEventSettings.eventName || activeEventId) + ') to open the QR & Acknowledgement Check-In Desk.',
+          'warn'
+        );
+        showView('viewRoleSelect');
+      } else if (requestedEventId) {
+        const roleBackBtn = document.getElementById('roleBackBtn');
+        if (roleBackBtn) roleBackBtn.style.display = 'none';
+        const rolePill = document.getElementById('roleEventPill');
+        if (rolePill) rolePill.textContent = 'Event Portal • ' + activeEventId;
+        switchLoginTab('participant');
+        showView('viewRoleSelect');
+      }
+    }
+
+    let awaitingLiveEventBootstrap = Boolean(
+      (directParticipantMode || directCheckInMode || requestedEventId) &&
+      eventHeaderEl &&
+      eventHeaderEl.getAttribute('data-event-loading') === 'true'
+    );
+
+    if (awaitingLiveEventBootstrap) {
+      document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+      if (eventBootLoaderTitleEl) {
+        eventBootLoaderTitleEl.textContent = 'Loading Event ' + (requestedEventId || activeEventId) + '...';
+      }
+      if (eventBootLoaderEl) eventBootLoaderEl.classList.add('visible');
     } else {
-      showView('viewPortalGate');
+      // Render initial Event Header, dynamic participant fields, and frozen state on page load
+      applyEventHeaderSettings(currentEventSettings);
+      renderParticipantFormFields();
+      updateRegSerialBadge();
+      applyFrozenState(isEventFrozen);
+      if (directParticipantMode || directCheckInMode || requestedEventId) {
+        openRequestedEventTargetView();
+      } else {
+        const savedUserSess = readPersistedUserSession();
+        const savedAdminSess = readPersistedAdminSession();
+        if (savedUserSess && savedUserSess.token && savedUserSess.user) {
+          userSessionToken = savedUserSess.token;
+          currentUser = savedUserSess.user;
+          activeDashboardMode = 'user';
+          const cachedWs = currentUser.userId ? swrGet('ws_' + currentUser.userId, 15 * 60 * 1000) : null;
+          if (cachedWs) {
+            applyUserWorkspace(cachedWs);
+          } else if (currentUser) {
+            document.getElementById('userWorkspaceBadge').textContent = currentUser.fullName + ' (' + currentUser.email + ')';
+            document.getElementById('userGreetingTitle').textContent = 'Welcome, ' + currentUser.fullName;
+          }
+          if ((savedUserSess.viewId === 'viewOrganizerDash' || savedUserSess.viewId === 'viewEventCheckIn') && savedUserSess.eventId) {
+            activeEventId = savedUserSess.eventId;
+            openUserEventDashboard(savedUserSess.eventId, null, savedUserSess.viewId);
+            setTimeout(function () { if (userSessionToken) refreshUserWorkspace(); }, 400);
+          } else if (savedUserSess.viewId === 'viewUserEvents') {
+            showView('viewUserEvents');
+            refreshUserWorkspace();
+          } else if (savedUserSess.viewId === 'viewAboutPortal') {
+            showView('viewAboutPortal');
+          } else {
+            showView('viewPortalGate');
+          }
+        } else if (savedAdminSess && savedAdminSess.pin && savedAdminSess.viewId === 'viewAdminDash') {
+          adminPin = savedAdminSess.pin;
+          const cachedAdmin = swrGet('admin_v1', 15 * 60 * 1000);
+          if (cachedAdmin) {
+            renderAdminData(cachedAdmin);
+            showView('viewAdminDash');
+          }
+          loadPortalAdmin(adminPin, function (err) {
+            if (err) {
+              clearPersistedAdminSession();
+              adminPin = '';
+              showView('viewPortalGate');
+            }
+          });
+        } else {
+          showView('viewPortalGate');
+        }
+      }
     }
 
     window.__syncLiveBootstrap = function (data) {
       if (!data || !data.ok) return;
+      const wasWaiting = awaitingLiveEventBootstrap;
+      awaitingLiveEventBootstrap = false;
+      if (eventHeaderEl) eventHeaderEl.setAttribute('data-event-loading', 'false');
+      if (eventBootLoaderEl) eventBootLoaderEl.classList.remove('visible');
+
       if (data.activeEventId) {
         activeEventId = data.activeEventId;
         eventHeaderEl.setAttribute('data-event-id', activeEventId);
@@ -17884,10 +18675,21 @@
           sheetEl.innerHTML = 'Open Full Records &#8599;';
         }
       }
-      if (requestedEventId) {
+      if (wasWaiting) {
+        openRequestedEventTargetView();
+      } else if (requestedEventId) {
         const rolePill = document.getElementById('roleEventPill');
         if (rolePill) rolePill.textContent = 'Event Portal • ' + activeEventId;
       }
+    };
+
+    window.__syncLiveBootstrapError = function (err) {
+      if (!awaitingLiveEventBootstrap) return;
+      if (eventBootLoaderTitleEl) eventBootLoaderTitleEl.textContent = 'Could Not Load Event Details';
+      if (eventBootLoaderSubEl) {
+        eventBootLoaderSubEl.textContent = (err && err.message) ? err.message : 'Please check your internet connection and try again.';
+      }
+      if (eventBootRetryBtn) eventBootRetryBtn.style.display = 'inline-flex';
     };
 
     /* 3D Spatial Perspective Tilt + Specular Glass Glare (Desktop Mouse Only, RAF-Throttled) */

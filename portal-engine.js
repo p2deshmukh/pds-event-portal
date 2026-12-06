@@ -1692,44 +1692,71 @@
     const encodedMeta = (params.get('e') || '').trim();
     const requestedMode = (params.get('mode') || params.get('role') || '').trim().toLowerCase();
 
-    if (requestedEventId && encodedMeta) {
+    const hasEncodedMeta = Boolean(requestedEventId && encodedMeta);
+    if (hasEncodedMeta) {
       hydrateEventFromUrlParam(db, requestedEventId, encodedMeta);
     }
 
     const directParticipantMode = Boolean(requestedEventId && ['participant', 'register', 'p'].includes(requestedMode));
     const directCheckInMode = Boolean(requestedEventId && ['checkin', 'check-in', 'scanner'].includes(requestedMode));
 
-    const eventRec = requestedEventId
-      ? (getEventRecordById(db, requestedEventId) || getActiveOrganizerRecord(db))
-      : getActiveOrganizerRecord(db);
-    const settings = recToSettings(eventRec);
-    const fields = getFieldsForEvent(eventRec);
-    const frozen = isEventElapsed(settings.eventDate);
-    const activeEventId = eventRec ? eventRec.eventId : 'EVT-001';
-    const baseUrl = getBaseUrl();
-
     const liveApiUrl = getLiveApiUrl();
+    const baseUrl = getBaseUrl();
     const hdr = document.getElementById('eventHeaderEl');
+
+    const BOOTSTRAP_CACHE_PREFIX = 'pds_portal_bs_v1_';
+    const bsCacheKey = BOOTSTRAP_CACHE_PREFIX + (requestedEventId || 'default').toLowerCase();
+
+    let cachedLiveData = null;
+    if (liveApiUrl && requestedEventId) {
+      try {
+        const cachedRaw = localStorage.getItem(bsCacheKey);
+        if (cachedRaw) {
+          const cachedObj = JSON.parse(cachedRaw);
+          const d = cachedObj && cachedObj.data;
+          const cachedId = d && d.activeEventId ? String(d.activeEventId).trim().toUpperCase() : '';
+          if (d && d.ok && (!cachedId || cachedId === requestedEventId.toUpperCase())) {
+            cachedLiveData = d;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Never flash the fallback demo event (EVT-001) on live ?event=EVT-xxx links before the real event loads
+    const needsLiveWait = Boolean(liveApiUrl && requestedEventId && !cachedLiveData && !hasEncodedMeta);
+
+    const eventRec = requestedEventId
+      ? (getEventRecordById(db, requestedEventId) || (liveApiUrl ? null : getActiveOrganizerRecord(db)))
+      : getActiveOrganizerRecord(db);
+    const settings = eventRec ? recToSettings(eventRec) : {
+      eventName: '', eventSubtitle: '', organizerName: '', eventDate: '', eventTime: '', eventPlace: '',
+      eventLogo: '', eventTheme: 'navy', eventPassBg: '', regStartDate: '', regEndDate: '', eventPassAnim: 'classic'
+    };
+    const fields = eventRec ? getFieldsForEvent(eventRec) : [];
+    const frozen = eventRec ? isEventElapsed(settings.eventDate) : false;
+    const activeEventId = requestedEventId || (eventRec ? eventRec.eventId : 'EVT-001');
+
     if (hdr) {
-      hdr.dataset.eventName = settings.eventName;
-      hdr.dataset.eventSubtitle = settings.eventSubtitle;
-      hdr.dataset.organizer = settings.organizerName;
-      hdr.dataset.date = settings.eventDate;
-      hdr.dataset.time = settings.eventTime;
-      hdr.dataset.place = settings.eventPlace;
-      hdr.dataset.logo = settings.eventLogo || '';
-      hdr.dataset.theme = settings.eventTheme || 'navy';
-      hdr.dataset.passBg = settings.eventPassBg || '';
-      hdr.dataset.regStart = settings.regStartDate || '';
-      hdr.dataset.regEnd = settings.regEndDate || '';
-      hdr.dataset.passAnim = sanitizeEventPassAnim(settings.eventPassAnim);
+      hdr.dataset.eventLoading = needsLiveWait ? 'true' : 'false';
+      hdr.dataset.eventName = needsLiveWait ? '' : settings.eventName;
+      hdr.dataset.eventSubtitle = needsLiveWait ? '' : settings.eventSubtitle;
+      hdr.dataset.organizer = needsLiveWait ? '' : settings.organizerName;
+      hdr.dataset.date = needsLiveWait ? '' : settings.eventDate;
+      hdr.dataset.time = needsLiveWait ? '' : settings.eventTime;
+      hdr.dataset.place = needsLiveWait ? '' : settings.eventPlace;
+      hdr.dataset.logo = needsLiveWait ? '' : (settings.eventLogo || '');
+      hdr.dataset.theme = needsLiveWait ? 'navy' : (settings.eventTheme || 'navy');
+      hdr.dataset.passBg = needsLiveWait ? '' : (settings.eventPassBg || '');
+      hdr.dataset.regStart = needsLiveWait ? '' : (settings.regStartDate || '');
+      hdr.dataset.regEnd = needsLiveWait ? '' : (settings.regEndDate || '');
+      hdr.dataset.passAnim = needsLiveWait ? 'classic' : sanitizeEventPassAnim(settings.eventPassAnim);
       hdr.dataset.frozen = frozen ? 'true' : 'false';
       hdr.dataset.eventId = activeEventId;
       hdr.dataset.requestedEvent = requestedEventId;
       hdr.dataset.directParticipant = directParticipantMode ? 'true' : 'false';
       hdr.dataset.directCheckin = directCheckInMode ? 'true' : 'false';
       hdr.dataset.webappUrl = baseUrl;
-      hdr.dataset.fields = JSON.stringify(fields);
+      hdr.dataset.fields = JSON.stringify(needsLiveWait ? [] : fields);
       hdr.dataset.nextSerial = liveApiUrl ? '1' : String(getNextEventSerialNumber(db, activeEventId));
     }
 
@@ -1738,51 +1765,53 @@
     }
     wireAdminApiConnectCard(liveApiUrl);
 
-    const BOOTSTRAP_CACHE_PREFIX = 'pds_portal_bs_v1_';
-    const bsCacheKey = BOOTSTRAP_CACHE_PREFIX + (requestedEventId || 'default').toLowerCase();
-
-    if (liveApiUrl && requestedEventId) {
-      // Stale-while-revalidate: immediately paint last cached live event details in 0ms while refreshing live from Sheets
-      try {
-        const cachedRaw = localStorage.getItem(bsCacheKey);
-        if (cachedRaw) {
-          const cachedObj = JSON.parse(cachedRaw);
-          if (cachedObj && cachedObj.data && cachedObj.data.ok && hdr) {
-            const d = cachedObj.data;
-            const s = d.settings || {};
-            if (s.eventName) hdr.dataset.eventName = s.eventName;
-            if (s.eventSubtitle != null) hdr.dataset.eventSubtitle = s.eventSubtitle;
-            if (s.organizerName) hdr.dataset.organizer = s.organizerName;
-            if (s.eventDate != null) hdr.dataset.date = s.eventDate;
-            if (s.eventTime != null) hdr.dataset.time = s.eventTime;
-            if (s.eventPlace != null) hdr.dataset.place = s.eventPlace;
-            if (s.eventLogo != null) hdr.dataset.logo = s.eventLogo;
-            if (s.eventTheme != null) hdr.dataset.theme = s.eventTheme;
-            if (s.eventPassBg != null) hdr.dataset.passBg = s.eventPassBg;
-            if (s.regStartDate != null) hdr.dataset.regStart = s.regStartDate;
-            if (s.regEndDate != null) hdr.dataset.regEnd = s.regEndDate;
-            if (s.eventPassAnim != null) hdr.dataset.passAnim = sanitizeEventPassAnim(s.eventPassAnim);
-            if (typeof d.isFrozen === 'boolean') hdr.dataset.frozen = d.isFrozen ? 'true' : 'false';
-            if (d.activeEventId) hdr.dataset.eventId = d.activeEventId;
-            if (Array.isArray(d.fields) && d.fields.length) hdr.dataset.fields = JSON.stringify(d.fields);
-            if (d.nextSerialNumber != null) hdr.dataset.nextSerial = String(d.nextSerialNumber);
-          }
-        }
-      } catch (_) {}
+    if (cachedLiveData && hdr) {
+      const d = cachedLiveData;
+      const s = d.settings || {};
+      hdr.dataset.eventLoading = 'false';
+      if (s.eventName != null) hdr.dataset.eventName = s.eventName;
+      if (s.eventSubtitle != null) hdr.dataset.eventSubtitle = s.eventSubtitle;
+      if (s.organizerName != null) hdr.dataset.organizer = s.organizerName;
+      if (s.eventDate != null) hdr.dataset.date = s.eventDate;
+      if (s.eventTime != null) hdr.dataset.time = s.eventTime;
+      if (s.eventPlace != null) hdr.dataset.place = s.eventPlace;
+      if (s.eventLogo != null) hdr.dataset.logo = s.eventLogo;
+      if (s.eventTheme != null) hdr.dataset.theme = s.eventTheme;
+      if (s.eventPassBg != null) hdr.dataset.passBg = s.eventPassBg;
+      if (s.regStartDate != null) hdr.dataset.regStart = s.regStartDate;
+      if (s.regEndDate != null) hdr.dataset.regEnd = s.regEndDate;
+      if (s.eventPassAnim != null) hdr.dataset.passAnim = sanitizeEventPassAnim(s.eventPassAnim);
+      if (typeof d.isFrozen === 'boolean') hdr.dataset.frozen = d.isFrozen ? 'true' : 'false';
+      if (d.activeEventId) hdr.dataset.eventId = d.activeEventId;
+      if (Array.isArray(d.fields) && d.fields.length) hdr.dataset.fields = JSON.stringify(d.fields);
+      if (d.nextSerialNumber != null) hdr.dataset.nextSerial = String(d.nextSerialNumber);
     }
 
     if (liveApiUrl && typeof fetch === 'function') {
       if (requestedEventId) {
-        setTimeout(function () {
-          invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
-            .then(function (data) {
-              try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+        // Fire live event bootstrap immediately (no setTimeout delay) so real event renders as fast as possible
+        invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
+          .then(function (data) {
+            if (hdr) hdr.dataset.eventLoading = 'false';
+            try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+            const deliver = function () {
               if (typeof window.__syncLiveBootstrap === 'function') {
                 window.__syncLiveBootstrap(data);
+              } else {
+                setTimeout(deliver, 20);
               }
-            })
-            .catch(function () {});
-        }, 0);
+            };
+            deliver();
+          })
+          .catch(function (err) {
+            if (hdr) hdr.dataset.eventLoading = 'false';
+            const deliverErr = function () {
+              if (typeof window.__syncLiveBootstrapError === 'function') {
+                window.__syncLiveBootstrapError(err);
+              }
+            };
+            deliverErr();
+          });
       } else {
         // Root Welcome page: silently pre-warm backend immediately so User/Admin login responds faster
         setTimeout(function () {
