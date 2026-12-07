@@ -1793,7 +1793,7 @@
         invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
           .then(function (data) {
             if (hdr) hdr.dataset.eventLoading = 'false';
-            try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+            saveBootstrapCacheSafe(bsCacheKey, data);
             const deliver = function () {
               if (typeof window.__syncLiveBootstrap === 'function') {
                 window.__syncLiveBootstrap(data);
@@ -1821,6 +1821,25 @@
     }
   }
 
+  function saveBootstrapCacheSafe(key, data) {
+    if (typeof localStorage === 'undefined' || !key || !data) return;
+    const payload = JSON.stringify({ ts: Date.now(), data: data });
+    try {
+      localStorage.setItem(key, payload);
+    } catch (_) {
+      // QuotaExceeded on mobile Safari/Chrome: evict older event bootstrap caches and retry once
+      try {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('pds_portal_bs_v1_') === 0 && k !== key) {
+            localStorage.removeItem(k);
+          }
+        }
+        localStorage.setItem(key, payload);
+      } catch (__) {}
+    }
+  }
+
   const READ_ONLY_RPC_FNS = {
     getPortalBootstrap: true,
     getUserWorkspace: true,
@@ -1830,7 +1849,7 @@
   };
   const IN_FLIGHT_READ_RPCS = {};
   const MEM_READ_CACHE = {};
-  const MEM_READ_TTL_MS = 30000;
+  const MEM_READ_TTL_MS = 60000;
 
   function clearMemReadCache() {
     Object.keys(MEM_READ_CACHE).forEach(function (k) { delete MEM_READ_CACHE[k]; });
@@ -1840,6 +1859,16 @@
           const k = localStorage.key(i);
           if (k && (k.indexOf('pds_swr_v1_') === 0 || k.indexOf('pds_portal_bs_v1_') === 0)) {
             localStorage.removeItem(k);
+          }
+        }
+      }
+    } catch (_) {}
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        for (let i = sessionStorage.length - 1; i >= 0; i--) {
+          const k = sessionStorage.key(i);
+          if (k && k.indexOf('pds_swr_v1_') === 0) {
+            sessionStorage.removeItem(k);
           }
         }
       }
@@ -1953,10 +1982,10 @@
     if (badge) {
       if (currentUrl) {
         badge.className = 'status-badge checked';
-        badge.textContent = 'Connected (Live Cloud Sync)';
+        badge.textContent = 'Connected (Live Sync)';
       } else {
         badge.className = 'status-badge pending';
-        badge.textContent = 'Local Browser Mode';
+        badge.textContent = 'Local Mode';
       }
     }
 
@@ -1976,23 +2005,23 @@
         const raw = input ? input.value.trim() : '';
         const clean = normalizeGasApiUrl(raw);
         if (!clean) {
-          showApiAlert('Please enter a valid cloud endpoint URL.');
+          showApiAlert('Please enter a valid live sync endpoint URL.');
           return;
         }
         connectBtn.disabled = true;
         connectBtn.textContent = 'Testing Connection...';
-        showApiAlert('Testing live cloud connection...', 'warn');
+        showApiAlert('Testing live sync connection...', 'warn');
 
         invokeLiveAppsScript(clean, 'getPortalBootstrap', [''])
           .then(function (data) {
             try { localStorage.setItem(API_URL_STORAGE_KEY, clean); } catch (_) {}
-            showApiAlert('Connected to live cloud sync (' + (data && data.activeEventId ? data.activeEventId : 'OK') + ')! Reloading portal...', 'success');
+            showApiAlert('Connected to live sync (' + (data && data.activeEventId ? data.activeEventId : 'OK') + ')! Reloading portal...', 'success');
             setTimeout(function () { window.location.reload(); }, 900);
           })
           .catch(function (err) {
             connectBtn.disabled = false;
             connectBtn.textContent = 'Test & Connect Live Sync';
-            showApiAlert((err && err.message) ? err.message : 'Could not connect to cloud endpoint.');
+            showApiAlert((err && err.message) ? err.message : 'Could not connect to live sync endpoint.');
           });
       });
     }

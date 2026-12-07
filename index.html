@@ -7840,7 +7840,7 @@
         </div>
         <div class="event-header-brand">
           <div id="eventLogoWrap" class="event-logo-wrap" style="display: none;">
-            <img id="eventLogoImg" class="event-logo-img" alt="Event Logo" />
+            <img id="eventLogoImg" class="event-logo-img" alt="Event Logo" style="display: none;" />
           </div>
           <div style="min-width: 0; flex: 1;">
             <h1 id="eventTitleHeading" class="event-title">PDs' Event Invitation and Registration Portal</h1>
@@ -8694,9 +8694,16 @@
           </div>
 
           <div id="roleEventBanner" class="checkin-desk-banner" style="margin-bottom: 14px;">
-            <div>
-              <div id="roleEventName" class="checkin-desk-title">Event Portal</div>
-              <div id="roleEventMeta" class="checkin-desk-meta"></div>
+            <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
+              <div id="roleEventLogoWrap" style="display: none; width: 48px; height: 48px; border-radius: 12px; background: #ffffff; padding: 4px; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(15, 23, 42, 0.10); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);">
+                <img id="roleEventLogoImg" alt="Event Logo" style="display: none; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px;" />
+              </div>
+              <div style="min-width: 0; flex: 1;">
+                <div id="roleEventName" class="checkin-desk-title">Event Portal</div>
+                <div id="roleEventSubtitle" style="display: none; font-size: 12.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;"></div>
+                <div id="roleEventOrganizer" style="display: none; font-size: 12px; font-weight: 700; color: var(--primary); margin-top: 3px;"></div>
+                <div id="roleEventMeta" class="checkin-desk-meta" style="margin-top: 3px;"></div>
+              </div>
             </div>
             <span id="roleEventStatusTag" class="organizer-only-tag">This Event Only</span>
           </div>
@@ -9191,7 +9198,7 @@
                 <div id="editHeaderLivePreview" class="live-header-preview" aria-label="Live Event Header Preview">
                   <span class="live-header-preview-tag">Live Header Preview</span>
                   <div id="editHeaderPrevLogoWrap" class="live-header-preview-logo">
-                    <img id="editHeaderPrevLogoImg" alt="Event Logo Header Preview" />
+                    <img id="editHeaderPrevLogoImg" alt="Event Logo Header Preview" style="display: none;" />
                   </div>
                   <div style="min-width: 0; flex: 1;">
                     <div id="editHeaderPrevTitle" class="live-header-preview-title">Event Name</div>
@@ -11758,7 +11765,7 @@
         invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
           .then(function (data) {
             if (hdr) hdr.dataset.eventLoading = 'false';
-            try { localStorage.setItem(bsCacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (_) {}
+            saveBootstrapCacheSafe(bsCacheKey, data);
             const deliver = function () {
               if (typeof window.__syncLiveBootstrap === 'function') {
                 window.__syncLiveBootstrap(data);
@@ -11786,6 +11793,25 @@
     }
   }
 
+  function saveBootstrapCacheSafe(key, data) {
+    if (typeof localStorage === 'undefined' || !key || !data) return;
+    const payload = JSON.stringify({ ts: Date.now(), data: data });
+    try {
+      localStorage.setItem(key, payload);
+    } catch (_) {
+      // QuotaExceeded on mobile Safari/Chrome: evict older event bootstrap caches and retry once
+      try {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('pds_portal_bs_v1_') === 0 && k !== key) {
+            localStorage.removeItem(k);
+          }
+        }
+        localStorage.setItem(key, payload);
+      } catch (__) {}
+    }
+  }
+
   const READ_ONLY_RPC_FNS = {
     getPortalBootstrap: true,
     getUserWorkspace: true,
@@ -11795,7 +11821,7 @@
   };
   const IN_FLIGHT_READ_RPCS = {};
   const MEM_READ_CACHE = {};
-  const MEM_READ_TTL_MS = 30000;
+  const MEM_READ_TTL_MS = 60000;
 
   function clearMemReadCache() {
     Object.keys(MEM_READ_CACHE).forEach(function (k) { delete MEM_READ_CACHE[k]; });
@@ -11805,6 +11831,16 @@
           const k = localStorage.key(i);
           if (k && (k.indexOf('pds_swr_v1_') === 0 || k.indexOf('pds_portal_bs_v1_') === 0)) {
             localStorage.removeItem(k);
+          }
+        }
+      }
+    } catch (_) {}
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        for (let i = sessionStorage.length - 1; i >= 0; i--) {
+          const k = sessionStorage.key(i);
+          if (k && k.indexOf('pds_swr_v1_') === 0) {
+            sessionStorage.removeItem(k);
           }
         }
       }
@@ -11918,10 +11954,10 @@
     if (badge) {
       if (currentUrl) {
         badge.className = 'status-badge checked';
-        badge.textContent = 'Connected (Live Cloud Sync)';
+        badge.textContent = 'Connected (Live Sync)';
       } else {
         badge.className = 'status-badge pending';
-        badge.textContent = 'Local Browser Mode';
+        badge.textContent = 'Local Mode';
       }
     }
 
@@ -11941,23 +11977,23 @@
         const raw = input ? input.value.trim() : '';
         const clean = normalizeGasApiUrl(raw);
         if (!clean) {
-          showApiAlert('Please enter a valid cloud endpoint URL.');
+          showApiAlert('Please enter a valid live sync endpoint URL.');
           return;
         }
         connectBtn.disabled = true;
         connectBtn.textContent = 'Testing Connection...';
-        showApiAlert('Testing live cloud connection...', 'warn');
+        showApiAlert('Testing live sync connection...', 'warn');
 
         invokeLiveAppsScript(clean, 'getPortalBootstrap', [''])
           .then(function (data) {
             try { localStorage.setItem(API_URL_STORAGE_KEY, clean); } catch (_) {}
-            showApiAlert('Connected to live cloud sync (' + (data && data.activeEventId ? data.activeEventId : 'OK') + ')! Reloading portal...', 'success');
+            showApiAlert('Connected to live sync (' + (data && data.activeEventId ? data.activeEventId : 'OK') + ')! Reloading portal...', 'success');
             setTimeout(function () { window.location.reload(); }, 900);
           })
           .catch(function (err) {
             connectBtn.disabled = false;
             connectBtn.textContent = 'Test & Connect Live Sync';
-            showApiAlert((err && err.message) ? err.message : 'Could not connect to cloud endpoint.');
+            showApiAlert((err && err.message) ? err.message : 'Could not connect to live sync endpoint.');
           });
       });
     }
@@ -12832,9 +12868,11 @@
       if (logoWrap && logoImg) {
         if (logoSrc) {
           logoImg.src = logoSrc;
+          logoImg.style.display = 'block';
           logoWrap.style.display = 'flex';
         } else {
           logoImg.removeAttribute('src');
+          logoImg.style.display = 'none';
           logoWrap.style.display = 'none';
         }
       }
@@ -12995,9 +13033,11 @@
       if (eventLogoWrap && eventLogoImg) {
         if (currentEventSettings.eventLogo) {
           eventLogoImg.src = currentEventSettings.eventLogo;
+          eventLogoImg.style.display = 'block';
           eventLogoWrap.style.display = 'flex';
         } else {
           eventLogoImg.removeAttribute('src');
+          eventLogoImg.style.display = 'none';
           eventLogoWrap.style.display = 'none';
         }
       }
@@ -13087,8 +13127,31 @@
       }
 
       const roleEvName = document.getElementById('roleEventName');
+      const roleEvSub = document.getElementById('roleEventSubtitle');
+      const roleEvOrg = document.getElementById('roleEventOrganizer');
       const roleEvMeta = document.getElementById('roleEventMeta');
+      const roleEvLogoWrap = document.getElementById('roleEventLogoWrap');
+      const roleEvLogoImg = document.getElementById('roleEventLogoImg');
       if (roleEvName) roleEvName.textContent = currentEventSettings.eventName || activeEventId || 'Event Portal';
+      if (roleEvSub) {
+        roleEvSub.textContent = currentEventSettings.eventSubtitle || '';
+        roleEvSub.style.display = currentEventSettings.eventSubtitle ? 'block' : 'none';
+      }
+      if (roleEvOrg) {
+        roleEvOrg.textContent = currentEventSettings.organizerName ? ('Organized by ' + currentEventSettings.organizerName) : '';
+        roleEvOrg.style.display = currentEventSettings.organizerName ? 'block' : 'none';
+      }
+      if (roleEvLogoWrap && roleEvLogoImg) {
+        if (currentEventSettings.eventLogo) {
+          roleEvLogoImg.src = currentEventSettings.eventLogo;
+          roleEvLogoImg.style.display = 'block';
+          roleEvLogoWrap.style.display = 'flex';
+        } else {
+          roleEvLogoImg.removeAttribute('src');
+          roleEvLogoImg.style.display = 'none';
+          roleEvLogoWrap.style.display = 'none';
+        }
+      }
       if (roleEvMeta) {
         roleEvMeta.textContent = [
           activeEventId,
@@ -13285,7 +13348,7 @@
       // Organizer Dashboard & Dedicated Check-In Desk locks
       document.getElementById('orgFrozenBanner').classList.toggle('visible', isEventFrozen);
       document.getElementById('cidFrozenBanner').classList.toggle('visible', isEventFrozen);
-      document.getElementById('openSheetLink').style.display = isEventFrozen ? 'none' : 'inline-flex';
+      document.getElementById('openSheetLink').style.display = 'inline-flex';
       document.getElementById('checkInLaunchLockedPill').classList.toggle('visible', isEventFrozen);
       const openCidBtn = document.getElementById('openCheckInDeskBtn');
       if (openCidBtn) openCidBtn.disabled = isEventFrozen;
@@ -13804,23 +13867,102 @@
     }
 
     function swrSet(key, data) {
+      if (typeof sessionStorage === 'undefined' || !data) return;
+      const payload = JSON.stringify({ ts: Date.now(), data: data });
       try {
-        if (typeof sessionStorage === 'undefined' || !data) return;
-        sessionStorage.setItem(SWR_PREFIX + key, JSON.stringify({ ts: Date.now(), data: data }));
-      } catch (_) {}
+        sessionStorage.setItem(SWR_PREFIX + key, payload);
+      } catch (_) {
+        // QuotaExceeded: evict older SWR entries and retry once
+        try {
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const k = sessionStorage.key(i);
+            if (k && k.indexOf(SWR_PREFIX) === 0 && k !== (SWR_PREFIX + key)) {
+              sessionStorage.removeItem(k);
+            }
+          }
+          sessionStorage.setItem(SWR_PREFIX + key, payload);
+        } catch (__) {}
+      }
     }
 
     function swrClearAll() {
       try {
-        if (typeof sessionStorage === 'undefined') return;
-        const toDel = [];
-        for (let i = 0; i < sessionStorage.length; i++) {
-          const k = sessionStorage.key(i);
-          if (k && k.indexOf(SWR_PREFIX) === 0) toDel.push(k);
+        if (typeof sessionStorage !== 'undefined') {
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const k = sessionStorage.key(i);
+            if (k && k.indexOf(SWR_PREFIX) === 0) sessionStorage.removeItem(k);
+          }
         }
-        toDel.forEach(function (k) { sessionStorage.removeItem(k); });
+      } catch (_) {}
+      try {
+        if (typeof localStorage !== 'undefined') {
+          for (let i = localStorage.length - 1; i >= 0; i--) {
+            const k = localStorage.key(i);
+            if (k && (k.indexOf(SWR_PREFIX) === 0 || k.indexOf('pds_portal_bs_v1_') === 0)) {
+              localStorage.removeItem(k);
+            }
+          }
+        }
       } catch (_) {}
     }
+
+    function exportLiveParticipantsCsv() {
+      const rows = Array.isArray(allAttendees) ? allAttendees : [];
+      if (!rows.length) {
+        showToast('No participants registered for this event yet.', 'warn');
+        return;
+      }
+      const fields = Array.isArray(currentFormFields) && currentFormFields.length
+        ? currentFormFields
+        : DEFAULT_FORM_FIELDS_CLIENT;
+      const csvEsc = function (v) {
+        const s = String(v == null ? '' : v);
+        return /[",\n\r]/.test(s) ? ('"' + s.replace(/"/g, '""') + '"') : s;
+      };
+      const headers = ['Serial No.', 'Event ID', 'Acknowledgement Number', 'Check-In Status', 'Check-In Time']
+        .concat(fields.map(function (f) { return f.label || f.id; }));
+      const lines = [headers.map(csvEsc).join(',')];
+      rows.forEach(function (a, idx) {
+        const vals = a.values || {};
+        const line = [
+          a.serialNumber != null && a.serialNumber !== '' ? a.serialNumber : (idx + 1),
+          activeEventId || '',
+          a.ackNo || '',
+          a.status || 'Registered',
+          a.checkInTime || ''
+        ].concat(fields.map(function (f) {
+          if (f.id === 'sex') return vals.sex != null ? vals.sex : (vals.gender || '');
+          return vals[f.id] != null ? vals[f.id] : '';
+        }));
+        lines.push(line.map(csvEsc).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeEv = String(activeEventId || 'Event').replace(/[^A-Za-z0-9_-]+/g, '_');
+      a.href = url;
+      a.download = safeEv + '_Participants.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      showToast('Participants CSV downloaded (' + rows.length + ' records)', 'success');
+    }
+
+    (function wireLiveCsvExportBtn() {
+      const sheetLink = document.getElementById('openSheetLink');
+      if (!sheetLink) return;
+      sheetLink.removeAttribute('target');
+      sheetLink.href = '#export-csv';
+      sheetLink.innerHTML = 'Export CSV &#8595;';
+      sheetLink.addEventListener('click', function (e) {
+        const href = String(sheetLink.getAttribute('href') || '');
+        if (!href || href === '#export-csv') {
+          e.preventDefault();
+          exportLiveParticipantsCsv();
+        }
+      });
+    })();
 
     const USER_SESSION_STORAGE_KEY = 'pds_portal_user_session_v1';
     const ADMIN_SESSION_STORAGE_KEY = 'pds_portal_admin_session_v1';
@@ -13907,6 +14049,9 @@
       }
       if (typeof closeEditParticipantModal === 'function') {
         closeEditParticipantModal();
+      }
+      if (typeof closeDeleteParticipantModal === 'function') {
+        closeDeleteParticipantModal();
       }
       currentViewId = viewId;
       document.querySelectorAll('.view').forEach(function (v) {
@@ -17296,7 +17441,10 @@
       return decodeWithJsQR(source, width, height);
     }
 
+    let cameraScanSessionId = 0;
+
     function stopCameraScanner() {
+      cameraScanSessionId++;
       if (scanTimerId) {
         clearTimeout(scanTimerId);
         scanTimerId = null;
@@ -17308,6 +17456,12 @@
       qrVideo.srcObject = null;
       qrScannerPanel.classList.remove('open');
     }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && cameraStream) {
+        stopCameraScanner();
+      }
+    });
 
     function handleScannedQR(rawText) {
       stopCameraScanner();
@@ -17339,6 +17493,7 @@
 
     function startCameraScanner(facingMode) {
       stopCameraScanner();
+      const mySession = cameraScanSessionId;
       setAlert(checkInAlert, '');
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -17376,15 +17531,22 @@
           throw err;
         })
         .then(function (stream) {
+          // Guard against late resolution after user closed scanner or navigated away
+          if (mySession !== cameraScanSessionId || currentViewId !== 'viewEventCheckIn') {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            return null;
+          }
           cameraStream = stream;
           qrVideo.srcObject = stream;
           return qrVideo.play();
         })
-        .then(function () {
+        .then(function (played) {
+          if (mySession !== cameraScanSessionId || !cameraStream) return;
           scannerStatus.textContent = 'Camera active — align participant QR code inside the frame';
           scheduleNextFrameScan();
         })
         .catch(function (err) {
+          if (mySession !== cameraScanSessionId) return;
           stopCameraScanner();
           let msg = 'Unable to open camera. Please use "Take / Upload QR Photo" or enter the Acknowledgement Number manually.';
           if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
