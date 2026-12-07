@@ -7658,28 +7658,6 @@
       margin-right: 6px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
     }
-    .backend-sync-banner {
-      display: none;
-      margin: 0 0 14px 0;
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: rgba(180, 83, 9, 0.10);
-      border: 1px solid rgba(180, 83, 9, 0.35);
-      color: #92400E;
-      font-size: 12.5px;
-      line-height: 1.5;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    html[data-color-mode="dark"] .backend-sync-banner {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(251, 191, 36, 0.38);
-      color: #FDE68A;
-    }
-    .backend-sync-banner.visible {
-      display: flex;
-    }
     .event-organizer-line {
       margin: 6px 0 0 0;
       font-size: 13.5px;
@@ -7823,12 +7801,6 @@
 
   <div class="page-main">
   <div id="mainContainer" class="container">
-    <div id="backendUpdateBanner" class="backend-sync-banner" role="alert">
-      <div>
-        <strong>Backend Update Required (Google Apps Script):</strong> Your live Apps Script Web App is still running an older deployed version. To activate <strong>Delete / Edit Participant</strong>, <strong>Event Logo on Header</strong>, <strong>Pass Themes &amp; Animations</strong>, <strong>Duplicate Prevention</strong>, and <strong>fast Google Sheets caching</strong>, paste the latest <code>Code.gs</code> into <strong>script.google.com</strong> and click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; Version: New version &rarr; Deploy</strong>.
-      </div>
-      <button type="button" id="dismissBackendBannerBtn" class="btn btn-neutral btn-sm" style="flex-shrink: 0;">Dismiss</button>
-    </div>
     <main class="card">
       <!-- Static Portal Header ("PDs' Event Invitation and Registration Portal"); event details, logo & theme shown ONLY on Participant Registration -->
       <header
@@ -11893,13 +11865,6 @@
           }
           if (parsed && parsed.ok) {
             const res = parsed.result;
-            if (isReadOnly && res && typeof res === 'object') {
-              const isOutdated = !res.backendVersion;
-              window.__portalBackendOutdated = isOutdated;
-              if (typeof window.__onPortalBackendVersionCheck === 'function') {
-                window.__onPortalBackendVersionCheck(isOutdated, res.backendVersion || '');
-              }
-            }
             if (isReadOnly && dedupeKey) {
               MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: res };
             }
@@ -11907,11 +11872,7 @@
           }
           let rawErr = (parsed && parsed.error) || 'Server error. Please try again.';
           if (/Unknown or unauthorized API function/i.test(rawErr)) {
-            window.__portalBackendOutdated = true;
-            if (typeof window.__onPortalBackendVersionCheck === 'function') {
-              window.__onPortalBackendVersionCheck(true, '');
-            }
-            rawErr = 'Your live Google Apps Script backend is still running an older version that does not support "' + fnName + '". Paste the latest Code.gs into script.google.com and click Deploy -> Manage deployments -> Edit -> Version: New version -> Deploy.';
+            rawErr = 'This action is temporarily unavailable. Please refresh the page and try again.';
           }
           const appErr = new Error(rawErr);
           appErr.isAppError = true;
@@ -12904,26 +12865,6 @@
       const inp = document.getElementById(fid);
       if (inp) inp.addEventListener('input', renderEditHeaderLivePreview);
     });
-
-    (function initBackendVersionBanner() {
-      const banner = document.getElementById('backendUpdateBanner');
-      const dismissBtn = document.getElementById('dismissBackendBannerBtn');
-      let dismissed = false;
-      if (dismissBtn && banner) {
-        dismissBtn.addEventListener('click', function () {
-          dismissed = true;
-          banner.classList.remove('visible');
-        });
-      }
-      window.__onPortalBackendVersionCheck = function (isOutdated) {
-        if (!banner) return;
-        if (isOutdated && !dismissed) banner.classList.add('visible');
-        else if (!isOutdated) banner.classList.remove('visible');
-      };
-      if (window.__portalBackendOutdated && banner) {
-        banner.classList.add('visible');
-      }
-    })();
 
     document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -18135,15 +18076,12 @@
             renderAttendeeTable();
           }
           if (backendDroppedLogo) {
-            if (typeof window.__onPortalBackendVersionCheck === 'function') {
-              window.__onPortalBackendVersionCheck(true, '');
-            }
             setAlert(
               settingsAlert,
-              'Event text saved, but your live Google Apps Script backend is still on an older version that does not save Event Logo / Theme / Pass Animation yet. Paste the latest Code.gs into script.google.com and click Deploy -> Manage deployments -> Edit -> New version -> Deploy.',
+              'Event details were saved, but the Event Logo could not be stored. Please try uploading a smaller PNG/JPG logo and save again.',
               'warn'
             );
-            showToast('Update Code.gs New version in Apps Script to save Event Logo', 'warn');
+            showToast('Please try saving the Event Logo again', 'warn');
             return;
           }
           setAlert(

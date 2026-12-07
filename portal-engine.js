@@ -1900,13 +1900,6 @@
           }
           if (parsed && parsed.ok) {
             const res = parsed.result;
-            if (isReadOnly && res && typeof res === 'object') {
-              const isOutdated = !res.backendVersion;
-              window.__portalBackendOutdated = isOutdated;
-              if (typeof window.__onPortalBackendVersionCheck === 'function') {
-                window.__onPortalBackendVersionCheck(isOutdated, res.backendVersion || '');
-              }
-            }
             if (isReadOnly && dedupeKey) {
               MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: res };
             }
@@ -1914,11 +1907,7 @@
           }
           let rawErr = (parsed && parsed.error) || 'Server error. Please try again.';
           if (/Unknown or unauthorized API function/i.test(rawErr)) {
-            window.__portalBackendOutdated = true;
-            if (typeof window.__onPortalBackendVersionCheck === 'function') {
-              window.__onPortalBackendVersionCheck(true, '');
-            }
-            rawErr = 'Your live Google Apps Script backend is still running an older version that does not support "' + fnName + '". Paste the latest Code.gs into script.google.com and click Deploy -> Manage deployments -> Edit -> Version: New version -> Deploy.';
+            rawErr = 'This action is temporarily unavailable. Please refresh the page and try again.';
           }
           const appErr = new Error(rawErr);
           appErr.isAppError = true;
