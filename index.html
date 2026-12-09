@@ -12989,9 +12989,11 @@
     };
 
     function syncHeaderForCurrentView() {
-      const isParticipantView = currentViewId === 'viewParticipant';
+      const isEventHeaderView = (currentViewId === 'viewParticipant' || currentViewId === 'viewRoleSelect') && !awaitingLiveEventBootstrap;
       const mainCardEl = eventHeaderEl ? eventHeaderEl.closest('.card') : null;
-      if (!isParticipantView) {
+      const roleBannerEl = document.getElementById('roleEventBanner');
+      if (!isEventHeaderView) {
+        if (roleBannerEl) roleBannerEl.style.display = '';
         eventHeaderEl.style.background = '';
         eventHeaderEl.style.backgroundImage = '';
         eventHeaderEl.classList.remove('has-event-theme-art');
@@ -13003,6 +13005,7 @@
         }
         if (eventBadgeWrap) eventBadgeWrap.style.display = 'none';
         if (eventLogoWrap) eventLogoWrap.style.display = 'none';
+        if (eventLogoImg) eventLogoImg.style.display = 'none';
         eventTitleHeading.textContent = STATIC_PORTAL_HEADER_TITLE;
         eventSubtitleHeading.textContent = '';
         eventSubtitleHeading.style.display = 'none';
@@ -13016,6 +13019,9 @@
         document.title = STATIC_PORTAL_HEADER_TITLE;
         return;
       }
+
+      // Hide duplicate inline event summary box on 'Are you?' page since the full themed Event Header is displayed above
+      if (roleBannerEl) roleBannerEl.style.display = 'none';
 
       const theme = getEventThemeConfig(currentEventSettings.eventTheme);
       const effectiveArt = getEffectiveEventBgArt(currentEventSettings);
@@ -13060,7 +13066,8 @@
           orgHeadEl.style.display = 'none';
         }
       }
-      document.title = (currentEventSettings.eventName || STATIC_PORTAL_HEADER_TITLE) + ' — Participant Registration';
+      document.title = (currentEventSettings.eventName || STATIC_PORTAL_HEADER_TITLE) +
+        (currentViewId === 'viewRoleSelect' ? ' — Event Portal' : ' — Participant Registration');
 
       const items = [];
       if (currentEventSettings.eventDate) {
