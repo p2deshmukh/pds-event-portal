@@ -7972,6 +7972,184 @@
       display: block;
     }
 
+    .cert-toggle-btn {
+      font-weight: 700;
+      border-width: 1.5px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .cert-toggle-btn.is-enabled {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+    .cert-toggle-btn.is-enabled:hover:not(:disabled) {
+      background: #D1FAE5;
+    }
+    .cert-toggle-btn.is-disabled {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .cert-toggle-btn.is-disabled:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+    html[data-theme="dark"] .cert-toggle-btn.is-enabled {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #6EE7B7;
+    }
+
+    /* Custom Participation Certificate Designer Studio */
+    .cert-studio-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .cert-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .cert-studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cert-studio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .cert-studio-block {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .cert-studio-step-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--header-start);
+      margin-bottom: 10px;
+    }
+    .cert-upload-box {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border);
+      background: var(--surface);
+    }
+    .cert-spec-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .cert-autoname-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--primary);
+      background: var(--surface);
+    }
+    .cert-token-btn {
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 11px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cert-token-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .cert-overlay-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cert-overlay-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .cert-studio-preview-col {
+      min-width: 0;
+      position: sticky;
+      top: 16px;
+    }
+    .cert-studio-preview-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .cert-studio-canvas-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+    }
+    .cert-studio-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .cert-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+    .cert-live-badge.confirmed {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #10B981;
+    }
+    html[data-theme="dark"] .cert-live-badge {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    html[data-theme="dark"] .cert-live-badge.confirmed {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
+      border-color: rgba(52, 211, 153, 0.50);
+    }
+    .cert-confirm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
     .gate-welcome-overlay {
       position: fixed;
       inset: 0;
@@ -8139,6 +8317,7 @@
         data-reg-start=""
         data-reg-end=""
         data-pass-anim="classic"
+        data-enable-cert="true"
         data-frozen="false"
         data-event-id=""
         data-requested-event=""
@@ -8885,6 +9064,25 @@
                   </button>
                 </div>
               </div>
+              <div class="field">
+                <span class="field-label">&#127942; Participation Certificate Facility <span style="font-weight: 500; color: var(--text-muted);">(opt in or out for this event; can be changed anytime in Event Data)</span></span>
+                <div id="createCertOptGrid" class="visual-mode-grid" role="radiogroup" aria-label="New event Participation Certificate opt-in">
+                  <button type="button" class="visual-mode-btn active" data-create-cert-opt="yes" aria-checked="true">
+                    <span class="visual-mode-radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="visual-mode-title">Yes &mdash; Provide Verified Certificates</span>
+                      <span class="visual-mode-sub">Checked-in guests automatically unlock a personalized Digital Certificate (PNG).</span>
+                    </span>
+                  </button>
+                  <button type="button" class="visual-mode-btn" data-create-cert-opt="no" aria-checked="false">
+                    <span class="visual-mode-radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="visual-mode-title">No &mdash; Skip Certificates</span>
+                      <span class="visual-mode-sub">Keeps Participant Passes focused only on QR entry &amp; Story Card sharing.</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
               <div class="row-2">
                 <div class="field">
                   <label class="field-label" for="ceOrganizerPin">Event Check-In PIN <span style="font-weight: 500; color: var(--text-muted);">(for volunteers, min 4 chars)</span></label>
@@ -9401,6 +9599,11 @@
                 <span class="spinner" aria-hidden="true"></span>
                 <span id="downloadPdfText">Download Participants Summary (.pdf)</span>
               </button>
+              <button type="button" id="toggleCertFacilityBtn" class="btn btn-sm cert-toggle-btn is-enabled" aria-pressed="true" title="Toggle Participation Certificate facility on or off for this event">
+                <span class="spinner" aria-hidden="true"></span>
+                <span aria-hidden="true">&#127942;</span>
+                <span id="toggleCertFacilityLabel">Certificate: ON</span>
+              </button>
               <button type="button" id="openPartFormFromDashBtn" class="btn btn-secondary btn-sm">Participant Form</button>
               <button type="button" id="refreshDashBtn" class="btn btn-neutral btn-sm">Refresh</button>
               <a id="openSheetLink" href="" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Records &#8599;</a>
@@ -9735,6 +9938,25 @@
                   <button type="button" id="replayPassAnimPreviewBtn" class="btn btn-secondary btn-sm">Replay Preview</button>
                 </div>
               </div>
+              <div class="field">
+                <span class="field-label">&#127942; Participation Certificate Facility <span style="font-weight: 500; color: var(--text-muted);">(choose whether checked-in guests can download a Verified Digital Certificate)</span></span>
+                <div id="editCertOptGrid" class="visual-mode-grid" role="radiogroup" aria-label="Participation Certificate facility opt-in">
+                  <button type="button" class="visual-mode-btn active" data-edit-cert-opt="yes" aria-checked="true">
+                    <span class="visual-mode-radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="visual-mode-title">Yes &mdash; Opt In for Participation Certificates</span>
+                      <span class="visual-mode-sub">Automatically unlocks a personalized Verified Certificate (PNG) for each guest once checked in at the venue gate.</span>
+                    </span>
+                  </button>
+                  <button type="button" class="visual-mode-btn" data-edit-cert-opt="no" aria-checked="false">
+                    <span class="visual-mode-radio" aria-hidden="true"></span>
+                    <span>
+                      <span class="visual-mode-title">No &mdash; Do Not Provide Certificates</span>
+                      <span class="visual-mode-sub">Hides the certificate option completely from Participant Passes (ideal for informal gatherings or parties).</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
               <div id="saveSettingsWrap">
                 <button type="submit" id="saveSettingsBtn" class="btn btn-primary btn-sm">
                   <span class="spinner" aria-hidden="true"></span>
@@ -9742,6 +9964,175 @@
                 </button>
               </div>
             </form>
+          </div>
+
+          <!-- Custom Participation Certificate Designer Studio (Real-Time WYSIWYG Preview & Confirm) -->
+          <div id="certDesignerSection" class="org-section">
+            <div class="cert-studio-head">
+              <div>
+                <div class="org-section-title" style="margin-bottom: 3px;">
+                  &#127942; Custom Participation Certificate Designer
+                  <span id="certDesignerLockedPill" class="locked-pill">Frozen &mdash; Read-Only</span>
+                </div>
+                <div class="org-section-sub" style="margin-bottom: 0;">
+                  Upload your own certificate background image, write custom text (each participant's registered name is automatically inserted on download), inspect the real-time preview, and confirm.
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <button type="button" id="certPresetEnBtn" class="btn btn-neutral btn-sm">English Wording</button>
+                <button type="button" id="certPresetHiBtn" class="btn btn-neutral btn-sm">हिंदी प्रमाण-पत्र</button>
+              </div>
+            </div>
+
+            <div id="certStudioAlert" class="alert-banner" role="status"></div>
+
+            <div class="cert-studio-grid">
+              <!-- Left Controls Column -->
+              <div class="cert-studio-controls">
+                <!-- 1. Background Mode & Upload -->
+                <div class="cert-studio-block">
+                  <div class="cert-studio-step-lbl">1. Certificate Background Image</div>
+                  <div class="visual-mode-grid" role="radiogroup" aria-label="Certificate background source" style="margin-bottom: 10px;">
+                    <button type="button" class="visual-mode-btn active" data-cert-bg-mode="builtin" aria-checked="true">
+                      <span class="visual-mode-radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="visual-mode-title">Built-in Royal Template</span>
+                        <span class="visual-mode-sub">Ivory parchment with gold &amp; event-theme double border</span>
+                      </span>
+                    </button>
+                    <button type="button" class="visual-mode-btn" data-cert-bg-mode="custom" aria-checked="false">
+                      <span class="visual-mode-radio" aria-hidden="true"></span>
+                      <span>
+                        <span class="visual-mode-title">Upload Custom Background</span>
+                        <span class="visual-mode-sub">Use your own pre-designed A4 Landscape letterhead/artwork</span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div id="certCustomBgUploadWrap" class="cert-upload-box" style="display: none;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <label id="editCertBgLabel" for="editCertBgInput" class="btn btn-secondary btn-sm" style="cursor:pointer;">Upload Certificate Background</label>
+                      <input type="file" id="editCertBgInput" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+                      <button type="button" id="removeCertBgBtn" class="btn btn-neutral btn-sm" style="display:none;">Remove Background</button>
+                    </div>
+                    <div id="editCertBgStatus" style="font-size:11.5px; color:var(--text-muted); margin-top:6px; line-height:1.45;">
+                      Upload a JPG, PNG, or WebP background (recommended 1600 &times; 1130 px A4 Landscape, max 5 MB).
+                    </div>
+                    <div class="cert-spec-pill-row">
+                      <span><strong>Format:</strong> JPG / PNG / WebP</span>
+                      <span><strong>Size:</strong> 1600 &times; 1130 px (A4 Landscape)</span>
+                      <span><strong>Max:</strong> 5 MB (auto-optimized)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. Custom Text (Participant Name Auto-Taken) -->
+                <div class="cert-studio-block">
+                  <div class="cert-studio-step-lbl">2. Certificate Wording (No Participant Name Needed)</div>
+                  <div class="form-grid" style="gap: 10px;">
+                    <div class="field">
+                      <label class="field-label" for="certHeadingInput">Certificate Heading <span style="font-weight:500;color:var(--text-muted);">(leave blank if already printed on your image)</span></label>
+                      <input type="text" id="certHeadingInput" maxlength="120" value="CERTIFICATE OF PARTICIPATION" placeholder="e.g., CERTIFICATE OF PARTICIPATION" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="certIntroInput">Intro Line (Above Participant Name)</label>
+                      <input type="text" id="certIntroInput" maxlength="160" value="This certificate is proudly presented to" placeholder="e.g., This certificate is proudly presented to" />
+                    </div>
+                    <div class="cert-autoname-box">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                        <span style="font-size:12px; font-weight:800; color:var(--primary);">&#10022; Participant Name &mdash; Taken Automatically at Download</span>
+                        <span style="font-size:11px; color:var(--text-muted);">Preview sample only:</span>
+                      </div>
+                      <div style="display:flex; gap:8px; align-items:center;">
+                        <input type="text" id="certTestNameInput" value="Aarav Rajesh Kulkarni" placeholder="Type sample name to test spacing..." style="flex:1; min-width:0;" />
+                        <button type="button" id="certCycleGuestBtn" class="btn btn-neutral btn-sm" style="flex-shrink:0;">Try Another</button>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                        <label class="field-label" for="certBodyInput" style="margin:0;">Body / Citation Text (Below Name)</label>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                          <button type="button" class="cert-token-btn" data-cert-token="{event}">{event}</button>
+                          <button type="button" class="cert-token-btn" data-cert-token="{date}">{date}</button>
+                          <button type="button" class="cert-token-btn" data-cert-token="{venue}">{venue}</button>
+                          <button type="button" class="cert-token-btn" data-cert-token="{organizer}">{organizer}</button>
+                        </div>
+                      </div>
+                      <textarea id="certBodyInput" rows="3" maxlength="500" placeholder="Write your certificate citation text...">in recognition of verified attendance and active participation in {event} held on {date} at {venue}.</textarea>
+                    </div>
+                    <div class="row-2">
+                      <div class="field">
+                        <label class="field-label" for="certSignNameInput">Signatory Name <span style="font-weight:500;color:var(--text-muted);">(optional)</span></label>
+                        <input type="text" id="certSignNameInput" maxlength="140" placeholder="Leave blank if printed on image" />
+                      </div>
+                      <div class="field">
+                        <label class="field-label" for="certSignRoleInput">Signatory Role <span style="font-weight:500;color:var(--text-muted);">(optional)</span></label>
+                        <input type="text" id="certSignRoleInput" maxlength="120" value="Authorized Event Host" placeholder="e.g., Event Organizer" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Alignment, Color & Built-In Overlays -->
+                <div class="cert-studio-block">
+                  <div class="cert-studio-step-lbl">3. Alignment, Text Color &amp; Overlays</div>
+                  <div class="row-2" style="margin-bottom: 10px;">
+                    <div class="field">
+                      <label class="field-label" for="certColorStyleSelect">Text Color Style</label>
+                      <select id="certColorStyleSelect">
+                        <option value="sindoor">Dark Ink &amp; Royal Sindoor (Light BG)</option>
+                        <option value="whitegold">Pure White &amp; Gold (Dark BG)</option>
+                        <option value="navy">Deep Navy &amp; Gold</option>
+                        <option value="emerald">Charcoal &amp; Emerald</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="certNameSizeSelect">Participant Name Size</label>
+                      <select id="certNameSizeSelect">
+                        <option value="60">Compact (60 px)</option>
+                        <option value="74" selected>Classic (74 px)</option>
+                        <option value="88">Grand (88 px)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field" style="margin-bottom: 10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <label class="field-label" for="certPosYSlider" style="margin:0;">Vertical Position (Slide to Align with Your Background)</label>
+                      <span id="certPosYVal" class="mono" style="font-size:11.5px; font-weight:700; color:var(--text-muted);">0 px</span>
+                    </div>
+                    <input type="range" id="certPosYSlider" min="-140" max="140" value="0" style="width:100%; accent-color:var(--primary);" />
+                  </div>
+                  <div class="cert-overlay-checks">
+                    <label><input type="checkbox" id="certShowLogoChk" checked /> Show Event Logo</label>
+                    <label><input type="checkbox" id="certShowSealChk" checked /> Show Verified Seal</label>
+                    <label><input type="checkbox" id="certShowCredsChk" checked /> Show Ack &amp; Serial #</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Real-Time Live Preview Column -->
+              <div class="cert-studio-preview-col">
+                <div class="cert-studio-preview-card">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                    <div>
+                      <div style="font-size:13.5px; font-weight:800; color:var(--text);">Real-Time Certificate Preview</div>
+                      <div style="font-size:11.5px; color:var(--text-muted);">Exact 1600 &times; 1130 px PNG checked-in guests will download</div>
+                    </div>
+                    <span id="certStudioStatusBadge" class="cert-live-badge confirmed">&#10003; Confirmed &amp; Saved</span>
+                  </div>
+                  <div class="cert-studio-canvas-wrap">
+                    <canvas id="orgCertPreviewCanvas" width="1600" height="1130" aria-label="Real-time participation certificate preview"></canvas>
+                  </div>
+                  <div class="cert-confirm-bar">
+                    <button type="button" id="certStudioSampleBtn" class="btn btn-secondary btn-sm">&#8595; Download Sample PNG</button>
+                    <button type="button" id="certStudioSaveBtn" class="btn btn-primary btn-sm">
+                      <span class="spinner" aria-hidden="true"></span>
+                      <span>&#10003; Confirm &amp; Save Certificate Design</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Dynamic Participant Form Field Manager -->
@@ -13124,6 +13515,97 @@
       if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
     })();
 
+    function sanitizeClientEnableCert(raw) {
+      if (raw === false) return false;
+      if (raw === true) return true;
+      const s = String(raw == null ? '' : raw).trim().toLowerCase();
+      if (s === 'false' || s === 'no' || s === '0' || s === 'off' || s === 'disabled') return false;
+      return true;
+    }
+
+    function readRawEnableCertAttr() {
+      const raw = (eventHeaderEl.getAttribute('data-enable-cert') || '').trim().toLowerCase();
+      if (!raw || raw.indexOf('<' + '?=') !== -1) return true;
+      return sanitizeClientEnableCert(raw);
+    }
+
+    function saveLocalCertOptFallback(eventId, enabled) {
+      try {
+        if (typeof localStorage === 'undefined' || !eventId) return;
+        localStorage.setItem('pds_portal_cert_opt_v1_' + String(eventId).trim().toLowerCase(), enabled ? 'yes' : 'no');
+      } catch (_) {}
+    }
+
+    function readLocalCertOptFallback(eventId) {
+      try {
+        if (typeof localStorage === 'undefined' || !eventId) return null;
+        const v = localStorage.getItem('pds_portal_cert_opt_v1_' + String(eventId).trim().toLowerCase());
+        if (v === 'yes') return true;
+        if (v === 'no') return false;
+        return null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function sanitizeClientCertConfig(rawCfg) {
+      let obj = rawCfg;
+      if (typeof obj === 'string') {
+        try { obj = obj.trim() ? JSON.parse(obj) : {}; } catch (_) { obj = {}; }
+      }
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) obj = {};
+      const allowedColors = ['sindoor', 'whitegold', 'navy', 'emerald'];
+      const rawColor = String(obj.colorStyle || 'sindoor').trim().toLowerCase();
+      const colorStyle = allowedColors.indexOf(rawColor) !== -1 ? rawColor : 'sindoor';
+      const rawSize = Number(obj.nameSize);
+      const nameSize = (rawSize >= 44 && rawSize <= 104) ? Math.round(rawSize) : 74;
+      const rawPosY = Number(obj.posY);
+      const posY = (isFinite(rawPosY) && rawPosY >= -200 && rawPosY <= 200) ? Math.round(rawPosY) : 0;
+      const clip = function (v, max, fb) {
+        if (v == null) return fb;
+        return String(v).slice(0, max);
+      };
+      return {
+        heading: clip(obj.heading, 120, 'CERTIFICATE OF PARTICIPATION'),
+        intro: clip(obj.intro, 160, 'This certificate is proudly presented to'),
+        body: clip(obj.body, 500, 'in recognition of verified attendance and active participation in {event} held on {date} at {venue}.'),
+        signName: clip(obj.signName, 140, ''),
+        signRole: clip(obj.signRole, 120, 'Authorized Event Host'),
+        colorStyle: colorStyle,
+        nameSize: nameSize,
+        posY: posY,
+        showLogo: obj.showLogo !== false,
+        showSeal: obj.showSeal !== false,
+        showCreds: obj.showCreds !== false
+      };
+    }
+
+    function saveLocalCertDesignFallback(eventId, certBg, certConfig) {
+      try {
+        if (typeof localStorage === 'undefined' || !eventId) return;
+        localStorage.setItem(
+          'pds_portal_cert_design_v1_' + String(eventId).trim().toLowerCase(),
+          JSON.stringify({ certBg: String(certBg || ''), certConfig: sanitizeClientCertConfig(certConfig) })
+        );
+      } catch (_) {}
+    }
+
+    function readLocalCertDesignFallback(eventId) {
+      try {
+        if (typeof localStorage === 'undefined' || !eventId) return null;
+        const raw = localStorage.getItem('pds_portal_cert_design_v1_' + String(eventId).trim().toLowerCase());
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        return {
+          certBg: String(parsed.certBg || ''),
+          certConfig: sanitizeClientCertConfig(parsed.certConfig)
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
     let currentEventSettings = {
       eventName: (eventHeaderEl.getAttribute('data-event-name') || '').trim(),
       eventSubtitle: (eventHeaderEl.getAttribute('data-event-subtitle') || '').trim(),
@@ -13136,13 +13618,52 @@
       eventPassBg: readRawPassBgAttr(),
       regStartDate: readRawRegDateAttr('data-reg-start'),
       regEndDate: readRawRegDateAttr('data-reg-end'),
-      eventPassAnim: readRawPassAnimAttr()
+      eventPassAnim: readRawPassAnimAttr(),
+      enableCertificate: readRawEnableCertAttr(),
+      certBg: '',
+      certConfig: sanitizeClientCertConfig({})
     };
     let pendingEventLogo = currentEventSettings.eventLogo || '';
     let pendingEventTheme = currentEventSettings.eventTheme || 'navy';
     let pendingEventPassBg = currentEventSettings.eventPassBg || '';
     let pendingEventPassAnim = currentEventSettings.eventPassAnim || 'classic';
+    let pendingEnableCertificate = currentEventSettings.enableCertificate !== false;
+    let pendingCreateEnableCert = true;
     let pendingEditVisualMode = pendingEventPassBg ? 'custom' : 'theme';
+
+    function syncOrganizerCertOptUi(enabled) {
+      const isOn = sanitizeClientEnableCert(enabled);
+      pendingEnableCertificate = isOn;
+      document.querySelectorAll('[data-edit-cert-opt]').forEach(function (btn) {
+        const active = (btn.getAttribute('data-edit-cert-opt') !== 'no') === isOn;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+      const topBtn = document.getElementById('toggleCertFacilityBtn');
+      const topLbl = document.getElementById('toggleCertFacilityLabel');
+      if (topBtn) {
+        topBtn.classList.toggle('is-enabled', isOn);
+        topBtn.classList.toggle('is-disabled', !isOn);
+        topBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      }
+      if (topLbl) {
+        topLbl.textContent = isOn ? 'Certificate: ON' : 'Certificate: OFF';
+      }
+      const designerSec = document.getElementById('certDesignerSection');
+      if (designerSec) {
+        designerSec.style.display = isOn ? 'block' : 'none';
+      }
+    }
+
+    function syncCreateCertOptUi(enabled) {
+      const isOn = sanitizeClientEnableCert(enabled);
+      pendingCreateEnableCert = isOn;
+      document.querySelectorAll('[data-create-cert-opt]').forEach(function (btn) {
+        const active = (btn.getAttribute('data-create-cert-opt') !== 'no') === isOn;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+    }
 
     function syncOrganizerVisualMode(mode) {
       const clean = mode === 'custom' ? 'custom' : 'theme';
@@ -13537,7 +14058,22 @@
           : (currentEventSettings.regEndDate || ''),
         eventPassAnim: Object.prototype.hasOwnProperty.call(settings, 'eventPassAnim')
           ? sanitizePassAnimKey(settings.eventPassAnim)
-          : sanitizePassAnimKey(currentEventSettings.eventPassAnim)
+          : sanitizePassAnimKey(currentEventSettings.eventPassAnim),
+        enableCertificate: Object.prototype.hasOwnProperty.call(settings, 'enableCertificate')
+          ? sanitizeClientEnableCert(settings.enableCertificate)
+          : (typeof readLocalCertOptFallback === 'function' && activeEventId && readLocalCertOptFallback(activeEventId) !== null
+              ? readLocalCertOptFallback(activeEventId)
+              : sanitizeClientEnableCert(currentEventSettings.enableCertificate)),
+        certBg: Object.prototype.hasOwnProperty.call(settings, 'certBg')
+          ? String(settings.certBg || '').trim()
+          : (typeof readLocalCertDesignFallback === 'function' && activeEventId && readLocalCertDesignFallback(activeEventId)
+              ? readLocalCertDesignFallback(activeEventId).certBg
+              : (currentEventSettings.certBg || '')),
+        certConfig: Object.prototype.hasOwnProperty.call(settings, 'certConfig')
+          ? sanitizeClientCertConfig(settings.certConfig)
+          : (typeof readLocalCertDesignFallback === 'function' && activeEventId && readLocalCertDesignFallback(activeEventId)
+              ? sanitizeClientCertConfig(readLocalCertDesignFallback(activeEventId).certConfig)
+              : sanitizeClientCertConfig(currentEventSettings.certConfig))
       };
 
       syncHeaderForCurrentView();
@@ -13616,6 +14152,16 @@
         );
         syncOrganizerVisualMode(currentEventSettings.eventPassBg ? 'custom' : 'theme');
         syncOrganizerPassAnimPicker(currentEventSettings.eventPassAnim, false);
+        if (typeof syncOrganizerCertOptUi === 'function') syncOrganizerCertOptUi(currentEventSettings.enableCertificate);
+        if (typeof window.__syncCertDesignerStudio === 'function') window.__syncCertDesignerStudio();
+      }
+      if (typeof window.__syncCertificateUnlockUi === 'function' && lastPassState) {
+        lastPassState.settings = Object.assign({}, lastPassState.settings, {
+          enableCertificate: currentEventSettings.enableCertificate,
+          certBg: currentEventSettings.certBg,
+          certConfig: currentEventSettings.certConfig
+        });
+        window.__syncCertificateUnlockUi(lastPassState);
       }
     }
 
@@ -13809,6 +14355,24 @@
       document.querySelectorAll('[data-pass-anim-pick]').forEach(function (btn) {
         btn.disabled = isEventFrozen;
       });
+      document.querySelectorAll('[data-edit-cert-opt]').forEach(function (btn) {
+        btn.disabled = isEventFrozen;
+      });
+      const certToggleTopBtn = document.getElementById('toggleCertFacilityBtn');
+      if (certToggleTopBtn) certToggleTopBtn.disabled = isEventFrozen;
+      const certDesignerLockedPill = document.getElementById('certDesignerLockedPill');
+      if (certDesignerLockedPill) certDesignerLockedPill.classList.toggle('visible', isEventFrozen);
+      ['editCertBgInput', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.disabled = isEventFrozen;
+      });
+      document.querySelectorAll('[data-cert-bg-mode], [data-cert-token]').forEach(function (btn) {
+        btn.disabled = isEventFrozen;
+      });
+      const certUploadLbl = document.getElementById('editCertBgLabel');
+      if (certUploadLbl) certUploadLbl.style.display = isEventFrozen ? 'none' : 'inline-flex';
+      const certSaveWrap = document.getElementById('certStudioSaveBtn');
+      if (certSaveWrap) certSaveWrap.style.display = isEventFrozen ? 'none' : 'inline-flex';
       const logoLbl = document.getElementById('editEventLogoLabel');
       const remLogoBtn = document.getElementById('removeEventLogoBtn');
       if (logoLbl) logoLbl.style.display = isEventFrozen ? 'none' : 'inline-flex';
@@ -16013,7 +16577,8 @@
         eventPassBg: pendingCreateVisualMode === 'custom' ? (pendingCreatePassBg || '') : '',
         regStartDate: (document.getElementById('ceRegStartDate') ? document.getElementById('ceRegStartDate').value.trim() : ''),
         regEndDate: (document.getElementById('ceRegEndDate') ? document.getElementById('ceRegEndDate').value.trim() : ''),
-        eventPassAnim: pendingCreatePassAnim || 'classic'
+        eventPassAnim: pendingCreatePassAnim || 'classic',
+        enableCertificate: Boolean(pendingCreateEnableCert)
       };
       if (!payload.eventName || !payload.eventDate) {
         setAlert(createEventAlert, 'Event Name and Date of Event are required.');
@@ -16032,11 +16597,15 @@
         .withSuccessHandler(function (res) {
           setBtnLoading(createEventSubmitBtn, false);
           createEventSubmitText.textContent = 'Create Event';
+          if (res && res.createdEventId && typeof saveLocalCertOptFallback === 'function') {
+            saveLocalCertOptFallback(res.createdEventId, Boolean(payload.enableCertificate));
+          }
           createEventForm.reset();
           syncCreateEventThemePicker('navy');
           syncCreatePassBgPreview('');
           syncCreateVisualMode('theme');
           syncCreatePassAnimPicker('classic');
+          if (typeof syncCreateCertOptUi === 'function') syncCreateCertOptUi(true);
           document.getElementById('ceOrganizerPin').value = '2026';
           if (currentUser) document.getElementById('ceOrganizerName').value = currentUser.fullName;
           createEventPanel.classList.remove('open');
@@ -18641,7 +19210,8 @@
         visualBgMode: pendingEditVisualMode,
         eventTheme: pendingEventTheme || 'navy',
         eventPassBg: pendingEditVisualMode === 'custom' ? (pendingEventPassBg || '') : '',
-        eventPassAnim: pendingEventPassAnim || 'classic'
+        eventPassAnim: pendingEventPassAnim || 'classic',
+        enableCertificate: Boolean(pendingEnableCertificate)
       };
       if (!settingsPayload.eventName) {
         setAlert(settingsAlert, 'Event Name is required.');
@@ -18658,7 +19228,14 @@
         .withSuccessHandler(function (res) {
           setBtnLoading(saveSettingsBtn, false);
           if (typeof swrClearAll === 'function') swrClearAll();
-          const savedSettings = (res && res.settings) ? res.settings : settingsPayload;
+          const savedSettings = Object.assign({}, (res && res.settings) ? res.settings : settingsPayload, {
+            enableCertificate: (res && res.settings && typeof res.settings.enableCertificate === 'boolean')
+              ? res.settings.enableCertificate
+              : Boolean(settingsPayload.enableCertificate)
+          });
+          if (typeof saveLocalCertOptFallback === 'function' && activeEventId) {
+            saveLocalCertOptFallback(activeEventId, savedSettings.enableCertificate);
+          }
           const backendDroppedLogo = Boolean(
             settingsPayload.eventLogo &&
             res && res.settings &&
@@ -18683,6 +19260,7 @@
               matchedEv.regStartDate = currentEventSettings.regStartDate;
               matchedEv.regEndDate = currentEventSettings.regEndDate;
               matchedEv.eventPassAnim = currentEventSettings.eventPassAnim;
+              matchedEv.enableCertificate = currentEventSettings.enableCertificate;
               renderUserEventsTable();
             }
           }
@@ -19678,8 +20256,12 @@
         const btn = document.getElementById('downloadCertBtn');
         if (!card || !titleEl || !subEl || !btn) return;
         const st = passState || lastPassState;
-        if (!st) {
+        const certEnabled = (st && st.settings && typeof st.settings.enableCertificate === 'boolean')
+          ? st.settings.enableCertificate
+          : (currentEventSettings.enableCertificate !== false);
+        if (!st || !certEnabled) {
           card.style.display = 'none';
+          btn.style.display = 'none';
           return;
         }
         card.style.display = 'flex';
@@ -19716,62 +20298,84 @@
         const st = passState || lastPassState || {};
         const ev = st.settings || currentEventSettings || {};
         const theme = getEventThemeConfig(ev.eventTheme || currentEventSettings.eventTheme);
+        const cfg = sanitizeClientCertConfig(ev.certConfig || currentEventSettings.certConfig);
+        const customBgSrc = String(
+          Object.prototype.hasOwnProperty.call(ev, 'certBg') ? (ev.certBg || '') : (currentEventSettings.certBg || '')
+        ).trim();
+
         const W = 1600, H = 1130;
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Ivory Parchment Base
-        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-        bgGrad.addColorStop(0, '#FFFDF9');
-        bgGrad.addColorStop(0.5, '#FDF8EF');
-        bgGrad.addColorStop(1, '#F9F0E1');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
+        const [customBgImg, logoImg] = await Promise.all([
+          loadImageSafe(customBgSrc),
+          cfg.showLogo ? loadImageSafe(ev.eventLogo || '') : Promise.resolve(null)
+        ]);
 
-        // Subtle Radial Watermark Glow
-        const rad = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 620);
-        rad.addColorStop(0, 'rgba(201, 154, 59, 0.08)');
-        rad.addColorStop(1, 'rgba(201, 154, 59, 0)');
-        ctx.fillStyle = rad;
-        ctx.fillRect(0, 0, W, H);
+        if (customBgImg) {
+          // Organizer's Custom Uploaded Certificate Background (full-bleed A4 Landscape fit)
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+          drawCoverImage(ctx, customBgImg, 0, 0, W, H);
+        } else {
+          // Built-in Royal Ivory Parchment + Theme & Champagne Gold Double Frame
+          const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, '#FFFDF9');
+          bgGrad.addColorStop(0.5, '#FDF8EF');
+          bgGrad.addColorStop(1, '#F9F0E1');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
 
-        // Outer Deep Theme Frame + Inner Champagne Gold Frame
-        ctx.strokeStyle = theme.start || '#7F120C';
-        ctx.lineWidth = 18;
-        ctx.strokeRect(36, 36, W - 72, H - 72);
+          const rad = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 620);
+          rad.addColorStop(0, 'rgba(201, 154, 59, 0.08)');
+          rad.addColorStop(1, 'rgba(201, 154, 59, 0)');
+          ctx.fillStyle = rad;
+          ctx.fillRect(0, 0, W, H);
 
-        ctx.strokeStyle = '#C99A3B';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(58, 58, W - 116, H - 116);
+          ctx.strokeStyle = theme.start || '#7F120C';
+          ctx.lineWidth = 18;
+          ctx.strokeRect(36, 36, W - 72, H - 72);
 
-        ctx.strokeStyle = 'rgba(201, 154, 59, 0.45)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(70, 70, W - 140, H - 140);
+          ctx.strokeStyle = '#C99A3B';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(58, 58, W - 116, H - 116);
 
-        // Decorative Corner Accents
-        const corners = [
-          [70, 70, 1, 1],
-          [W - 70, 70, -1, 1],
-          [70, H - 70, 1, -1],
-          [W - 70, H - 70, -1, -1]
-        ];
-        ctx.fillStyle = theme.accent || '#B52016';
-        corners.forEach(function (c) {
-          ctx.beginPath();
-          ctx.moveTo(c[0], c[1]);
-          ctx.lineTo(c[0] + c[2] * 48, c[1]);
-          ctx.lineTo(c[0], c[1] + c[3] * 48);
-          ctx.closePath();
-          ctx.fill();
-        });
+          ctx.strokeStyle = 'rgba(201, 154, 59, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(70, 70, W - 140, H - 140);
 
-        const logoImg = await loadImageSafe(ev.eventLogo || '');
-        let curY = 104;
+          const corners = [
+            [70, 70, 1, 1],
+            [W - 70, 70, -1, 1],
+            [70, H - 70, 1, -1],
+            [W - 70, H - 70, -1, -1]
+          ];
+          ctx.fillStyle = theme.accent || '#B52016';
+          corners.forEach(function (c) {
+            ctx.beginPath();
+            ctx.moveTo(c[0], c[1]);
+            ctx.lineTo(c[0] + c[2] * 48, c[1]);
+            ctx.lineTo(c[0], c[1] + c[3] * 48);
+            ctx.closePath();
+            ctx.fill();
+          });
+        }
 
-        if (logoImg) {
-          const box = 104;
+        const CERT_PALETTES = {
+          sindoor: { main: '#1C1917', accent: theme.start || '#7F120C', sub: '#57534E', line: 'rgba(201, 154, 59, 0.78)', eye: theme.accent || '#9A1810' },
+          whitegold: { main: '#FFFFFF', accent: '#FEF08A', sub: '#E2E8F0', line: 'rgba(254, 240, 138, 0.65)', eye: '#FDE68A' },
+          navy: { main: '#0F172A', accent: '#1D4ED8', sub: '#475569', line: 'rgba(217, 119, 6, 0.72)', eye: '#1E3A8A' },
+          emerald: { main: '#18181B', accent: '#047857', sub: '#52525B', line: 'rgba(16, 185, 129, 0.68)', eye: '#065F46' }
+        };
+        const pal = CERT_PALETTES[cfg.colorStyle] || CERT_PALETTES.sindoor;
+        const posOffsetY = Number(cfg.posY) || 0;
+
+        let curY = 104 + posOffsetY;
+
+        if (cfg.showLogo && logoImg) {
+          const box = 100;
           drawRoundRectPath(ctx, (W - box) / 2, curY, box, box, 20);
           ctx.fillStyle = '#ffffff';
           ctx.fill();
@@ -19779,151 +20383,161 @@
           ctx.lineWidth = 2.5;
           ctx.stroke();
           drawContainImage(ctx, logoImg, (W - box) / 2 + 12, curY + 12, box - 24, box - 24);
-          curY += box + 20;
+          curY += box + 18;
         } else {
           curY += 16;
         }
 
-        // Organizer Eyebrow
-        if (ev.organizerName) {
-          ctx.fillStyle = theme.accent || '#9A1810';
+        // Organizer Eyebrow (shown automatically on built-in template when organizerName exists)
+        if (!customBgImg && ev.organizerName) {
+          ctx.fillStyle = pal.eye;
           ctx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText(String(ev.organizerName).toUpperCase(), W / 2, curY);
-          curY += 38;
+          curY += 36;
         }
 
-        // Certificate Heading
-        ctx.fillStyle = '#1C1917';
-        ctx.font = '700 66px Georgia, "Times New Roman", serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText('CERTIFICATE OF PARTICIPATION', W / 2, curY);
-        curY += 86;
+        // Custom Certificate Heading (blank if organizer already printed heading on custom image)
+        const headingText = String(cfg.heading || '').trim();
+        if (headingText) {
+          ctx.fillStyle = pal.main;
+          ctx.font = '700 62px Georgia, "Times New Roman", serif';
+          curY = drawWrappedCenteredText(ctx, headingText, W / 2, curY, W - 220, 74, 2);
+          curY += 14;
 
-        // Gold Ornamental Divider
-        ctx.strokeStyle = '#C99A3B';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 220, curY);
-        ctx.lineTo(W / 2 - 24, curY);
-        ctx.moveTo(W / 2 + 24, curY);
-        ctx.lineTo(W / 2 + 220, curY);
-        ctx.stroke();
-        ctx.fillStyle = '#C99A3B';
-        ctx.font = '700 24px Georgia, serif';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('✦', W / 2, curY);
-        curY += 36;
+          ctx.strokeStyle = pal.line;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 220, curY);
+          ctx.lineTo(W / 2 - 24, curY);
+          ctx.moveTo(W / 2 + 24, curY);
+          ctx.lineTo(W / 2 + 220, curY);
+          ctx.stroke();
+          ctx.fillStyle = '#C99A3B';
+          ctx.font = '700 24px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✦', W / 2, curY);
+          curY += 34;
+        }
 
-        // Presented To
-        ctx.fillStyle = '#57534E';
-        ctx.font = 'italic 28px Georgia, "Times New Roman", serif';
-        ctx.textBaseline = 'top';
-        ctx.fillText('This certificate is proudly presented to', W / 2, curY);
-        curY += 54;
+        // Custom Intro Line
+        const introText = String(cfg.intro || '').trim();
+        if (introText) {
+          ctx.fillStyle = pal.sub;
+          ctx.font = 'italic 28px Georgia, "Times New Roman", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          curY = drawWrappedCenteredText(ctx, introText, W / 2, curY, W - 280, 38, 2);
+          curY += 18;
+        }
 
-        // Guest Name
+        // AUTOMATICALLY TAKEN PARTICIPANT NAME
         const guestName = resolveGuestDisplayName(st);
-        ctx.fillStyle = theme.start || '#7F120C';
-        ctx.font = '700 72px Georgia, "Times New Roman", serif';
-        curY = drawWrappedCenteredText(ctx, guestName, W / 2, curY, W - 280, 82, 2);
+        const nameFontPx = (cfg.nameSize >= 44 && cfg.nameSize <= 104) ? cfg.nameSize : 74;
+        ctx.fillStyle = pal.accent;
+        ctx.font = '700 ' + nameFontPx + 'px Georgia, "Times New Roman", serif';
+        curY = drawWrappedCenteredText(ctx, guestName, W / 2, curY, W - 260, Math.round(nameFontPx * 1.15), 2);
 
         // Name Underline
-        ctx.strokeStyle = 'rgba(201, 154, 59, 0.72)';
+        ctx.strokeStyle = pal.line;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(W / 2 - 320, curY + 8);
         ctx.lineTo(W / 2 + 320, curY + 8);
         ctx.stroke();
-        curY += 38;
+        curY += 36;
 
-        // Citation Text
-        ctx.fillStyle = '#44403C';
-        ctx.font = '500 27px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText('in recognition of verified attendance and active participation in', W / 2, curY);
-        curY += 46;
-
-        // Event Title
-        ctx.fillStyle = '#181414';
-        ctx.font = '800 42px "Plus Jakarta Sans", system-ui, sans-serif';
-        curY = drawWrappedCenteredText(ctx, ev.eventName || st.eventName || 'Official Event', W / 2, curY, W - 260, 52, 2);
-        curY += 12;
-
-        // Date & Venue
-        const details = [
-          formatEventDateDisplay(ev.eventDate),
-          ev.eventTime,
-          ev.eventPlace
-        ].filter(Boolean).join('  •  ');
-        if (details) {
-          ctx.fillStyle = '#57534E';
-          ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
-          drawWrappedCenteredText(ctx, details, W / 2, curY, W - 300, 34, 1);
+        // Custom Body / Citation Text with Smart Event Tokens
+        const evTitle = ev.eventName || st.eventName || 'Official Event';
+        const evDateStr = formatEventDateDisplay(ev.eventDate) || '';
+        const evVenueStr = ev.eventPlace || '';
+        const evOrgStr = ev.organizerName || '';
+        let resolvedBody = String(cfg.body || '').trim();
+        if (resolvedBody) {
+          resolvedBody = resolvedBody
+            .replace(/\{event\}/gi, evTitle)
+            .replace(/\{date\}/gi, evDateStr || 'the scheduled date')
+            .replace(/\{venue\}/gi, evVenueStr || 'the event venue')
+            .replace(/\{organizer\}/gi, evOrgStr || 'the event organizers');
+          ctx.fillStyle = pal.main;
+          ctx.font = '500 28px "Plus Jakarta Sans", system-ui, sans-serif';
+          curY = drawWrappedCenteredText(ctx, resolvedBody, W / 2, curY, W - 280, 42, 4);
         }
 
-        // Bottom Official Credential Strip
+        // Bottom Official Credential / Seal / Signatory Strip
         const footY = H - 236;
 
-        // Left: Ack & Serial Metadata
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        ctx.fillStyle = '#78716C';
-        ctx.font = '700 17px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.fillText('VERIFICATION CREDENTIALS', 130, footY + 20);
-        ctx.fillStyle = '#1C1917';
-        ctx.font = '700 22px "JetBrains Mono", monospace';
-        ctx.fillText('ACK: ' + (st.ackNo || '—'), 130, footY + 50);
-        ctx.fillStyle = '#57534E';
-        ctx.font = '600 20px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.fillText('Serial No. #' + (st.serialNo || '1') + (st.checkInTime ? ('  •  Verified ' + st.checkInTime) : ''), 130, footY + 84);
+        // Left: Ack & Serial Metadata (toggleable)
+        if (cfg.showCreds) {
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = pal.sub;
+          ctx.font = '700 17px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.fillText('VERIFICATION CREDENTIALS', 130, footY + 20);
+          ctx.fillStyle = pal.main;
+          ctx.font = '700 22px "JetBrains Mono", monospace';
+          ctx.fillText('ACK: ' + (st.ackNo || '—'), 130, footY + 50);
+          ctx.fillStyle = pal.sub;
+          ctx.font = '600 20px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.fillText('Serial No. #' + (st.serialNo || '1') + (st.checkInTime ? ('  •  Verified ' + st.checkInTime) : ''), 130, footY + 84);
+        }
 
-        // Center: Emerald & Gold Verified Seal
-        const sealCx = W / 2;
-        const sealCy = footY + 62;
-        ctx.beginPath();
-        ctx.arc(sealCx, sealCy, 66, 0, Math.PI * 2);
-        ctx.fillStyle = '#047857';
-        ctx.fill();
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = '#D97706';
-        ctx.stroke();
+        // Center: Emerald & Gold Verified Seal (toggleable)
+        if (cfg.showSeal) {
+          const sealCx = W / 2;
+          const sealCy = footY + 62;
+          ctx.beginPath();
+          ctx.arc(sealCx, sealCy, 64, 0, Math.PI * 2);
+          ctx.fillStyle = '#047857';
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = '#D97706';
+          ctx.stroke();
 
-        ctx.beginPath();
-        ctx.arc(sealCx, sealCy, 54, 0, Math.PI * 2);
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
-        ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(sealCx, sealCy, 52, 0, Math.PI * 2);
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
+          ctx.stroke();
 
-        ctx.fillStyle = '#FEF08A';
-        ctx.font = '900 34px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('✓', sealCx, sealCy - 18);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 13px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.fillText('VERIFIED', sealCx, sealCy + 14);
-        ctx.fillText('ATTENDEE', sealCx, sealCy + 30);
+          ctx.fillStyle = '#FEF08A';
+          ctx.font = '900 32px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✓', sealCx, sealCy - 16);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 13px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.fillText('VERIFIED', sealCx, sealCy + 14);
+          ctx.fillText('ATTENDEE', sealCx, sealCy + 30);
+        }
 
-        // Right: Host Signature Line
-        ctx.strokeStyle = '#78716C';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(W - 460, footY + 62);
-        ctx.lineTo(W - 140, footY + 62);
-        ctx.stroke();
+        // Right: Signatory Name & Role (optional — omit both if already printed on custom background)
+        const signName = String(cfg.signName || '').trim() || (!customBgImg ? (ev.organizerName || 'Event Organizer') : '');
+        const signRole = String(cfg.signRole || '').trim();
+        if (signName || signRole) {
+          ctx.strokeStyle = pal.sub;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(W - 460, footY + 62);
+          ctx.lineTo(W - 140, footY + 62);
+          ctx.stroke();
 
-        ctx.fillStyle = '#1C1917';
-        ctx.font = '700 21px "Plus Jakarta Sans", system-ui, sans-serif';
-        const sigEndY = drawWrappedCenteredText(ctx, ev.organizerName || 'Event Organizer', W - 300, footY + 72, 340, 26, 2);
-        ctx.fillStyle = '#78716C';
-        ctx.font = '600 17px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText('Authorized Event Host', W - 300, sigEndY + 4);
+          let sigY = footY + 72;
+          if (signName) {
+            ctx.fillStyle = pal.main;
+            ctx.font = '700 21px "Plus Jakarta Sans", system-ui, sans-serif';
+            sigY = drawWrappedCenteredText(ctx, signName, W - 300, sigY, 340, 26, 2) + 4;
+          }
+          if (signRole) {
+            ctx.fillStyle = pal.sub;
+            ctx.font = '600 17px "Plus Jakarta Sans", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(signRole, W - 300, sigY);
+          }
+        }
 
         return canvas;
       }
@@ -20547,7 +21161,7 @@
           if (buckets.length <= 1) {
             chartItems = [
               { label: 'Total', count: total },
-              { label: 'Checked In', count: checkedIn },
+              { label: 'Verified', count: checkedIn },
               { label: 'Pending', count: pending }
             ];
             captionText = total + ' registered • ' + checkedIn + ' verified at gate';
@@ -20566,7 +21180,7 @@
             const bx = padX + idx * (barW + gap);
             const by = svgH - padBottom - h;
             const fill = idx === chartItems.length - 1 ? '#047857' : '#B52016';
-            const shortLbl = b.label.length > 7 ? b.label.slice(0, 6) : b.label;
+            const shortLbl = b.label.length > 8 ? b.label.slice(0, 8) : b.label;
             return (
               '<rect x="' + bx + '" y="' + by + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + fill + '" opacity="0.88"></rect>' +
               '<text x="' + (bx + barW / 2) + '" y="' + (by - 3) + '" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">' + b.count + '</text>' +
@@ -20686,6 +21300,538 @@
         if (e.key === 'Escape') closeGateWelcomeScreen();
       });
 
+      /* ============================================================
+       * ORGANIZER OPT-IN CONTROL: Participation Certificate Toggle
+       * ============================================================ */
+      document.querySelectorAll('[data-edit-cert-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          const nextEnabled = btn.getAttribute('data-edit-cert-opt') !== 'no';
+          if (typeof syncOrganizerCertOptUi === 'function') syncOrganizerCertOptUi(nextEnabled);
+        });
+      });
+
+      document.querySelectorAll('[data-create-cert-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const nextEnabled = btn.getAttribute('data-create-cert-opt') !== 'no';
+          if (typeof syncCreateCertOptUi === 'function') syncCreateCertOptUi(nextEnabled);
+        });
+      });
+
+      const toggleCertFacilityBtn = document.getElementById('toggleCertFacilityBtn');
+      if (toggleCertFacilityBtn) {
+        toggleCertFacilityBtn.addEventListener('click', function () {
+          if (isEventFrozen || toggleCertFacilityBtn.disabled) return;
+          const nextEnabled = !(currentEventSettings.enableCertificate !== false);
+          const prevEnabled = currentEventSettings.enableCertificate !== false;
+
+          // Instant optimistic UI update
+          currentEventSettings.enableCertificate = nextEnabled;
+          if (typeof syncOrganizerCertOptUi === 'function') syncOrganizerCertOptUi(nextEnabled);
+          if (typeof saveLocalCertOptFallback === 'function' && activeEventId) {
+            saveLocalCertOptFallback(activeEventId, nextEnabled);
+          }
+
+          const payload = {
+            eventName: currentEventSettings.eventName || (document.getElementById('editEventName') ? document.getElementById('editEventName').value.trim() : ''),
+            eventSubtitle: currentEventSettings.eventSubtitle || '',
+            organizerName: currentEventSettings.organizerName || '',
+            eventDate: currentEventSettings.eventDate || '',
+            eventTime: currentEventSettings.eventTime || '',
+            eventPlace: currentEventSettings.eventPlace || '',
+            regStartDate: currentEventSettings.regStartDate || '',
+            regEndDate: currentEventSettings.regEndDate || '',
+            eventLogo: currentEventSettings.eventLogo || '',
+            visualBgMode: currentEventSettings.eventPassBg ? 'custom' : 'theme',
+            eventTheme: currentEventSettings.eventTheme || 'navy',
+            eventPassBg: currentEventSettings.eventPassBg || '',
+            eventPassAnim: currentEventSettings.eventPassAnim || 'classic',
+            enableCertificate: nextEnabled
+          };
+
+          if (!payload.eventName) {
+            showToast(nextEnabled ? 'Participation Certificate facility enabled' : 'Participation Certificate facility disabled', 'success');
+            return;
+          }
+
+          setBtnLoading(toggleCertFacilityBtn, true);
+          const runner = google.script.run
+            .withSuccessHandler(function (res) {
+              setBtnLoading(toggleCertFacilityBtn, false);
+              if (typeof swrClearAll === 'function') swrClearAll();
+              const saved = Object.assign({}, (res && res.settings) ? res.settings : payload, {
+                enableCertificate: (res && res.settings && typeof res.settings.enableCertificate === 'boolean')
+                  ? res.settings.enableCertificate
+                  : nextEnabled
+              });
+              applyEventHeaderSettings(saved);
+              if (Array.isArray(userEvents) && activeEventId) {
+                const matchedEv = userEvents.find(function (ev) { return ev.eventId === activeEventId; });
+                if (matchedEv) {
+                  matchedEv.enableCertificate = saved.enableCertificate;
+                }
+              }
+              showToast(
+                saved.enableCertificate
+                  ? 'Participation Certificate facility ENABLED for this event'
+                  : 'Participation Certificate facility DISABLED for this event',
+                'success'
+              );
+            })
+            .withFailureHandler(function (err) {
+              setBtnLoading(toggleCertFacilityBtn, false);
+              currentEventSettings.enableCertificate = prevEnabled;
+              if (typeof syncOrganizerCertOptUi === 'function') syncOrganizerCertOptUi(prevEnabled);
+              showToast((err && err.message) ? err.message : 'Could not update Certificate facility setting.', 'error');
+            });
+
+          if (activeDashboardMode === 'user' && userSessionToken) {
+            runner.updateUserEventSettings(userSessionToken, activeEventId, payload);
+          } else {
+            runner.updateEventSettings(organizerPin, payload, activeEventId);
+          }
+        });
+      }
+
+      /* ============================================================
+       * CUSTOM CERTIFICATE DESIGNER STUDIO (Event Data Real-Time Editor)
+       * ============================================================ */
+      let studioDraftCertBg = '';
+      let studioDraftUseCustomBg = false;
+      let studioPreviewTimer = null;
+      let studioRenderSeq = 0;
+      const STUDIO_SAMPLE_GUESTS = [
+        { name: 'Aarav Rajesh Kulkarni', ackNo: 'ACK-2026-0048-XY9Z', serialNo: 48, checkInTime: '10:18 AM' },
+        { name: 'Priya Mahesh Deshmukh', ackNo: 'ACK-2026-0052-AB3K', serialNo: 52, checkInTime: '10:24 AM' },
+        { name: 'Dr. Sunita Verma', ackNo: 'ACK-2026-0061-PQ7M', serialNo: 61, checkInTime: '10:31 AM' }
+      ];
+      let studioSampleIdx = 0;
+
+      function compressCertBgFileToDataUrl(file, onOk, onErr) {
+        if (!file) { onErr('Please choose an image file.'); return; }
+        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (validTypes.indexOf(String(file.type || '').toLowerCase()) === -1) {
+          onErr('Unsupported file type. Please upload a JPG, PNG, or WebP certificate background image.');
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          onErr('Image is larger than 5 MB. Please select an image up to 5 MB.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = function () { onErr('Could not read the selected image file.'); };
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onerror = function () { onErr('Invalid image file. Please try another JPG, PNG, or WebP image.'); };
+          img.onload = function () {
+            const origW = img.naturalWidth || 0;
+            const origH = img.naturalHeight || 0;
+            if (origW < 400 || origH < 280) {
+              onErr('Image resolution is too small (' + origW + '×' + origH + ' px). Recommended: 1600×1130 px A4 Landscape (minimum 1000×700 px).');
+              return;
+            }
+            const targets = [
+              { w: 1280, h: 904, q: 0.78 },
+              { w: 1120, h: 791, q: 0.72 },
+              { w: 960, h: 678, q: 0.66 },
+              { w: 840, h: 593, q: 0.58 },
+              { w: 720, h: 508, q: 0.52 }
+            ];
+            let bestUrl = '';
+            const c = document.createElement('canvas');
+            const cctx = c.getContext('2d');
+            for (let i = 0; i < targets.length; i++) {
+              const t = targets[i];
+              c.width = t.w;
+              c.height = t.h;
+              cctx.fillStyle = '#ffffff';
+              cctx.fillRect(0, 0, t.w, t.h);
+              drawCoverImage(cctx, img, 0, 0, t.w, t.h);
+              let out = c.toDataURL('image/webp', t.q);
+              if (!out || out.indexOf('data:image/webp') !== 0 || out.length > 43800) {
+                out = c.toDataURL('image/jpeg', t.q);
+              }
+              if (out && out.length <= 43800) {
+                bestUrl = out;
+                break;
+              }
+              bestUrl = out;
+            }
+            c.width = 0;
+            c.height = 0;
+            if (!bestUrl || bestUrl.length > 45500) {
+              onErr('Image is too complex to compress under 44 KB. Please try a cleaner JPG/PNG background.');
+              return;
+            }
+            const kb = Math.max(1, Math.round((bestUrl.length * 0.75) / 1024));
+            onOk({
+              dataUrl: bestUrl,
+              origW: origW,
+              origH: origH,
+              kb: kb,
+              isPortrait: origH > origW
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function readCertDesignerConfigFromUi() {
+        const val = function (id, fb) {
+          const el = document.getElementById(id);
+          return el ? el.value : fb;
+        };
+        const chk = function (id, fb) {
+          const el = document.getElementById(id);
+          return el ? Boolean(el.checked) : fb;
+        };
+        return sanitizeClientCertConfig({
+          heading: val('certHeadingInput', 'CERTIFICATE OF PARTICIPATION'),
+          intro: val('certIntroInput', 'This certificate is proudly presented to'),
+          body: val('certBodyInput', 'in recognition of verified attendance and active participation in {event} held on {date} at {venue}.'),
+          signName: val('certSignNameInput', ''),
+          signRole: val('certSignRoleInput', 'Authorized Event Host'),
+          colorStyle: val('certColorStyleSelect', 'sindoor'),
+          nameSize: Number(val('certNameSizeSelect', 74)) || 74,
+          posY: Number(val('certPosYSlider', 0)) || 0,
+          showLogo: chk('certShowLogoChk', true),
+          showSeal: chk('certShowSealChk', true),
+          showCreds: chk('certShowCredsChk', true)
+        });
+      }
+
+      function markCertStudioDraft(isSaved) {
+        const badge = document.getElementById('certStudioStatusBadge');
+        if (!badge) return;
+        badge.classList.toggle('confirmed', Boolean(isSaved));
+        badge.textContent = isSaved ? '✓ Confirmed & Saved' : 'Live Preview • Unconfirmed';
+      }
+
+      function syncCertBgModeButtons() {
+        document.querySelectorAll('[data-cert-bg-mode]').forEach(function (btn) {
+          const mode = btn.getAttribute('data-cert-bg-mode');
+          const active = (mode === 'custom') === Boolean(studioDraftUseCustomBg);
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        const upPane = document.getElementById('certCustomBgUploadWrap');
+        if (upPane) upPane.style.display = studioDraftUseCustomBg ? 'block' : 'none';
+        const remBtn = document.getElementById('removeCertBgBtn');
+        if (remBtn) remBtn.style.display = (!isEventFrozen && studioDraftCertBg) ? 'inline-flex' : 'none';
+      }
+
+      async function renderOrgCertLivePreviewNow() {
+        const canvas = document.getElementById('orgCertPreviewCanvas');
+        if (!canvas) return;
+        const seq = ++studioRenderSeq;
+        const cfg = readCertDesignerConfigFromUi();
+        const posLbl = document.getElementById('certPosYVal');
+        if (posLbl) posLbl.textContent = (cfg.posY > 0 ? '+' : '') + cfg.posY + ' px';
+        const sample = STUDIO_SAMPLE_GUESTS[studioSampleIdx] || STUDIO_SAMPLE_GUESTS[0];
+        const testNameEl = document.getElementById('certTestNameInput');
+        const previewGuestName = (testNameEl && testNameEl.value.trim()) ? testNameEl.value.trim() : sample.name;
+
+        const previewState = {
+          eventName: currentEventSettings.eventName || 'Event Title',
+          settings: Object.assign({}, currentEventSettings, {
+            certBg: studioDraftUseCustomBg ? studioDraftCertBg : '',
+            certConfig: cfg
+          }),
+          fields: [{ id: 'full_name', label: 'Full Name', type: 'text' }],
+          values: { full_name: previewGuestName },
+          serialNo: sample.serialNo,
+          ackNo: sample.ackNo,
+          status: 'Checked In',
+          checkInTime: sample.checkInTime
+        };
+
+        const rendered = await buildVerifiedCertificateCanvas(previewState);
+        if (seq !== studioRenderSeq) {
+          rendered.width = 0;
+          rendered.height = 0;
+          return;
+        }
+        canvas.width = rendered.width;
+        canvas.height = rendered.height;
+        const pctx = canvas.getContext('2d');
+        pctx.clearRect(0, 0, canvas.width, canvas.height);
+        pctx.drawImage(rendered, 0, 0);
+        rendered.width = 0;
+        rendered.height = 0;
+      }
+
+      function scheduleOrgCertLivePreview(immediate) {
+        if (studioPreviewTimer) clearTimeout(studioPreviewTimer);
+        if (immediate) {
+          renderOrgCertLivePreviewNow();
+        } else {
+          studioPreviewTimer = setTimeout(renderOrgCertLivePreviewNow, 55);
+        }
+      }
+
+      function populateCertDesignerFromSettings() {
+        const cfg = sanitizeClientCertConfig(currentEventSettings.certConfig);
+        studioDraftCertBg = String(currentEventSettings.certBg || '').trim();
+        studioDraftUseCustomBg = Boolean(studioDraftCertBg);
+
+        const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+        const setChk = function (id, v) { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+
+        setVal('certHeadingInput', cfg.heading);
+        setVal('certIntroInput', cfg.intro);
+        setVal('certBodyInput', cfg.body);
+        setVal('certSignNameInput', cfg.signName || currentEventSettings.organizerName || '');
+        setVal('certSignRoleInput', cfg.signRole);
+        setVal('certColorStyleSelect', cfg.colorStyle);
+        setVal('certNameSizeSelect', String(cfg.nameSize));
+        setVal('certPosYSlider', String(cfg.posY));
+        setChk('certShowLogoChk', cfg.showLogo);
+        setChk('certShowSealChk', cfg.showSeal);
+        setChk('certShowCredsChk', cfg.showCreds);
+
+        const statusEl = document.getElementById('editCertBgStatus');
+        if (statusEl) {
+          statusEl.textContent = studioDraftCertBg
+            ? 'Custom certificate background saved. Upload a new JPG/PNG/WebP anytime to replace it.'
+            : 'Upload a JPG, PNG, or WebP background (recommended 1600 × 1130 px A4 Landscape, max 5 MB).';
+        }
+        syncCertBgModeButtons();
+        markCertStudioDraft(true);
+        scheduleOrgCertLivePreview(true);
+      }
+      window.__syncCertDesignerStudio = populateCertDesignerFromSettings;
+
+      // Mode switch: Built-in Royal vs Custom Background
+      document.querySelectorAll('[data-cert-bg-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          studioDraftUseCustomBg = btn.getAttribute('data-cert-bg-mode') === 'custom';
+          syncCertBgModeButtons();
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(true);
+        });
+      });
+
+      // Custom Certificate Background Upload
+      const editCertBgInput = document.getElementById('editCertBgInput');
+      if (editCertBgInput) {
+        editCertBgInput.addEventListener('change', function (e) {
+          if (isEventFrozen) return;
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          const alertEl = document.getElementById('certStudioAlert');
+          if (alertEl) setAlert(alertEl, '');
+          compressCertBgFileToDataUrl(
+            file,
+            function (info) {
+              studioDraftCertBg = info.dataUrl;
+              studioDraftUseCustomBg = true;
+              syncCertBgModeButtons();
+              const statusEl = document.getElementById('editCertBgStatus');
+              if (statusEl) {
+                statusEl.textContent = (info.isPortrait ? '⚠ Portrait image auto-fitted (' : '✓ Ready (') +
+                  info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB). Preview live on the right, then click "Confirm & Save Certificate Design".';
+              }
+              markCertStudioDraft(false);
+              scheduleOrgCertLivePreview(true);
+              showToast('Certificate background loaded (' + info.kb + ' KB) — check live preview & Confirm!', 'info');
+            },
+            function (errMsg) {
+              if (alertEl) setAlert(alertEl, errMsg);
+              showToast(errMsg, 'error');
+            }
+          );
+        });
+      }
+
+      const removeCertBgBtn = document.getElementById('removeCertBgBtn');
+      if (removeCertBgBtn) {
+        removeCertBgBtn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          studioDraftCertBg = '';
+          studioDraftUseCustomBg = false;
+          syncCertBgModeButtons();
+          const statusEl = document.getElementById('editCertBgStatus');
+          if (statusEl) statusEl.textContent = 'Custom background removed — reverted to Built-in Royal Template. Click Confirm & Save to apply.';
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(true);
+        });
+      }
+
+      // Live Preview on any typing, select, slider, or checkbox change
+      [
+        'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput',
+        'certColorStyleSelect', 'certNameSizeSelect', 'certPosYSlider',
+        'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk'
+      ].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+        el.addEventListener(evt, function () {
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(el.type === 'checkbox' || el.tagName === 'SELECT');
+        });
+      });
+
+      const certTestNameInput = document.getElementById('certTestNameInput');
+      if (certTestNameInput) {
+        certTestNameInput.addEventListener('input', function () { scheduleOrgCertLivePreview(false); });
+      }
+      const certCycleGuestBtn = document.getElementById('certCycleGuestBtn');
+      if (certCycleGuestBtn) {
+        certCycleGuestBtn.addEventListener('click', function () {
+          studioSampleIdx = (studioSampleIdx + 1) % STUDIO_SAMPLE_GUESTS.length;
+          if (certTestNameInput) certTestNameInput.value = STUDIO_SAMPLE_GUESTS[studioSampleIdx].name;
+          scheduleOrgCertLivePreview(true);
+        });
+      }
+
+      // Smart Token Insertion Chips ({event}, {date}, {venue}, {organizer})
+      document.querySelectorAll('[data-cert-token]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          const bodyEl = document.getElementById('certBodyInput');
+          if (!bodyEl) return;
+          const tok = btn.getAttribute('data-cert-token');
+          bodyEl.value = (bodyEl.value.trimEnd() ? (bodyEl.value.trimEnd() + ' ') : '') + tok;
+          bodyEl.focus();
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(true);
+        });
+      });
+
+      // English / Hindi Wording Quick Presets
+      const certPresetEnBtn = document.getElementById('certPresetEnBtn');
+      if (certPresetEnBtn) {
+        certPresetEnBtn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          const setV = function (id, v) { const e = document.getElementById(id); if (e) e.value = v; };
+          setV('certHeadingInput', 'CERTIFICATE OF PARTICIPATION');
+          setV('certIntroInput', 'This certificate is proudly presented to');
+          setV('certBodyInput', 'in recognition of verified attendance and active participation in {event} held on {date} at {venue}.');
+          setV('certSignRoleInput', 'Authorized Event Host');
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(true);
+        });
+      }
+      const certPresetHiBtn = document.getElementById('certPresetHiBtn');
+      if (certPresetHiBtn) {
+        certPresetHiBtn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          const setV = function (id, v) { const e = document.getElementById(id); if (e) e.value = v; };
+          setV('certHeadingInput', 'सहभागिता प्रमाण-पत्र');
+          setV('certIntroInput', 'यह प्रमाण-पत्र सादर प्रदान किया जाता है');
+          setV('certBodyInput', '{event} (दिनांक {date}, स्थान: {venue}) में सक्रिय सहभागिता एवं सत्यापित उपस्थिति के सम्मान में।');
+          setV('certSignRoleInput', 'अधिकृत कार्यक्रम आयोजक');
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(true);
+        });
+      }
+
+      // Download Full-Res Sample PNG
+      const certStudioSampleBtn = document.getElementById('certStudioSampleBtn');
+      if (certStudioSampleBtn) {
+        certStudioSampleBtn.addEventListener('click', async function () {
+          const sample = STUDIO_SAMPLE_GUESTS[studioSampleIdx] || STUDIO_SAMPLE_GUESTS[0];
+          const testNameEl = document.getElementById('certTestNameInput');
+          const previewName = (testNameEl && testNameEl.value.trim()) ? testNameEl.value.trim() : sample.name;
+          const cfg = readCertDesignerConfigFromUi();
+          const c = await buildVerifiedCertificateCanvas({
+            eventName: currentEventSettings.eventName || 'Event',
+            settings: Object.assign({}, currentEventSettings, {
+              certBg: studioDraftUseCustomBg ? studioDraftCertBg : '',
+              certConfig: cfg
+            }),
+            fields: [{ id: 'full_name', label: 'Full Name', type: 'text' }],
+            values: { full_name: previewName },
+            serialNo: sample.serialNo,
+            ackNo: sample.ackNo,
+            status: 'Checked In',
+            checkInTime: sample.checkInTime
+          });
+          exportCanvasAsPng(c, 'Sample-Certificate-' + String(activeEventId || 'Event').replace(/[^A-Za-z0-9_-]/g, '') + '.png', function () {
+            showToast('Full-resolution sample certificate PNG downloaded!', 'success');
+          });
+        });
+      }
+
+      // Confirm & Save Certificate Design
+      const certStudioSaveBtn = document.getElementById('certStudioSaveBtn');
+      if (certStudioSaveBtn) {
+        certStudioSaveBtn.addEventListener('click', function () {
+          if (isEventFrozen || certStudioSaveBtn.disabled) return;
+          const alertEl = document.getElementById('certStudioAlert');
+          if (alertEl) setAlert(alertEl, '');
+          if (studioDraftUseCustomBg && !studioDraftCertBg) {
+            const msg = 'Please upload a custom certificate background image first, or switch back to Built-in Royal Template.';
+            if (alertEl) setAlert(alertEl, msg);
+            showToast(msg, 'warn');
+            return;
+          }
+          const nextCertBg = studioDraftUseCustomBg ? studioDraftCertBg : '';
+          const nextCertCfg = readCertDesignerConfigFromUi();
+
+          const payload = {
+            eventName: currentEventSettings.eventName || (document.getElementById('editEventName') ? document.getElementById('editEventName').value.trim() : ''),
+            eventSubtitle: currentEventSettings.eventSubtitle || '',
+            organizerName: currentEventSettings.organizerName || '',
+            eventDate: currentEventSettings.eventDate || '',
+            eventTime: currentEventSettings.eventTime || '',
+            eventPlace: currentEventSettings.eventPlace || '',
+            regStartDate: currentEventSettings.regStartDate || '',
+            regEndDate: currentEventSettings.regEndDate || '',
+            eventLogo: currentEventSettings.eventLogo || '',
+            visualBgMode: currentEventSettings.eventPassBg ? 'custom' : 'theme',
+            eventTheme: currentEventSettings.eventTheme || 'navy',
+            eventPassBg: currentEventSettings.eventPassBg || '',
+            eventPassAnim: currentEventSettings.eventPassAnim || 'classic',
+            enableCertificate: true,
+            certBg: nextCertBg,
+            certConfig: nextCertCfg
+          };
+
+          if (typeof saveLocalCertDesignFallback === 'function' && activeEventId) {
+            saveLocalCertDesignFallback(activeEventId, nextCertBg, nextCertCfg);
+          }
+
+          setBtnLoading(certStudioSaveBtn, true);
+          const runner = google.script.run
+            .withSuccessHandler(function (res) {
+              setBtnLoading(certStudioSaveBtn, false);
+              if (typeof swrClearAll === 'function') swrClearAll();
+              const saved = Object.assign({}, (res && res.settings) ? res.settings : payload, {
+                enableCertificate: true,
+                certBg: (res && res.settings && Object.prototype.hasOwnProperty.call(res.settings, 'certBg'))
+                  ? res.settings.certBg
+                  : nextCertBg,
+                certConfig: (res && res.settings && res.settings.certConfig)
+                  ? res.settings.certConfig
+                  : nextCertCfg
+              });
+              applyEventHeaderSettings(saved);
+              markCertStudioDraft(true);
+              if (alertEl) {
+                setAlert(alertEl, 'Certificate design confirmed & saved! Every checked-in participant will automatically receive this exact certificate with their own registered name.', 'success');
+              }
+              showToast('Certificate design confirmed & saved live!', 'success');
+            })
+            .withFailureHandler(function (err) {
+              setBtnLoading(certStudioSaveBtn, false);
+              const msg = (err && err.message) ? err.message : 'Could not save certificate design.';
+              if (alertEl) setAlert(alertEl, msg);
+              showToast(msg, 'error');
+            });
+
+          if (activeDashboardMode === 'user' && userSessionToken) {
+            runner.updateUserEventSettings(userSessionToken, activeEventId, payload);
+          } else {
+            runner.updateEventSettings(organizerPin, payload, activeEventId);
+          }
+        });
+      }
+
       // Expose lightweight verification hooks for automated QA
       window.__pdsCreativeApi = {
         buildImAttendingStoryCanvas: buildImAttendingStoryCanvas,
@@ -20695,7 +21841,15 @@
         syncEventPulseBar: syncEventPulseBar,
         applyGuestLanguage: applyGuestLanguage,
         triggerGateWelcomeScreen: triggerGateWelcomeScreen,
-        closeGateWelcomeScreen: closeGateWelcomeScreen
+        closeGateWelcomeScreen: closeGateWelcomeScreen,
+        syncCertDesignerStudio: populateCertDesignerFromSettings,
+        setDraftCertBgForQa: function (dataUrl) {
+          studioDraftCertBg = dataUrl || '';
+          studioDraftUseCustomBg = Boolean(dataUrl);
+          syncCertBgModeButtons();
+          markCertStudioDraft(false);
+          return renderOrgCertLivePreviewNow();
+        }
       };
 
       // Apply initial language & pulse bar state immediately
