@@ -10073,9 +10073,31 @@
                   </div>
                 </div>
 
-                <!-- 3. Alignment, Color & Built-In Overlays -->
+                <!-- 3. Font, Text Style, Color & Overlays -->
                 <div class="cert-studio-block">
-                  <div class="cert-studio-step-lbl">3. Alignment, Text Color &amp; Overlays</div>
+                  <div class="cert-studio-step-lbl">3. Font Family, Text Style, Color &amp; Overlays</div>
+                  <div class="row-2" style="margin-bottom: 10px;">
+                    <div class="field">
+                      <label class="field-label" for="certFontStyleSelect">Certificate Font Family</label>
+                      <select id="certFontStyleSelect">
+                        <option value="classic">Classic Heritage Serif (Georgia)</option>
+                        <option value="calligraphy">Royal Calligraphy Script (Great Vibes)</option>
+                        <option value="ceremonial">Ceremonial Capitals (Cinzel &amp; Playfair)</option>
+                        <option value="editorial">Modern Editorial Serif (Fraunces)</option>
+                        <option value="modern">Clean Contemporary Sans (Jakarta)</option>
+                        <option value="italic">Regal Heritage Italic (Cormorant)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="certTextStyleSelect">Text Style &amp; Emphasis</label>
+                      <select id="certTextStyleSelect">
+                        <option value="normal">Standard Title Case</option>
+                        <option value="uppercase">ALL CAPS (Formal Engraved)</option>
+                        <option value="italic">Graceful Italic Name &amp; Intro</option>
+                        <option value="boldglow">Bold + Soft Shadow (Photo BG)</option>
+                      </select>
+                    </div>
+                  </div>
                   <div class="row-2" style="margin-bottom: 10px;">
                     <div class="field">
                       <label class="field-label" for="certColorStyleSelect">Text Color Style</label>
@@ -10103,6 +10125,7 @@
                     <input type="range" id="certPosYSlider" min="-140" max="140" value="0" style="width:100%; accent-color:var(--primary);" />
                   </div>
                   <div class="cert-overlay-checks">
+                    <label><input type="checkbox" id="certHighlightEventChk" checked /> Highlight Event Name</label>
                     <label><input type="checkbox" id="certShowLogoChk" checked /> Show Event Logo</label>
                     <label><input type="checkbox" id="certShowSealChk" checked /> Show Verified Seal</label>
                     <label><input type="checkbox" id="certShowCredsChk" checked /> Show Ack &amp; Serial #</label>
@@ -13557,6 +13580,12 @@
       const allowedColors = ['sindoor', 'whitegold', 'navy', 'emerald'];
       const rawColor = String(obj.colorStyle || 'sindoor').trim().toLowerCase();
       const colorStyle = allowedColors.indexOf(rawColor) !== -1 ? rawColor : 'sindoor';
+      const allowedFonts = ['classic', 'calligraphy', 'ceremonial', 'editorial', 'modern', 'italic'];
+      const rawFont = String(obj.fontStyle || 'classic').trim().toLowerCase();
+      const fontStyle = allowedFonts.indexOf(rawFont) !== -1 ? rawFont : 'classic';
+      const allowedTextStyles = ['normal', 'uppercase', 'italic', 'boldglow'];
+      const rawTextStyle = String(obj.textStyle || 'normal').trim().toLowerCase();
+      const textStyle = allowedTextStyles.indexOf(rawTextStyle) !== -1 ? rawTextStyle : 'normal';
       const rawSize = Number(obj.nameSize);
       const nameSize = (rawSize >= 44 && rawSize <= 104) ? Math.round(rawSize) : 74;
       const rawPosY = Number(obj.posY);
@@ -13572,8 +13601,11 @@
         signName: clip(obj.signName, 140, ''),
         signRole: clip(obj.signRole, 120, 'Authorized Event Host'),
         colorStyle: colorStyle,
+        fontStyle: fontStyle,
+        textStyle: textStyle,
         nameSize: nameSize,
         posY: posY,
+        highlightEvent: obj.highlightEvent !== false,
         showLogo: obj.showLogo !== false,
         showSeal: obj.showSeal !== false,
         showCreds: obj.showCreds !== false
@@ -14362,7 +14394,7 @@
       if (certToggleTopBtn) certToggleTopBtn.disabled = isEventFrozen;
       const certDesignerLockedPill = document.getElementById('certDesignerLockedPill');
       if (certDesignerLockedPill) certDesignerLockedPill.classList.toggle('visible', isEventFrozen);
-      ['editCertBgInput', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
+      ['editCertBgInput', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.disabled = isEventFrozen;
       });
@@ -20294,6 +20326,42 @@
       }
       window.__syncCertificateUnlockUi = syncCertificateUnlockUi;
 
+      let certExtraFontsPromise = null;
+      function ensureCertFontLoaded(fontStyleKey) {
+        const needsExtra = fontStyleKey === 'calligraphy' || fontStyleKey === 'ceremonial' || fontStyleKey === 'italic';
+        if (!needsExtra) return Promise.resolve();
+        if (!certExtraFontsPromise) {
+          certExtraFontsPromise = new Promise(function (resolve) {
+            try {
+              const existing = document.getElementById('pdsCertExtraFontsLink');
+              if (existing) { resolve(); return; }
+              const lk = document.createElement('link');
+              lk.id = 'pdsCertExtraFontsLink';
+              lk.rel = 'stylesheet';
+              lk.onload = function () { resolve(); };
+              lk.onerror = function () { resolve(); };
+              lk.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,700&display=swap';
+              document.head.appendChild(lk);
+              setTimeout(resolve, 1400);
+            } catch (_) {
+              resolve();
+            }
+          });
+        }
+        return certExtraFontsPromise.then(function () {
+          if (!document.fonts || !document.fonts.load) return;
+          const families = fontStyleKey === 'calligraphy'
+            ? ['400 64px "Great Vibes"', '700 48px "Cinzel"']
+            : (fontStyleKey === 'ceremonial'
+                ? ['700 56px "Cinzel"', '700 64px "Playfair Display"']
+                : ['italic 700 64px "Cormorant Garamond"', '700 52px "Playfair Display"']);
+          return Promise.race([
+            Promise.all(families.map(function (f) { return document.fonts.load(f).catch(function () {}); })),
+            new Promise(function (resolve) { setTimeout(resolve, 1400); })
+          ]);
+        });
+      }
+
       async function buildVerifiedCertificateCanvas(passState) {
         const st = passState || lastPassState || {};
         const ev = st.settings || currentEventSettings || {};
@@ -20311,7 +20379,8 @@
 
         const [customBgImg, logoImg] = await Promise.all([
           loadImageSafe(customBgSrc),
-          cfg.showLogo ? loadImageSafe(ev.eventLogo || '') : Promise.resolve(null)
+          cfg.showLogo ? loadImageSafe(ev.eventLogo || '') : Promise.resolve(null),
+          ensureCertFontLoaded(cfg.fontStyle)
         ]);
 
         if (customBgImg) {
@@ -20364,18 +20433,102 @@
         }
 
         const CERT_PALETTES = {
-          sindoor: { main: '#1C1917', accent: theme.start || '#7F120C', sub: '#57534E', line: 'rgba(201, 154, 59, 0.78)', eye: theme.accent || '#9A1810' },
-          whitegold: { main: '#FFFFFF', accent: '#FEF08A', sub: '#E2E8F0', line: 'rgba(254, 240, 138, 0.65)', eye: '#FDE68A' },
-          navy: { main: '#0F172A', accent: '#1D4ED8', sub: '#475569', line: 'rgba(217, 119, 6, 0.72)', eye: '#1E3A8A' },
-          emerald: { main: '#18181B', accent: '#047857', sub: '#52525B', line: 'rgba(16, 185, 129, 0.68)', eye: '#065F46' }
+          sindoor: {
+            main: '#1C1917', accent: theme.start || '#7F120C', sub: '#57534E',
+            line: 'rgba(201, 154, 59, 0.78)', eye: theme.accent || '#9A1810',
+            evPillBg: 'rgba(154, 24, 16, 0.09)', evPillBorder: 'rgba(201, 154, 59, 0.85)', evPillText: theme.start || '#7F120C',
+            isDark: false
+          },
+          whitegold: {
+            main: '#FFFFFF', accent: '#FEF08A', sub: '#E2E8F0',
+            line: 'rgba(254, 240, 138, 0.65)', eye: '#FDE68A',
+            evPillBg: 'rgba(254, 240, 138, 0.14)', evPillBorder: 'rgba(254, 240, 138, 0.78)', evPillText: '#FEF08A',
+            isDark: true
+          },
+          navy: {
+            main: '#0F172A', accent: '#1D4ED8', sub: '#475569',
+            line: 'rgba(217, 119, 6, 0.72)', eye: '#1E3A8A',
+            evPillBg: 'rgba(29, 78, 216, 0.09)', evPillBorder: 'rgba(217, 119, 6, 0.78)', evPillText: '#1E3A8A',
+            isDark: false
+          },
+          emerald: {
+            main: '#18181B', accent: '#047857', sub: '#52525B',
+            line: 'rgba(16, 185, 129, 0.68)', eye: '#065F46',
+            evPillBg: 'rgba(4, 120, 87, 0.10)', evPillBorder: 'rgba(16, 185, 129, 0.78)', evPillText: '#065F46',
+            isDark: false
+          }
         };
         const pal = CERT_PALETTES[cfg.colorStyle] || CERT_PALETTES.sindoor;
-        const posOffsetY = Number(cfg.posY) || 0;
 
-        let curY = 104 + posOffsetY;
+        const CERT_FONTS = {
+          classic: {
+            head: 'Georgia, "Times New Roman", serif',
+            name: 'Georgia, "Times New Roman", serif',
+            body: '"Plus Jakarta Sans", system-ui, sans-serif',
+            nameScale: 1.0,
+            nameItalic: false
+          },
+          calligraphy: {
+            head: '"Cinzel", Georgia, serif',
+            name: '"Great Vibes", Georgia, cursive',
+            body: '"Plus Jakarta Sans", system-ui, sans-serif',
+            nameScale: 1.24,
+            nameItalic: false
+          },
+          ceremonial: {
+            head: '"Cinzel", Georgia, serif',
+            name: '"Playfair Display", Georgia, serif',
+            body: '"Plus Jakarta Sans", system-ui, sans-serif',
+            nameScale: 1.0,
+            nameItalic: false
+          },
+          editorial: {
+            head: '"Fraunces", Georgia, serif',
+            name: '"Fraunces", Georgia, serif',
+            body: '"Plus Jakarta Sans", system-ui, sans-serif',
+            nameScale: 1.0,
+            nameItalic: false
+          },
+          modern: {
+            head: '"Plus Jakarta Sans", system-ui, sans-serif',
+            name: '"Plus Jakarta Sans", system-ui, sans-serif',
+            body: '"Plus Jakarta Sans", system-ui, sans-serif',
+            nameScale: 0.94,
+            nameItalic: false
+          },
+          italic: {
+            head: '"Playfair Display", Georgia, serif',
+            name: '"Cormorant Garamond", Georgia, serif',
+            body: '"Plus Jakarta Sans", system-ui, sans-serif',
+            nameScale: 1.14,
+            nameItalic: true
+          }
+        };
+        const fnt = CERT_FONTS[cfg.fontStyle] || CERT_FONTS.classic;
+        const txtStyle = cfg.textStyle || 'normal';
+        const useUpper = txtStyle === 'uppercase';
+        const useItalic = txtStyle === 'italic' || fnt.nameItalic;
+        const useGlowShadow = txtStyle === 'boldglow';
+
+        const applyShadow = function (on) {
+          if (on && useGlowShadow) {
+            ctx.shadowColor = pal.isDark ? 'rgba(0, 0, 0, 0.65)' : 'rgba(15, 23, 42, 0.22)';
+            ctx.shadowBlur = pal.isDark ? 10 : 6;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 2;
+          } else {
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+          }
+        };
+
+        const posOffsetY = Number(cfg.posY) || 0;
+        let curY = 98 + posOffsetY;
 
         if (cfg.showLogo && logoImg) {
-          const box = 100;
+          const box = 94;
           drawRoundRectPath(ctx, (W - box) / 2, curY, box, box, 20);
           ctx.fillStyle = '#ffffff';
           ctx.fill();
@@ -20383,28 +20536,34 @@
           ctx.lineWidth = 2.5;
           ctx.stroke();
           drawContainImage(ctx, logoImg, (W - box) / 2 + 12, curY + 12, box - 24, box - 24);
-          curY += box + 18;
+          curY += box + 16;
         } else {
-          curY += 16;
+          curY += 14;
         }
 
         // Organizer Eyebrow (shown automatically on built-in template when organizerName exists)
         if (!customBgImg && ev.organizerName) {
+          applyShadow(true);
           ctx.fillStyle = pal.eye;
-          ctx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.font = '800 21px ' + fnt.body;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText(String(ev.organizerName).toUpperCase(), W / 2, curY);
-          curY += 36;
+          applyShadow(false);
+          curY += 34;
         }
 
         // Custom Certificate Heading (blank if organizer already printed heading on custom image)
-        const headingText = String(cfg.heading || '').trim();
+        const rawHeading = String(cfg.heading || '').trim();
+        const headingText = useUpper ? rawHeading.toUpperCase() : rawHeading;
         if (headingText) {
+          applyShadow(true);
           ctx.fillStyle = pal.main;
-          ctx.font = '700 62px Georgia, "Times New Roman", serif';
-          curY = drawWrappedCenteredText(ctx, headingText, W / 2, curY, W - 220, 74, 2);
-          curY += 14;
+          const headWeight = useGlowShadow ? '800' : '700';
+          ctx.font = headWeight + ' 58px ' + fnt.head;
+          curY = drawWrappedCenteredText(ctx, headingText, W / 2, curY, W - 220, 70, 2);
+          applyShadow(false);
+          curY += 12;
 
           ctx.strokeStyle = pal.line;
           ctx.lineWidth = 2.5;
@@ -20415,55 +20574,144 @@
           ctx.lineTo(W / 2 + 220, curY);
           ctx.stroke();
           ctx.fillStyle = '#C99A3B';
-          ctx.font = '700 24px Georgia, serif';
+          ctx.font = '700 22px Georgia, serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('✦', W / 2, curY);
-          curY += 34;
+          curY += 30;
         }
 
         // Custom Intro Line
         const introText = String(cfg.intro || '').trim();
         if (introText) {
+          applyShadow(true);
           ctx.fillStyle = pal.sub;
-          ctx.font = 'italic 28px Georgia, "Times New Roman", serif';
+          ctx.font = (useItalic || txtStyle === 'normal' ? 'italic ' : '') + '600 27px ' + fnt.head;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          curY = drawWrappedCenteredText(ctx, introText, W / 2, curY, W - 280, 38, 2);
-          curY += 18;
+          curY = drawWrappedCenteredText(ctx, introText, W / 2, curY, W - 280, 36, 2);
+          applyShadow(false);
+          curY += 14;
         }
 
         // AUTOMATICALLY TAKEN PARTICIPANT NAME
-        const guestName = resolveGuestDisplayName(st);
-        const nameFontPx = (cfg.nameSize >= 44 && cfg.nameSize <= 104) ? cfg.nameSize : 74;
+        const rawGuestName = resolveGuestDisplayName(st);
+        const guestName = (useUpper && cfg.fontStyle !== 'calligraphy') ? rawGuestName.toUpperCase() : rawGuestName;
+        const baseNamePx = (cfg.nameSize >= 44 && cfg.nameSize <= 104) ? cfg.nameSize : 74;
+        const nameFontPx = Math.round(baseNamePx * fnt.nameScale);
+        const nameStylePrefix = (useItalic && cfg.fontStyle !== 'calligraphy') ? 'italic ' : '';
+        const nameWeight = cfg.fontStyle === 'calligraphy' ? '400' : (useGlowShadow ? '800' : '700');
+        applyShadow(true);
         ctx.fillStyle = pal.accent;
-        ctx.font = '700 ' + nameFontPx + 'px Georgia, "Times New Roman", serif';
-        curY = drawWrappedCenteredText(ctx, guestName, W / 2, curY, W - 260, Math.round(nameFontPx * 1.15), 2);
+        ctx.font = nameStylePrefix + nameWeight + ' ' + nameFontPx + 'px ' + fnt.name;
+        curY = drawWrappedCenteredText(ctx, guestName, W / 2, curY, W - 240, Math.round(nameFontPx * 1.12), 2);
+        applyShadow(false);
 
         // Name Underline
         ctx.strokeStyle = pal.line;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(W / 2 - 320, curY + 8);
-        ctx.lineTo(W / 2 + 320, curY + 8);
+        ctx.moveTo(W / 2 - 320, curY + 6);
+        ctx.lineTo(W / 2 + 320, curY + 6);
         ctx.stroke();
-        curY += 36;
+        curY += 28;
 
-        // Custom Body / Citation Text with Smart Event Tokens
-        const evTitle = ev.eventName || st.eventName || 'Official Event';
+        // Custom Body / Citation Text + HIGHLIGHTED EVENT NAME BANNER
+        const evTitle = String(ev.eventName || st.eventName || 'Official Event').trim();
         const evDateStr = formatEventDateDisplay(ev.eventDate) || '';
         const evVenueStr = ev.eventPlace || '';
         const evOrgStr = ev.organizerName || '';
-        let resolvedBody = String(cfg.body || '').trim();
-        if (resolvedBody) {
-          resolvedBody = resolvedBody
-            .replace(/\{event\}/gi, evTitle)
+        const replaceNonEventTokens = function (s) {
+          return String(s || '')
             .replace(/\{date\}/gi, evDateStr || 'the scheduled date')
             .replace(/\{venue\}/gi, evVenueStr || 'the event venue')
-            .replace(/\{organizer\}/gi, evOrgStr || 'the event organizers');
+            .replace(/\{organizer\}/gi, evOrgStr || 'the event organizers')
+            .trim();
+        };
+
+        const drawHighlightedEventBanner = function (yStart) {
+          const displayEv = useUpper ? evTitle.toUpperCase() : evTitle;
+          const evWeight = useGlowShadow ? '800' : '700';
+          ctx.font = evWeight + ' 36px ' + fnt.head;
+          const evLines = wrapLines(ctx, displayEv, W - 360, 2);
+          let maxLineW = 0;
+          evLines.forEach(function (ln) {
+            const w = ctx.measureText(ln).width;
+            if (w > maxLineW) maxLineW = w;
+          });
+          const padX = 56;
+          const padY = 16;
+          const lineH = 44;
+          const pillW = Math.min(W - 220, Math.max(460, maxLineW + padX * 2 + 36));
+          const pillH = evLines.length * lineH + padY * 2;
+          const pillX = (W - pillW) / 2;
+
+          drawRoundRectPath(ctx, pillX, yStart, pillW, pillH, 18);
+          ctx.fillStyle = pal.evPillBg;
+          ctx.fill();
+          ctx.strokeStyle = pal.evPillBorder;
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          // Subtle Gold Sparkle Dots flanking Event Name
+          ctx.fillStyle = '#D97706';
+          ctx.font = '700 20px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✦', pillX + 26, yStart + pillH / 2);
+          ctx.fillText('✦', pillX + pillW - 26, yStart + pillH / 2);
+
+          applyShadow(true);
+          ctx.fillStyle = pal.evPillText;
+          ctx.font = evWeight + ' 36px ' + fnt.head;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          for (let i = 0; i < evLines.length; i++) {
+            ctx.fillText(evLines[i], W / 2, yStart + padY + i * lineH + 2);
+          }
+          applyShadow(false);
+          return yStart + pillH + 14;
+        };
+
+        const rawBody = String(cfg.body || '').trim();
+        const hasEventToken = /\{event\}/i.test(rawBody);
+        if (cfg.highlightEvent) {
+          if (hasEventToken) {
+            const parts = rawBody.split(/\{event\}/i);
+            const beforeTxt = replaceNonEventTokens(parts[0]);
+            const afterTxt = replaceNonEventTokens(parts.slice(1).join(' '));
+            if (beforeTxt) {
+              applyShadow(true);
+              ctx.fillStyle = pal.main;
+              ctx.font = '500 26px ' + fnt.body;
+              curY = drawWrappedCenteredText(ctx, beforeTxt, W / 2, curY, W - 280, 36, 2) + 12;
+              applyShadow(false);
+            }
+            curY = drawHighlightedEventBanner(curY);
+            if (afterTxt) {
+              applyShadow(true);
+              ctx.fillStyle = pal.sub;
+              ctx.font = '600 24px ' + fnt.body;
+              curY = drawWrappedCenteredText(ctx, afterTxt, W / 2, curY, W - 280, 34, 2);
+              applyShadow(false);
+            }
+          } else {
+            if (rawBody) {
+              applyShadow(true);
+              ctx.fillStyle = pal.main;
+              ctx.font = '500 26px ' + fnt.body;
+              curY = drawWrappedCenteredText(ctx, replaceNonEventTokens(rawBody), W / 2, curY, W - 280, 36, 2) + 12;
+              applyShadow(false);
+            }
+            curY = drawHighlightedEventBanner(curY);
+          }
+        } else if (rawBody) {
+          const plainBody = replaceNonEventTokens(rawBody.replace(/\{event\}/gi, evTitle));
+          applyShadow(true);
           ctx.fillStyle = pal.main;
-          ctx.font = '500 28px "Plus Jakarta Sans", system-ui, sans-serif';
-          curY = drawWrappedCenteredText(ctx, resolvedBody, W / 2, curY, W - 280, 42, 4);
+          ctx.font = '500 27px ' + fnt.body;
+          curY = drawWrappedCenteredText(ctx, plainBody, W / 2, curY, W - 280, 40, 4);
+          applyShadow(false);
         }
 
         // Bottom Official Credential / Seal / Signatory Strip
@@ -21493,8 +21741,11 @@
           signName: val('certSignNameInput', ''),
           signRole: val('certSignRoleInput', 'Authorized Event Host'),
           colorStyle: val('certColorStyleSelect', 'sindoor'),
+          fontStyle: val('certFontStyleSelect', 'classic'),
+          textStyle: val('certTextStyleSelect', 'normal'),
           nameSize: Number(val('certNameSizeSelect', 74)) || 74,
           posY: Number(val('certPosYSlider', 0)) || 0,
+          highlightEvent: chk('certHighlightEventChk', true),
           showLogo: chk('certShowLogoChk', true),
           showSeal: chk('certShowSealChk', true),
           showCreds: chk('certShowCredsChk', true)
@@ -21584,8 +21835,11 @@
         setVal('certSignNameInput', cfg.signName || currentEventSettings.organizerName || '');
         setVal('certSignRoleInput', cfg.signRole);
         setVal('certColorStyleSelect', cfg.colorStyle);
+        setVal('certFontStyleSelect', cfg.fontStyle);
+        setVal('certTextStyleSelect', cfg.textStyle);
         setVal('certNameSizeSelect', String(cfg.nameSize));
         setVal('certPosYSlider', String(cfg.posY));
+        setChk('certHighlightEventChk', cfg.highlightEvent);
         setChk('certShowLogoChk', cfg.showLogo);
         setChk('certShowSealChk', cfg.showSeal);
         setChk('certShowCredsChk', cfg.showCreds);
@@ -21663,8 +21917,8 @@
       // Live Preview on any typing, select, slider, or checkbox change
       [
         'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput',
-        'certColorStyleSelect', 'certNameSizeSelect', 'certPosYSlider',
-        'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk'
+        'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider',
+        'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk'
       ].forEach(function (id) {
         const el = document.getElementById(id);
         if (!el) return;
