@@ -557,6 +557,31 @@
     return ALLOWED_PASS_ANIMS.includes(clean) ? clean : 'classic';
   }
 
+  function sanitizeEventSponsors(rawSponsors) {
+    let list = rawSponsors;
+    if (typeof list === 'string') {
+      try { list = JSON.parse(list); } catch (_) { list = []; }
+    }
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (let i = 0; i < list.length && out.length < 8; i++) {
+      const item = list[i];
+      if (!item || typeof item !== 'object') continue;
+      const name = String(item.name || '').trim().slice(0, 80);
+      const role = String(item.role || '').trim().slice(0, 48);
+      let logo = String(item.logo || '').trim();
+      if (logo && logo.length > 6500 && !/^https:\/\/[^\s"'<>]+$/i.test(logo)) {
+        throw new Error(`Sponsor #${i + 1} logo is too large. Please re-upload a smaller image.`);
+      }
+      if (!name && !logo) continue;
+      out.push({ name, role, logo });
+    }
+    if (JSON.stringify(out).length > 46500) {
+      throw new Error('Combined sponsor logos exceed storage capacity. Please use fewer or simpler sponsor logos.');
+    }
+    return out;
+  }
+
   function recToSettings(rec) {
     if (!rec) {
       return {
@@ -571,7 +596,12 @@
         eventPassBg: '',
         regStartDate: '',
         regEndDate: '',
-        eventPassAnim: 'classic'
+        eventPassAnim: 'classic',
+        enableCertificate: true,
+        certBg: '',
+        certConfig: null,
+        sponsors: [],
+        certSignImg: ''
       };
     }
     return {
@@ -586,7 +616,12 @@
       eventPassBg: rec.eventPassBg || '',
       regStartDate: rec.regStartDate || '',
       regEndDate: rec.regEndDate || '',
-      eventPassAnim: sanitizeEventPassAnim(rec.eventPassAnim)
+      eventPassAnim: sanitizeEventPassAnim(rec.eventPassAnim),
+      enableCertificate: rec.enableCertificate !== false && String(rec.enableCertificate).toLowerCase() !== 'false' && String(rec.enableCertificate).toLowerCase() !== 'no',
+      certBg: rec.certBg || '',
+      certConfig: (rec.certConfig && typeof rec.certConfig === 'object') ? Object.assign({}, rec.certConfig) : null,
+      sponsors: sanitizeEventSponsors(rec.sponsors),
+      certSignImg: String(rec.certSignImg || '').trim()
     };
   }
 
@@ -826,6 +861,32 @@
     rec.regEndDate = nextRegEnd;
     if (Object.prototype.hasOwnProperty.call(input, 'eventPassAnim')) {
       rec.eventPassAnim = sanitizeEventPassAnim(input.eventPassAnim);
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'enableCertificate')) {
+      rec.enableCertificate = input.enableCertificate !== false && String(input.enableCertificate).toLowerCase() !== 'false' && String(input.enableCertificate).toLowerCase() !== 'no';
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'certBg')) {
+      const rawCertBg = String(input.certBg || '').trim();
+      if (rawCertBg && rawCertBg.length > 46000) {
+        throw new Error('Certificate background image is too large for storage. Please upload a smaller JPG, PNG, or WebP image.');
+      }
+      if (rawCertBg && !/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(rawCertBg) && !/^https:\/\/[^\s"'<>]+$/i.test(rawCertBg)) {
+        throw new Error('Unsupported certificate background format.');
+      }
+      rec.certBg = rawCertBg;
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'certConfig')) {
+      rec.certConfig = (input.certConfig && typeof input.certConfig === 'object') ? Object.assign({}, input.certConfig) : null;
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'sponsors')) {
+      rec.sponsors = sanitizeEventSponsors(input.sponsors);
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'certSignImg')) {
+      const rawSig = String(input.certSignImg || '').trim();
+      if (rawSig && rawSig.length > 28000) {
+        throw new Error('Authorized signatory image is too large for storage. Please upload a smaller PNG or JPG image.');
+      }
+      rec.certSignImg = rawSig;
     }
     rec.status = isEventElapsed(eventDate) ? 'Concluded' : 'Active';
     rec.lastUpdated = nowFormatted();
@@ -1076,12 +1137,15 @@
           eventDate,
           eventTime: String(input.eventTime || '').trim(),
           eventPlace: String(input.eventPlace || '').trim(),
-          eventLogo: '',
+          eventLogo: String(input.eventLogo || '').trim(),
           eventTheme: sanitizeEventTheme(input.eventTheme),
           eventPassBg: cleanCreatePassBg,
           regStartDate: sanitizeOptionalIsoDate(input.regStartDate, 'Registration Start Date'),
           regEndDate: sanitizeOptionalIsoDate(input.regEndDate, 'Registration End Date'),
           eventPassAnim: sanitizeEventPassAnim(input.eventPassAnim),
+          enableCertificate: input.enableCertificate !== false,
+          sponsors: sanitizeEventSponsors(input.sponsors),
+          certSignImg: '',
           status: isEventElapsed(eventDate) ? 'Concluded' : 'Active',
           lastUpdated: now,
           fields: cloneDefaultFields(),
@@ -1120,6 +1184,27 @@
         const user = assertUserSession(db, args[0]);
         const rec = assertUserOwnsEvent(db, user, args[1]);
         return checkInForEvent(db, rec, args[2]);
+      }
+
+      case 'undoUserEventCheckIn': {
+        const user = assertUserSession(db, args[0]);
+        const rec = assertUserOwnsEvent(db, user, args[1]);
+        if (isEventElapsed(rec.eventDate)) {
+          throw new Error('Check-in status is frozen because the Date of Event has elapsed.');
+        }
+        const ack = extractAck(args[2]);
+        const found = db.participants.find((p) => p.eventId === rec.eventId && p.ackNo.toUpperCase() === ack);
+        if (!found) throw new Error(`No participant found for this event with Acknowledgement Number: ${ack}`);
+        found.status = 'Registered';
+        found.checkInTime = '';
+        saveDb(db);
+        return {
+          ok: true,
+          eventId: rec.eventId,
+          ackNo: found.ackNo,
+          status: 'Registered',
+          dashboard: buildEventDashboard(db, rec, baseUrl)
+        };
       }
 
       case 'updateUserEventSettings': {
@@ -1380,25 +1465,75 @@
 
       case 'lookupParticipantPass': {
         const [rawAck, rawVerify, eventId] = args;
-        const ack = extractAck(rawAck);
+        const rawPrimary = String(rawAck || '').trim();
+        const ackMatch = rawPrimary.toUpperCase().match(/ACK-\d{4}-\d{4}-[A-Z0-9]{4,8}/);
+        const looksLikePhone = !ackMatch && /^[+\d\s\-().]+$/.test(rawPrimary);
+        const mobileDigits = looksLikePhone ? rawPrimary.replace(/\D/g, '') : '';
+        const isMobileLookup = looksLikePhone && mobileDigits.length >= 7 && mobileDigits.length <= 15;
+        const ack = isMobileLookup ? '' : extractAck(rawPrimary);
         const ver = String(rawVerify || '').trim();
-        const verLow = ver.toLowerCase();
+        const verLow = ver.toLowerCase().replace(/\s+/g, ' ');
         const verDigits = ver.replace(/\D/g, '');
+        if (!ack && !isMobileLookup) {
+          throw new Error('Please enter a valid Acknowledgement Number (e.g., ACK-2026-0001-XXXX) or your registered Mobile Number.');
+        }
+        if (!ver) {
+          throw new Error(isMobileLookup ? 'Please enter your registered Full Name to verify your identity.' : 'Please enter your registered Mobile Number or Full Name.');
+        }
+        const phonesMatch = (a, b) => a && b && a.length >= 7 && b.length >= 7 && (a === b || (a.length >= 10 && b.length >= 10 && a.slice(-10) === b.slice(-10)));
+        const nameMatch = (stored, inp) => {
+          const s = String(stored || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          return Boolean(s && (s === inp || (inp.length >= 3 && s.includes(inp))));
+        };
         const pool = eventId ? db.participants.filter((p) => p.eventId === eventId) : db.participants;
-        const found = pool.find((p) => p.ackNo.toUpperCase() === ack);
-        if (!found) throw new Error(`No registration found for Acknowledgement Number: ${ack}`);
+        let found = null;
+        let phoneHits = 0;
+
+        if (!isMobileLookup) {
+          found = pool.find((p) => p.ackNo.toUpperCase() === ack);
+          if (!found) throw new Error(`No registration found for Acknowledgement Number: ${ack}`);
+          const rec = getEventRecordById(db, found.eventId) || getActiveOrganizerRecord(db);
+          const fields = getFieldsForEvent(rec);
+          const matched = fields.some((f, idx) => {
+            const v = String((found.values && found.values[f.id]) || '').trim();
+            if (!v) return false;
+            const isPh = f.type === 'tel' || /mobile|phone|whatsapp|contact|cell|\btel\b/i.test(`${f.id} ${f.label}`);
+            if (isPh && verDigits.length >= 7) {
+              return phonesMatch(v.replace(/\D/g, ''), verDigits);
+            }
+            return (f.id === 'name' || f.id === 'full_name' || f.type === 'email' || idx === 0 || /name/i.test(f.label)) && nameMatch(v, verLow);
+          });
+          if (!matched) throw new Error('Mobile Number or Full Name does not match this Acknowledgement Number.');
+        } else {
+          for (const p of pool) {
+            const rec = getEventRecordById(db, p.eventId) || getActiveOrganizerRecord(db);
+            const fields = getFieldsForEvent(rec);
+            const hasPhone = fields.some((f) => {
+              const isPh = f.type === 'tel' || /mobile|phone|whatsapp|contact|cell|\btel\b/i.test(`${f.id} ${f.label}`);
+              if (!isPh) return false;
+              const v = String((p.values && p.values[f.id]) || '').replace(/\D/g, '');
+              return phonesMatch(v, mobileDigits);
+            });
+            if (!hasPhone) continue;
+            phoneHits++;
+            const hasName = fields.some((f, idx) => {
+              const v = String((p.values && p.values[f.id]) || '').trim();
+              return (f.id === 'name' || f.id === 'full_name' || f.type === 'email' || idx === 0 || /name/i.test(f.label)) && nameMatch(v, verLow);
+            });
+            if (hasName) {
+              found = p;
+              break;
+            }
+          }
+          if (!found) {
+            throw new Error(phoneHits > 0
+              ? 'Registered Name does not match the registration found for this mobile number.'
+              : `No registration found for Mobile Number: ${rawPrimary}`);
+          }
+        }
+
         const rec = getEventRecordById(db, found.eventId) || getActiveOrganizerRecord(db);
         const fields = getFieldsForEvent(rec);
-        const matched = fields.some((f, idx) => {
-          const v = String((found.values && found.values[f.id]) || '').trim();
-          if (!v) return false;
-          if (f.type === 'tel' && verDigits.length >= 7) {
-            const sd = v.replace(/\D/g, '');
-            return sd && (sd === verDigits || sd.slice(-10) === verDigits.slice(-10));
-          }
-          return (f.id === 'name' || f.type === 'email' || idx === 0) && v.toLowerCase().includes(verLow);
-        });
-        if (!matched) throw new Error('Mobile Number or Full Name does not match this Acknowledgement Number.');
         return {
           ok: true,
           eventId: found.eventId,
@@ -1845,11 +1980,30 @@
     getUserWorkspace: true,
     getUserEventDashboard: true,
     getOrganizerDashboard: true,
-    getPortalAdminData: true
+    getPortalAdminData: true,
+    lookupParticipantPass: true
   };
   const IN_FLIGHT_READ_RPCS = {};
   const MEM_READ_CACHE = {};
   const MEM_READ_TTL_MS = 60000;
+  const MEM_READ_MAX_ENTRIES = 40;
+
+  function putMemReadCache(key, data) {
+    const keys = Object.keys(MEM_READ_CACHE);
+    if (keys.length >= MEM_READ_MAX_ENTRIES) {
+      let oldestKey = keys[0];
+      let oldestTs = MEM_READ_CACHE[oldestKey] ? MEM_READ_CACHE[oldestKey].ts : Infinity;
+      for (let i = 1; i < keys.length; i++) {
+        const ts = MEM_READ_CACHE[keys[i]] ? MEM_READ_CACHE[keys[i]].ts : 0;
+        if (ts < oldestTs) {
+          oldestTs = ts;
+          oldestKey = keys[i];
+        }
+      }
+      delete MEM_READ_CACHE[oldestKey];
+    }
+    MEM_READ_CACHE[key] = { ts: Date.now(), data: data };
+  }
 
   function clearMemReadCache() {
     Object.keys(MEM_READ_CACHE).forEach(function (k) { delete MEM_READ_CACHE[k]; });
@@ -1894,9 +2048,11 @@
       }
     }
 
+    const reqTimeoutMs = isReadOnly ? 30000 : 45000;
+
     function executeOnce(attempt) {
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, reqTimeoutMs) : null;
       const opts = {
         method: 'POST',
         mode: 'cors',
@@ -1930,7 +2086,7 @@
           if (parsed && parsed.ok) {
             const res = parsed.result;
             if (isReadOnly && dedupeKey) {
-              MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: res };
+              putMemReadCache(dedupeKey, res);
             }
             return res;
           }
@@ -1947,7 +2103,7 @@
           const canRetry = isReadOnly && attempt === 0 && !(err && err.isAppError) &&
             (!(err && err.httpStatus) || err.httpStatus >= 500 || err.httpStatus === 429);
           if (canRetry) {
-            return new Promise(function (res) { setTimeout(res, 350); }).then(function () {
+            return new Promise(function (res) { setTimeout(res, 400); }).then(function () {
               return executeOnce(1);
             });
           }

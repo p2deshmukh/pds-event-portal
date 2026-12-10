@@ -8241,6 +8241,208 @@
       font-size: 11.5px;
       color: #64748B;
     }
+
+    /* Optional Event Sponsors & Partners (Up to 8, Borderless Logo-Above-Name Display) */
+    .sponsor-builder-box {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #FFFCF8;
+    }
+    .sponsor-builder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sponsor-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 680px) {
+      .sponsor-slot-grid { grid-template-columns: 1fr; }
+    }
+    .sponsor-slot-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .sponsor-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sponsor-slot-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--header-start);
+    }
+    .sponsor-slot-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sponsor-slot-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .sponsor-slot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 3px;
+    }
+    .sponsor-slot-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .sponsor-slot-inputs input {
+      padding: 7px 10px !important;
+      font-size: 12.5px !important;
+    }
+    .public-sponsors-strip {
+      margin-top: 18px;
+      padding: 14px 6px 4px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      text-align: center;
+      background: transparent;
+    }
+    .public-sponsors-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .public-sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 14px 12px;
+      align-items: start;
+      justify-items: center;
+    }
+    .public-sponsor-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      min-width: 0;
+      max-width: 165px;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .public-sponsor-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .public-sponsor-role {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #B45309;
+      line-height: 1.25;
+    }
+    .public-sponsor-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .pass-sponsors-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.45);
+      text-align: center;
+      background: transparent;
+    }
+    .pass-sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 10px 8px;
+      align-items: start;
+      justify-items: center;
+      margin-top: 8px;
+    }
+    .pass-sponsor-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 2px;
+    }
+    .pass-sponsor-role {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #B45309;
+      line-height: 1.2;
+    }
+    .pass-sponsor-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .cert-sign-img-box {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #FFFCF8;
+      position: relative;
+    }
+    .cert-sign-thumb-wrap {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 112px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%) 50% / 10px 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 3px;
+    }
+    .cert-sign-thumb-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -9450,6 +9652,9 @@
             </form>
           </div>
 
+          <!-- Optional Event Sponsors & Partners (Hidden when 0 sponsors added; borderless logo above name) -->
+          <div id="publicEventSponsorsWrap" class="public-sponsors-strip" style="display: none;" aria-label="Official Event Sponsors and Partners"></div>
+
           <!-- Confirmation & Digital Ticket Pass -->
           <div id="successView" style="display: none;" aria-live="polite">
             <div id="participantPassCard" class="pass-card themed-pass" data-pass-theme="navy" data-pass-anim="classic">
@@ -9554,6 +9759,7 @@
                 </div>
 
                 <div id="summaryBox" class="summary-box"></div>
+                <div id="passSponsorsStrip" class="pass-sponsors-strip" style="display: none;"></div>
               </div>
               <div class="pass-edition-foot">
                 <span>Present this Pass &amp; QR Code at Check-In</span>
@@ -9965,6 +10171,21 @@
                   </button>
                 </div>
               </div>
+              <div class="field" id="editSponsorsSection">
+                <div class="sponsor-builder-box">
+                  <div class="sponsor-builder-head">
+                    <div>
+                      <span class="field-label" style="margin:0;">&#11088; Event Sponsors &amp; Partners <span style="font-weight: 500; color: var(--text-muted);">(Optional &bull; Up to 8)</span></span>
+                      <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+                        Add optional sponsor logos &amp; names (logo displays cleanly above name on the Event Page, Participant Pass, QR Poster &amp; Certificate — completely hidden when empty).
+                      </div>
+                    </div>
+                    <button type="button" id="addSponsorSlotBtn" class="btn btn-secondary btn-sm" style="flex-shrink:0;">+ Add Sponsor (<span id="sponsorCountBadge">0</span>/8)</button>
+                  </div>
+                  <div id="editSponsorsList" class="sponsor-slot-grid" style="display:none;"></div>
+                  <input type="file" id="sponsorLogoFileInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none;" />
+                </div>
+              </div>
               <div id="saveSettingsWrap">
                 <button type="submit" id="saveSettingsBtn" class="btn btn-primary btn-sm">
                   <span class="spinner" aria-hidden="true"></span>
@@ -10081,6 +10302,22 @@
                         <input type="text" id="certSignRoleInput" maxlength="120" value="Authorized Event Host" placeholder="e.g., Event Organizer" />
                       </div>
                     </div>
+                    <div class="field">
+                      <span class="field-label">Authorized Signatory Signature Image <span style="font-weight:500;color:var(--text-muted);">(optional &mdash; PNG or white-paper photo)</span></span>
+                      <div class="cert-sign-img-box">
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                          <div id="certSignThumbWrap" class="cert-sign-thumb-wrap">
+                            <img id="certSignThumbImg" alt="Uploaded authorized signatory signature" />
+                          </div>
+                          <button type="button" id="uploadCertSignBtn" class="btn btn-secondary btn-sm" style="cursor:pointer;">&#9997; Upload Signature Image</button>
+                          <input type="file" id="certSignFileInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none;" />
+                          <button type="button" id="removeCertSignBtn" class="btn btn-neutral btn-sm" style="display:none;">Remove Signature</button>
+                        </div>
+                        <div id="certSignImgStatus" style="font-size:11.5px; color:var(--text-muted); margin-top:6px; line-height:1.4;">
+                          Upload a signature PNG or photo on white paper (background is cleaned automatically so only the signature prints above the signatory line).
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -10140,6 +10377,7 @@
                     <label><input type="checkbox" id="certShowLogoChk" checked /> Show Event Logo</label>
                     <label><input type="checkbox" id="certShowSealChk" checked /> Show Verified Seal</label>
                     <label><input type="checkbox" id="certShowCredsChk" checked /> Show Ack &amp; Serial #</label>
+                    <label><input type="checkbox" id="certShowSponsorsChk" checked /> Show Event Sponsors</label>
                   </div>
                 </div>
               </div>
@@ -11381,6 +11619,31 @@
     return ALLOWED_PASS_ANIMS.includes(clean) ? clean : 'classic';
   }
 
+  function sanitizeEventSponsors(rawSponsors) {
+    let list = rawSponsors;
+    if (typeof list === 'string') {
+      try { list = JSON.parse(list); } catch (_) { list = []; }
+    }
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (let i = 0; i < list.length && out.length < 8; i++) {
+      const item = list[i];
+      if (!item || typeof item !== 'object') continue;
+      const name = String(item.name || '').trim().slice(0, 80);
+      const role = String(item.role || '').trim().slice(0, 48);
+      let logo = String(item.logo || '').trim();
+      if (logo && logo.length > 6500 && !/^https:\/\/[^\s"'<>]+$/i.test(logo)) {
+        throw new Error(`Sponsor #${i + 1} logo is too large. Please re-upload a smaller image.`);
+      }
+      if (!name && !logo) continue;
+      out.push({ name, role, logo });
+    }
+    if (JSON.stringify(out).length > 46500) {
+      throw new Error('Combined sponsor logos exceed storage capacity. Please use fewer or simpler sponsor logos.');
+    }
+    return out;
+  }
+
   function recToSettings(rec) {
     if (!rec) {
       return {
@@ -11398,7 +11661,9 @@
         eventPassAnim: 'classic',
         enableCertificate: true,
         certBg: '',
-        certConfig: null
+        certConfig: null,
+        sponsors: [],
+        certSignImg: ''
       };
     }
     return {
@@ -11416,7 +11681,9 @@
       eventPassAnim: sanitizeEventPassAnim(rec.eventPassAnim),
       enableCertificate: rec.enableCertificate !== false && String(rec.enableCertificate).toLowerCase() !== 'false' && String(rec.enableCertificate).toLowerCase() !== 'no',
       certBg: rec.certBg || '',
-      certConfig: (rec.certConfig && typeof rec.certConfig === 'object') ? Object.assign({}, rec.certConfig) : null
+      certConfig: (rec.certConfig && typeof rec.certConfig === 'object') ? Object.assign({}, rec.certConfig) : null,
+      sponsors: sanitizeEventSponsors(rec.sponsors),
+      certSignImg: String(rec.certSignImg || '').trim()
     };
   }
 
@@ -11673,6 +11940,16 @@
     if (Object.prototype.hasOwnProperty.call(input, 'certConfig')) {
       rec.certConfig = (input.certConfig && typeof input.certConfig === 'object') ? Object.assign({}, input.certConfig) : null;
     }
+    if (Object.prototype.hasOwnProperty.call(input, 'sponsors')) {
+      rec.sponsors = sanitizeEventSponsors(input.sponsors);
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'certSignImg')) {
+      const rawSig = String(input.certSignImg || '').trim();
+      if (rawSig && rawSig.length > 28000) {
+        throw new Error('Authorized signatory image is too large for storage. Please upload a smaller PNG or JPG image.');
+      }
+      rec.certSignImg = rawSig;
+    }
     rec.status = isEventElapsed(eventDate) ? 'Concluded' : 'Active';
     rec.lastUpdated = nowFormatted();
     rec.participantLink = buildShareUrl(getBaseUrl(), rec.eventId, rec);
@@ -11922,12 +12199,15 @@
           eventDate,
           eventTime: String(input.eventTime || '').trim(),
           eventPlace: String(input.eventPlace || '').trim(),
-          eventLogo: '',
+          eventLogo: String(input.eventLogo || '').trim(),
           eventTheme: sanitizeEventTheme(input.eventTheme),
           eventPassBg: cleanCreatePassBg,
           regStartDate: sanitizeOptionalIsoDate(input.regStartDate, 'Registration Start Date'),
           regEndDate: sanitizeOptionalIsoDate(input.regEndDate, 'Registration End Date'),
           eventPassAnim: sanitizeEventPassAnim(input.eventPassAnim),
+          enableCertificate: input.enableCertificate !== false,
+          sponsors: sanitizeEventSponsors(input.sponsors),
+          certSignImg: '',
           status: isEventElapsed(eventDate) ? 'Concluded' : 'Active',
           lastUpdated: now,
           fields: cloneDefaultFields(),
@@ -12248,9 +12528,11 @@
       case 'lookupParticipantPass': {
         const [rawAck, rawVerify, eventId] = args;
         const rawPrimary = String(rawAck || '').trim();
-        const ack = extractAck(rawPrimary);
-        const mobileDigits = !ack ? rawPrimary.replace(/\D/g, '') : '';
-        const isMobileLookup = !ack && mobileDigits.length >= 7 && mobileDigits.length <= 15;
+        const ackMatch = rawPrimary.toUpperCase().match(/ACK-\d{4}-\d{4}-[A-Z0-9]{4,8}/);
+        const looksLikePhone = !ackMatch && /^[+\d\s\-().]+$/.test(rawPrimary);
+        const mobileDigits = looksLikePhone ? rawPrimary.replace(/\D/g, '') : '';
+        const isMobileLookup = looksLikePhone && mobileDigits.length >= 7 && mobileDigits.length <= 15;
+        const ack = isMobileLookup ? '' : extractAck(rawPrimary);
         const ver = String(rawVerify || '').trim();
         const verLow = ver.toLowerCase().replace(/\s+/g, ' ');
         const verDigits = ver.replace(/\D/g, '');
@@ -13022,9 +13304,7 @@
 
   bootstrapDomAttributes();
 })();
-
   </script>
-
   <script>
     /* ============================================================
      * Self-contained ISO/IEC 18004 QR Code Generator (Byte, ECC M)
@@ -13739,16 +14019,44 @@
         highlightEvent: obj.highlightEvent !== false,
         showLogo: obj.showLogo !== false,
         showSeal: obj.showSeal !== false,
-        showCreds: obj.showCreds !== false
+        showCreds: obj.showCreds !== false,
+        showSponsors: obj.showSponsors !== false
       };
     }
 
-    function saveLocalCertDesignFallback(eventId, certBg, certConfig) {
+    function sanitizeClientSponsors(raw) {
+      let list = raw;
+      if (typeof list === 'string') {
+        try { list = list.trim() ? JSON.parse(list) : []; } catch (_) { list = []; }
+      }
+      if (!Array.isArray(list)) return [];
+      const out = [];
+      for (let i = 0; i < list.length && out.length < 8; i++) {
+        const it = list[i];
+        if (!it || typeof it !== 'object') continue;
+        const name = String(it.name || '').trim().slice(0, 80);
+        const role = String(it.role || '').trim().slice(0, 48);
+        const logo = String(it.logo || '').trim();
+        if (!name && !logo) continue;
+        out.push({ name: name, role: role, logo: logo });
+      }
+      return out;
+    }
+
+    function saveLocalCertDesignFallback(eventId, certBg, certConfig, certSignImg, sponsors) {
       try {
         if (typeof localStorage === 'undefined' || !eventId) return;
+        const key = 'pds_portal_cert_design_v1_' + String(eventId).trim().toLowerCase();
+        let prev = {};
+        try { prev = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { prev = {}; }
         localStorage.setItem(
-          'pds_portal_cert_design_v1_' + String(eventId).trim().toLowerCase(),
-          JSON.stringify({ certBg: String(certBg || ''), certConfig: sanitizeClientCertConfig(certConfig) })
+          key,
+          JSON.stringify({
+            certBg: certBg !== undefined ? String(certBg || '') : String(prev.certBg || ''),
+            certConfig: certConfig !== undefined ? sanitizeClientCertConfig(certConfig) : sanitizeClientCertConfig(prev.certConfig),
+            certSignImg: certSignImg !== undefined ? String(certSignImg || '') : String(prev.certSignImg || ''),
+            sponsors: sponsors !== undefined ? sanitizeClientSponsors(sponsors) : sanitizeClientSponsors(prev.sponsors)
+          })
         );
       } catch (_) {}
     }
@@ -13762,7 +14070,9 @@
         if (!parsed || typeof parsed !== 'object') return null;
         return {
           certBg: String(parsed.certBg || ''),
-          certConfig: sanitizeClientCertConfig(parsed.certConfig)
+          certConfig: sanitizeClientCertConfig(parsed.certConfig),
+          certSignImg: String(parsed.certSignImg || ''),
+          sponsors: sanitizeClientSponsors(parsed.sponsors)
         };
       } catch (_) {
         return null;
@@ -13784,7 +14094,9 @@
       eventPassAnim: readRawPassAnimAttr(),
       enableCertificate: readRawEnableCertAttr(),
       certBg: '',
-      certConfig: sanitizeClientCertConfig({})
+      certConfig: sanitizeClientCertConfig({}),
+      sponsors: [],
+      certSignImg: ''
     };
     let pendingEventLogo = currentEventSettings.eventLogo || '';
     let pendingEventTheme = currentEventSettings.eventTheme || 'navy';
@@ -13793,6 +14105,217 @@
     let pendingEnableCertificate = currentEventSettings.enableCertificate !== false;
     let pendingCreateEnableCert = true;
     let pendingEditVisualMode = pendingEventPassBg ? 'custom' : 'theme';
+    let pendingEventSponsors = [];
+    let sponsorsBuilderDirty = false;
+    let sponsorsLoadedEventId = '';
+    let activeSponsorUploadIdx = -1;
+
+    function renderPublicAndPassSponsors(rawSponsors) {
+      const list = sanitizeClientSponsors(rawSponsors);
+      const pubWrap = document.getElementById('publicEventSponsorsWrap');
+      const passWrap = document.getElementById('passSponsorsStrip');
+
+      if (pubWrap) {
+        if (!list.length) {
+          pubWrap.style.display = 'none';
+          pubWrap.innerHTML = '';
+        } else {
+          const title = list.length === 1 ? 'Event Sponsor &amp; Partner' : 'Official Event Sponsors &amp; Partners';
+          pubWrap.innerHTML =
+            '<div class="public-sponsors-title">' + title + '</div>' +
+            '<div class="public-sponsors-grid">' +
+              list.map(function (sp) {
+                return '<div class="public-sponsor-item">' +
+                  (sp.logo ? '<img class="public-sponsor-logo" src="' + escapeHtml(sp.logo) + '" alt="' + escapeHtml(sp.name || 'Sponsor') + '" />' : '') +
+                  (sp.role ? '<div class="public-sponsor-role">' + escapeHtml(sp.role) + '</div>' : '') +
+                  (sp.name ? '<div class="public-sponsor-name">' + escapeHtml(sp.name) + '</div>' : '') +
+                '</div>';
+              }).join('') +
+            '</div>';
+          pubWrap.style.display = 'block';
+        }
+      }
+
+      if (passWrap) {
+        if (!list.length) {
+          passWrap.style.display = 'none';
+          passWrap.innerHTML = '';
+        } else {
+          passWrap.innerHTML =
+            '<div class="public-sponsors-title" style="margin-bottom:6px;font-size:10px;">Supported By</div>' +
+            '<div class="pass-sponsors-grid">' +
+              list.map(function (sp) {
+                return '<div class="public-sponsor-item" style="max-width:120px;gap:2px;">' +
+                  (sp.logo ? '<img class="pass-sponsor-logo" src="' + escapeHtml(sp.logo) + '" alt="' + escapeHtml(sp.name || 'Sponsor') + '" />' : '') +
+                  (sp.role ? '<div class="pass-sponsor-role">' + escapeHtml(sp.role) + '</div>' : '') +
+                  (sp.name ? '<div class="pass-sponsor-name">' + escapeHtml(sp.name) + '</div>' : '') +
+                '</div>';
+              }).join('') +
+            '</div>';
+          passWrap.style.display = 'block';
+        }
+      }
+    }
+
+    function compressSponsorLogoFileToDataUrl(file, onOk, onErr) {
+      if (!file) { onErr('Please choose an image file.'); return; }
+      const mime = String(file.type || '').trim().toLowerCase();
+      const fname = String(file.name || '').trim().toLowerCase();
+      if (mime && mime.indexOf('image/') !== 0 && mime !== 'application/octet-stream') {
+        onErr('Please upload a PNG, JPG, or WebP logo image.');
+        return;
+      }
+      if (!mime && /\.(pdf|docx?|pptx?|xlsx?|txt|zip|mp4|mov)$/i.test(fname)) {
+        onErr('Please select an image file (PNG, JPG, or WebP).');
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        onErr('Logo image is larger than 25 MB. Please choose a smaller file.');
+        return;
+      }
+
+      function processLogo(img) {
+        const ow = img.naturalWidth || img.width || 0;
+        const oh = img.naturalHeight || img.height || 0;
+        if (ow < 16 || oh < 16) { onErr('Logo image is too small.'); return; }
+        const MAX_LEN = 5200;
+        const sizes = [110, 96, 84, 72, 60];
+        const quals = [0.84, 0.72, 0.58, 0.44];
+        const c = document.createElement('canvas');
+        const cctx = c.getContext('2d');
+        let best = '';
+        let bestLen = Infinity;
+        try {
+          outer:
+          for (let i = 0; i < sizes.length; i++) {
+            const box = sizes[i];
+            const scale = Math.min(box / ow, box / oh, 1);
+            const dw = Math.max(16, Math.round(ow * scale));
+            const dh = Math.max(16, Math.round(oh * scale));
+            c.width = dw;
+            c.height = dh;
+            cctx.clearRect(0, 0, dw, dh);
+            cctx.imageSmoothingEnabled = true;
+            try { cctx.imageSmoothingQuality = 'high'; } catch (_) {}
+            cctx.drawImage(img, 0, 0, dw, dh);
+            for (let j = 0; j < quals.length; j++) {
+              let out = '';
+              try { out = c.toDataURL('image/webp', quals[j]); } catch (_) { out = ''; }
+              if (out && out.indexOf('data:image/webp;base64,') === 0) {
+                if (out.length < bestLen) { best = out; bestLen = out.length; }
+                if (out.length <= MAX_LEN) { best = out; break outer; }
+              }
+            }
+            // Try PNG (preserves transparency cleanly for simple icons)
+            let pngOut = '';
+            try { pngOut = c.toDataURL('image/png'); } catch (_) { pngOut = ''; }
+            if (pngOut && pngOut.indexOf('data:image/png;base64,') === 0) {
+              if (pngOut.length < bestLen) { best = pngOut; bestLen = pngOut.length; }
+              if (pngOut.length <= MAX_LEN) { best = pngOut; break outer; }
+            }
+            // Fallback white-filled JPEG if still large
+            cctx.fillStyle = '#ffffff';
+            cctx.fillRect(0, 0, dw, dh);
+            cctx.drawImage(img, 0, 0, dw, dh);
+            for (let j = 0; j < quals.length; j++) {
+              let jpgOut = '';
+              try { jpgOut = c.toDataURL('image/jpeg', quals[j]); } catch (_) { jpgOut = ''; }
+              if (jpgOut && jpgOut.indexOf('data:image/jpeg;base64,') === 0) {
+                if (jpgOut.length < bestLen) { best = jpgOut; bestLen = jpgOut.length; }
+                if (jpgOut.length <= MAX_LEN) { best = jpgOut; break outer; }
+              }
+            }
+          }
+        } catch (_) {
+          c.width = 0; c.height = 0;
+          onErr('Could not process sponsor logo. Please try a standard PNG or JPG.');
+          return;
+        }
+        c.width = 0; c.height = 0;
+        if (!best || best.length > 6400) {
+          onErr('Sponsor logo could not be compressed small enough. Please choose a simpler logo.');
+          return;
+        }
+        onOk(best);
+      }
+
+      function readFallback() {
+        const r = new FileReader();
+        r.onerror = function () { onErr('Could not read sponsor logo file.'); };
+        r.onload = function (ev) {
+          const im = new Image();
+          im.onerror = function () { onErr('Could not decode sponsor logo image.'); };
+          im.onload = function () { processLogo(im); };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+
+      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        let u = '';
+        try { u = URL.createObjectURL(file); } catch (_) { readFallback(); return; }
+        const im = new Image();
+        im.onerror = function () { try { URL.revokeObjectURL(u); } catch (_) {} readFallback(); };
+        im.onload = function () { try { URL.revokeObjectURL(u); } catch (_) {} processLogo(im); };
+        im.src = u;
+      } else {
+        readFallback();
+      }
+    }
+
+    function renderOrganizerSponsorsBuilder() {
+      const listEl = document.getElementById('editSponsorsList');
+      const countEl = document.getElementById('sponsorCountBadge');
+      const addBtn = document.getElementById('addSponsorSlotBtn');
+      if (countEl) countEl.textContent = String(pendingEventSponsors.length);
+      if (addBtn) {
+        addBtn.disabled = Boolean(isEventFrozen) || pendingEventSponsors.length >= 8;
+        addBtn.style.opacity = addBtn.disabled ? '0.6' : '1';
+      }
+      if (!listEl) return;
+      if (!pendingEventSponsors.length) {
+        listEl.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+      listEl.style.display = 'grid';
+      listEl.innerHTML = pendingEventSponsors.map(function (sp, idx) {
+        const disabledAttr = isEventFrozen ? ' disabled' : '';
+        return '<div class="sponsor-slot-card" data-sponsor-slot="' + idx + '">' +
+          '<div class="sponsor-slot-top">' +
+            '<span class="sponsor-slot-badge">Sponsor #' + (idx + 1) + '</span>' +
+            '<button type="button" class="btn btn-neutral btn-sm" data-sponsor-remove="' + idx + '" style="padding:3px 8px;font-size:11px;"' + disabledAttr + '>Remove</button>' +
+          '</div>' +
+          '<div class="sponsor-slot-logo-row">' +
+            '<div class="sponsor-slot-thumb">' +
+              (sp.logo ? '<img src="' + escapeHtml(sp.logo) + '" alt="Sponsor ' + (idx + 1) + ' logo" />' : 'Logo') +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;flex:1;">' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-sponsor-logo-pick="' + idx + '" style="padding:4px 9px;font-size:11.5px;"' + disabledAttr + '>' + (sp.logo ? 'Change Logo' : 'Upload Logo') + '</button>' +
+              (sp.logo ? '<button type="button" class="btn btn-neutral btn-sm" data-sponsor-logo-clear="' + idx + '" style="padding:4px 8px;font-size:11px;"' + disabledAttr + '>Clear</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="sponsor-slot-inputs">' +
+            '<input type="text" data-sponsor-name="' + idx + '" maxlength="80" value="' + escapeHtml(sp.name || '') + '" placeholder="Sponsor Name (e.g., Tapi Sports Club)"' + disabledAttr + ' />' +
+            '<input type="text" data-sponsor-role="' + idx + '" maxlength="48" value="' + escapeHtml(sp.role || '') + '" placeholder="Role / Tag (optional, e.g., Title Sponsor)"' + disabledAttr + ' />' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function syncOrganizerSponsorsUi(sponsorsList, forceReset) {
+      const curId = String(activeEventId || '');
+      if (!forceReset && sponsorsBuilderDirty && sponsorsLoadedEventId && sponsorsLoadedEventId === curId) {
+        renderOrganizerSponsorsBuilder();
+        return;
+      }
+      sponsorsLoadedEventId = curId;
+      sponsorsBuilderDirty = false;
+      pendingEventSponsors = sanitizeClientSponsors(sponsorsList).map(function (s) {
+        return { name: s.name, role: s.role, logo: s.logo };
+      });
+      renderOrganizerSponsorsBuilder();
+    }
 
     function syncOrganizerCertOptUi(enabled) {
       const isOn = sanitizeClientEnableCert(enabled);
@@ -14236,12 +14759,23 @@
           ? sanitizeClientCertConfig(settings.certConfig)
           : (typeof readLocalCertDesignFallback === 'function' && activeEventId && readLocalCertDesignFallback(activeEventId)
               ? sanitizeClientCertConfig(readLocalCertDesignFallback(activeEventId).certConfig)
-              : sanitizeClientCertConfig(currentEventSettings.certConfig))
+              : sanitizeClientCertConfig(currentEventSettings.certConfig)),
+        sponsors: Object.prototype.hasOwnProperty.call(settings, 'sponsors')
+          ? sanitizeClientSponsors(settings.sponsors)
+          : (typeof readLocalCertDesignFallback === 'function' && activeEventId && readLocalCertDesignFallback(activeEventId) && readLocalCertDesignFallback(activeEventId).sponsors.length
+              ? readLocalCertDesignFallback(activeEventId).sponsors
+              : sanitizeClientSponsors(currentEventSettings.sponsors)),
+        certSignImg: Object.prototype.hasOwnProperty.call(settings, 'certSignImg')
+          ? String(settings.certSignImg || '').trim()
+          : (typeof readLocalCertDesignFallback === 'function' && activeEventId && readLocalCertDesignFallback(activeEventId)
+              ? readLocalCertDesignFallback(activeEventId).certSignImg
+              : (currentEventSettings.certSignImg || ''))
       };
 
       syncHeaderForCurrentView();
       applyRegistrationWindowUi();
       renderEditHeaderLivePreview();
+      renderPublicAndPassSponsors(currentEventSettings.sponsors);
       if (typeof window.__syncEventPulseBar === 'function') window.__syncEventPulseBar();
       const orgPillEl = document.getElementById('orgDashEventPill');
       if (orgPillEl && activeEventId) {
@@ -14316,13 +14850,16 @@
         syncOrganizerVisualMode(currentEventSettings.eventPassBg ? 'custom' : 'theme');
         syncOrganizerPassAnimPicker(currentEventSettings.eventPassAnim, false);
         if (typeof syncOrganizerCertOptUi === 'function') syncOrganizerCertOptUi(currentEventSettings.enableCertificate);
+        if (typeof syncOrganizerSponsorsUi === 'function') syncOrganizerSponsorsUi(currentEventSettings.sponsors);
         if (typeof window.__syncCertDesignerStudio === 'function') window.__syncCertDesignerStudio();
       }
       if (typeof window.__syncCertificateUnlockUi === 'function' && lastPassState) {
         lastPassState.settings = Object.assign({}, lastPassState.settings, {
           enableCertificate: currentEventSettings.enableCertificate,
           certBg: currentEventSettings.certBg,
-          certConfig: currentEventSettings.certConfig
+          certConfig: currentEventSettings.certConfig,
+          sponsors: currentEventSettings.sponsors,
+          certSignImg: currentEventSettings.certSignImg
         });
         window.__syncCertificateUnlockUi(lastPassState);
       }
@@ -14525,15 +15062,18 @@
       if (certToggleTopBtn) certToggleTopBtn.disabled = isEventFrozen;
       const certDesignerLockedPill = document.getElementById('certDesignerLockedPill');
       if (certDesignerLockedPill) certDesignerLockedPill.classList.toggle('visible', isEventFrozen);
-      ['editCertBgInput', 'editCertBgLabel', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
+      ['editCertBgInput', 'editCertBgLabel', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certShowSponsorsChk', 'uploadCertSignBtn', 'removeCertSignBtn', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.disabled = isEventFrozen;
       });
+      if (typeof renderOrganizerSponsorsBuilder === 'function') renderOrganizerSponsorsBuilder();
       document.querySelectorAll('[data-cert-bg-mode], [data-cert-token]').forEach(function (btn) {
         btn.disabled = isEventFrozen;
       });
       const certUploadLbl = document.getElementById('editCertBgLabel');
       if (certUploadLbl) certUploadLbl.style.display = isEventFrozen ? 'none' : 'inline-flex';
+      const certSignBtn = document.getElementById('uploadCertSignBtn');
+      if (certSignBtn) certSignBtn.style.display = isEventFrozen ? 'none' : 'inline-flex';
       const certSaveWrap = document.getElementById('certStudioSaveBtn');
       if (certSaveWrap) certSaveWrap.style.display = isEventFrozen ? 'none' : 'inline-flex';
       const logoLbl = document.getElementById('editEventLogoLabel');
@@ -17430,10 +17970,19 @@
       const hasCustomBg = Boolean(String(ev.eventPassBg || currentEventSettings.eventPassBg || '').trim());
       const bgSrc = getEffectiveEventBgArt(ev);
 
-      return Promise.all([loadImageSafe(bgSrc), loadImageSafe(logoSrc)]).then(function (imgs) {
+      const passSponsors = sanitizeClientSponsors(ev.sponsors || currentEventSettings.sponsors);
+      const sponsorRowsCount = passSponsors.length > 4 ? 2 : (passSponsors.length > 0 ? 1 : 0);
+      const extraSponsorH = sponsorRowsCount === 2 ? 176 : (sponsorRowsCount === 1 ? 104 : 0);
+
+      return Promise.all(
+        [loadImageSafe(bgSrc), loadImageSafe(logoSrc)].concat(
+          passSponsors.map(function (sp) { return sp.logo ? loadImageSafe(sp.logo) : Promise.resolve(null); })
+        )
+      ).then(function (imgs) {
         const bgImg = imgs[0];
         const logoImg = imgs[1];
-        const w = 720, h = 1060;
+        const sponsorImgs = imgs.slice(2);
+        const w = 720, h = 1060 + extraSponsorH;
         const out = document.createElement('canvas');
         out.width = w;
         out.height = h;
@@ -17676,6 +18225,49 @@
         }
         if (secondaryPairs.length > 2) {
           ctx.fillText(fitLine(secondaryPairs.slice(2, 4), maxLineW), w / 2, detY + 100);
+        }
+
+        // 7b. Optional Borderless Sponsors Strip (Logo Above Name, 1-2 rows)
+        if (passSponsors.length > 0) {
+          const spTop = detY + detH + 22;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = '#64748B';
+          ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('SUPPORTED BY', w / 2, spTop);
+
+          const spRows = passSponsors.length > 4
+            ? [passSponsors.slice(0, Math.ceil(passSponsors.length / 2)), passSponsors.slice(Math.ceil(passSponsors.length / 2))]
+            : [passSponsors];
+          const areaW = cardW - 72;
+          const areaX = cardX + 36;
+          let globalIdx = 0;
+          spRows.forEach(function (rowItems, rIdx) {
+            const rowY = spTop + 14 + rIdx * 72;
+            const colW = areaW / rowItems.length;
+            rowItems.forEach(function (sp, cIdx) {
+              const sImg = sponsorImgs[globalIdx++];
+              const cx = areaX + colW * cIdx + colW / 2;
+              const logoSz = sImg ? 32 : 0;
+              if (sImg) {
+                const sw = sImg.naturalWidth || sImg.width || logoSz;
+                const sh = sImg.naturalHeight || sImg.height || logoSz;
+                const sc = Math.min(logoSz / sw, logoSz / sh);
+                const dw = sw * sc;
+                const dh = sh * sc;
+                ctx.drawImage(sImg, cx - dw / 2, rowY + (logoSz - dh) / 2, dw, dh);
+              }
+              const nameY = sImg ? (rowY + logoSz + 15) : (rowY + 28);
+              ctx.fillStyle = '#1E293B';
+              ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+              let nm = String(sp.name || '').trim();
+              if (nm && ctx.measureText(nm).width > colW - 12) {
+                while (nm.length > 4 && ctx.measureText(nm + '…').width > colW - 12) nm = nm.slice(0, -1);
+                nm = nm + '…';
+              }
+              if (nm) ctx.fillText(nm, cx, nameY);
+            });
+          });
         }
 
         // 8. Bottom Theme Authenticity Strip
@@ -19923,6 +20515,113 @@
       });
     }
 
+    const addSponsorSlotBtn = document.getElementById('addSponsorSlotBtn');
+    const editSponsorsListEl = document.getElementById('editSponsorsList');
+    const sponsorLogoFileInput = document.getElementById('sponsorLogoFileInput');
+
+    function notifyCertPreviewOfDraftSponsors() {
+      if (typeof window.__refreshCertPreviewLive === 'function') {
+        window.__refreshCertPreviewLive();
+      }
+    }
+
+    if (addSponsorSlotBtn) {
+      addSponsorSlotBtn.addEventListener('click', function () {
+        if (isEventFrozen || pendingEventSponsors.length >= 8) return;
+        sponsorsLoadedEventId = String(activeEventId || '');
+        sponsorsBuilderDirty = true;
+        pendingEventSponsors.push({ name: '', role: '', logo: '' });
+        renderOrganizerSponsorsBuilder();
+        const inputs = editSponsorsListEl ? editSponsorsListEl.querySelectorAll('[data-sponsor-name]') : [];
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+    }
+
+    if (editSponsorsListEl) {
+      editSponsorsListEl.addEventListener('input', function (e) {
+        if (isEventFrozen) return;
+        const nameAttr = e.target.getAttribute('data-sponsor-name');
+        const roleAttr = e.target.getAttribute('data-sponsor-role');
+        if (nameAttr !== null) {
+          const idx = Number(nameAttr);
+          if (pendingEventSponsors[idx]) {
+            sponsorsLoadedEventId = String(activeEventId || '');
+            sponsorsBuilderDirty = true;
+            pendingEventSponsors[idx].name = String(e.target.value || '').slice(0, 80);
+            notifyCertPreviewOfDraftSponsors();
+          }
+        } else if (roleAttr !== null) {
+          const idx = Number(roleAttr);
+          if (pendingEventSponsors[idx]) {
+            sponsorsLoadedEventId = String(activeEventId || '');
+            sponsorsBuilderDirty = true;
+            pendingEventSponsors[idx].role = String(e.target.value || '').slice(0, 48);
+            notifyCertPreviewOfDraftSponsors();
+          }
+        }
+      });
+
+      editSponsorsListEl.addEventListener('click', function (e) {
+        if (isEventFrozen) return;
+        const rmBtn = e.target.closest('[data-sponsor-remove]');
+        if (rmBtn) {
+          const idx = Number(rmBtn.getAttribute('data-sponsor-remove'));
+          if (idx >= 0 && idx < pendingEventSponsors.length) {
+            sponsorsLoadedEventId = String(activeEventId || '');
+            sponsorsBuilderDirty = true;
+            pendingEventSponsors.splice(idx, 1);
+            renderOrganizerSponsorsBuilder();
+            notifyCertPreviewOfDraftSponsors();
+          }
+          return;
+        }
+        const pickBtn = e.target.closest('[data-sponsor-logo-pick]');
+        if (pickBtn && sponsorLogoFileInput) {
+          activeSponsorUploadIdx = Number(pickBtn.getAttribute('data-sponsor-logo-pick'));
+          try { sponsorLogoFileInput.value = ''; } catch (_) {}
+          sponsorLogoFileInput.click();
+          return;
+        }
+        const clrBtn = e.target.closest('[data-sponsor-logo-clear]');
+        if (clrBtn) {
+          const idx = Number(clrBtn.getAttribute('data-sponsor-logo-clear'));
+          if (pendingEventSponsors[idx]) {
+            sponsorsLoadedEventId = String(activeEventId || '');
+            sponsorsBuilderDirty = true;
+            pendingEventSponsors[idx].logo = '';
+            renderOrganizerSponsorsBuilder();
+            notifyCertPreviewOfDraftSponsors();
+          }
+        }
+      });
+    }
+
+    if (sponsorLogoFileInput) {
+      sponsorLogoFileInput.addEventListener('change', function (e) {
+        if (isEventFrozen) return;
+        const file = e.target.files && e.target.files[0];
+        const targetIdx = activeSponsorUploadIdx;
+        if (!file || targetIdx < 0 || !pendingEventSponsors[targetIdx]) return;
+        compressSponsorLogoFileToDataUrl(
+          file,
+          function (dataUrl) {
+            try { sponsorLogoFileInput.value = ''; } catch (_) {}
+            if (!pendingEventSponsors[targetIdx]) return;
+            sponsorsLoadedEventId = String(activeEventId || '');
+            sponsorsBuilderDirty = true;
+            pendingEventSponsors[targetIdx].logo = dataUrl;
+            renderOrganizerSponsorsBuilder();
+            notifyCertPreviewOfDraftSponsors();
+            showToast('Sponsor #' + (targetIdx + 1) + ' logo ready — click Save Event Header Settings!', 'info');
+          },
+          function (errMsg) {
+            try { sponsorLogoFileInput.value = ''; } catch (_) {}
+            showToast(errMsg, 'error');
+          }
+        );
+      });
+    }
+
     document.getElementById('settingsForm').addEventListener('submit', function (e) {
       e.preventDefault();
       if (isEventFrozen) {
@@ -19939,6 +20638,7 @@
         setAlert(settingsAlert, 'Please select an Event Card & Participant Pass Theme for Option 1, or choose Option 2 to upload a Custom Background Photo.');
         return;
       }
+      const cleanSponsorsPayload = sanitizeClientSponsors(pendingEventSponsors);
       const settingsPayload = {
         eventName: document.getElementById('editEventName').value.trim(),
         eventSubtitle: document.getElementById('editEventSubtitle').value.trim(),
@@ -19953,7 +20653,8 @@
         eventTheme: pendingEventTheme || 'navy',
         eventPassBg: pendingEditVisualMode === 'custom' ? (pendingEventPassBg || '') : '',
         eventPassAnim: pendingEventPassAnim || 'classic',
-        enableCertificate: Boolean(pendingEnableCertificate)
+        enableCertificate: Boolean(pendingEnableCertificate),
+        sponsors: cleanSponsorsPayload
       };
       if (!settingsPayload.eventName) {
         setAlert(settingsAlert, 'Event Name is required.');
@@ -19979,10 +20680,20 @@
               : (currentEventSettings.certBg || ''),
             certConfig: (res && res.settings && res.settings.certConfig)
               ? res.settings.certConfig
-              : currentEventSettings.certConfig
+              : currentEventSettings.certConfig,
+            sponsors: (res && res.settings && Array.isArray(res.settings.sponsors))
+              ? sanitizeClientSponsors(res.settings.sponsors)
+              : cleanSponsorsPayload,
+            certSignImg: (res && res.settings && Object.prototype.hasOwnProperty.call(res.settings, 'certSignImg'))
+              ? res.settings.certSignImg
+              : (currentEventSettings.certSignImg || '')
           });
+          sponsorsBuilderDirty = false;
           if (typeof saveLocalCertOptFallback === 'function' && activeEventId) {
             saveLocalCertOptFallback(activeEventId, savedSettings.enableCertificate);
+          }
+          if (typeof saveLocalCertDesignFallback === 'function' && activeEventId) {
+            saveLocalCertDesignFallback(activeEventId, undefined, undefined, undefined, savedSettings.sponsors);
           }
           const backendDroppedLogo = Boolean(
             settingsPayload.eventLogo &&
@@ -21086,6 +21797,14 @@
         const customBgSrc = String(
           Object.prototype.hasOwnProperty.call(ev, 'certBg') ? (ev.certBg || '') : (currentEventSettings.certBg || '')
         ).trim();
+        const certSignImgSrc = String(
+          Object.prototype.hasOwnProperty.call(ev, 'certSignImg') ? (ev.certSignImg || '') : (currentEventSettings.certSignImg || '')
+        ).trim();
+        const activeSponsors = cfg.showSponsors
+          ? sanitizeClientSponsors(Object.prototype.hasOwnProperty.call(ev, 'sponsors') ? ev.sponsors : currentEventSettings.sponsors)
+          : [];
+        const hasSponsors = activeSponsors.length > 0;
+        const isTwoSponsorRows = activeSponsors.length > 4;
 
         const W = 1600, H = 1130;
         const canvas = document.createElement('canvas');
@@ -21093,11 +21812,22 @@
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        const [customBgImg, logoImg] = await Promise.all([
-          loadImageSafe(customBgSrc),
-          cfg.showLogo ? loadImageSafe(ev.eventLogo || '') : Promise.resolve(null),
-          ensureCertFontLoaded(cfg.fontStyle)
-        ]);
+        const loadedAssets = await Promise.all(
+          [
+            loadImageSafe(customBgSrc),
+            cfg.showLogo ? loadImageSafe(ev.eventLogo || '') : Promise.resolve(null),
+            certSignImgSrc ? loadImageSafe(certSignImgSrc) : Promise.resolve(null),
+            ensureCertFontLoaded(cfg.fontStyle)
+          ].concat(
+            activeSponsors.map(function (sp) {
+              return sp.logo ? loadImageSafe(sp.logo) : Promise.resolve(null);
+            })
+          )
+        );
+        const customBgImg = loadedAssets[0];
+        const logoImg = loadedAssets[1];
+        const signImg = loadedAssets[2];
+        const sponsorImgs = loadedAssets.slice(4);
 
         if (customBgImg) {
           // Organizer's Custom Uploaded Certificate Background (full-bleed A4 Landscape fit)
@@ -21153,24 +21883,28 @@
             main: '#1C1917', accent: theme.start || '#7F120C', sub: '#57534E',
             line: 'rgba(201, 154, 59, 0.78)', eye: theme.accent || '#9A1810',
             evPillBg: 'rgba(154, 24, 16, 0.09)', evPillBorder: 'rgba(201, 154, 59, 0.85)', evPillText: theme.start || '#7F120C',
+            sponsorRole: '#B45309',
             isDark: false
           },
           whitegold: {
             main: '#FFFFFF', accent: '#FEF08A', sub: '#E2E8F0',
             line: 'rgba(254, 240, 138, 0.65)', eye: '#FDE68A',
             evPillBg: 'rgba(254, 240, 138, 0.14)', evPillBorder: 'rgba(254, 240, 138, 0.78)', evPillText: '#FEF08A',
+            sponsorRole: '#FDE68A',
             isDark: true
           },
           navy: {
             main: '#0F172A', accent: '#1D4ED8', sub: '#475569',
             line: 'rgba(217, 119, 6, 0.72)', eye: '#1E3A8A',
             evPillBg: 'rgba(29, 78, 216, 0.09)', evPillBorder: 'rgba(217, 119, 6, 0.78)', evPillText: '#1E3A8A',
+            sponsorRole: '#B45309',
             isDark: false
           },
           emerald: {
             main: '#18181B', accent: '#047857', sub: '#52525B',
             line: 'rgba(16, 185, 129, 0.68)', eye: '#065F46',
             evPillBg: 'rgba(4, 120, 87, 0.10)', evPillBorder: 'rgba(16, 185, 129, 0.78)', evPillText: '#065F46',
+            sponsorRole: '#B45309',
             isDark: false
           }
         };
@@ -21241,32 +21975,33 @@
         };
 
         const posOffsetY = Number(cfg.posY) || 0;
-        let curY = 98 + posOffsetY;
+        const compactMode = isTwoSponsorRows ? 2 : (hasSponsors ? 1 : 0);
+        let curY = (compactMode === 2 ? 82 : (compactMode === 1 ? 88 : 98)) + posOffsetY;
 
         if (cfg.showLogo && logoImg) {
-          const box = 94;
-          drawRoundRectPath(ctx, (W - box) / 2, curY, box, box, 20);
+          const box = compactMode === 2 ? 74 : (compactMode === 1 ? 84 : 94);
+          drawRoundRectPath(ctx, (W - box) / 2, curY, box, box, 18);
           ctx.fillStyle = '#ffffff';
           ctx.fill();
           ctx.strokeStyle = 'rgba(201, 154, 59, 0.55)';
           ctx.lineWidth = 2.5;
           ctx.stroke();
-          drawContainImage(ctx, logoImg, (W - box) / 2 + 12, curY + 12, box - 24, box - 24);
-          curY += box + 16;
+          drawContainImage(ctx, logoImg, (W - box) / 2 + 10, curY + 10, box - 20, box - 20);
+          curY += box + (compactMode === 2 ? 10 : 14);
         } else {
-          curY += 14;
+          curY += compactMode === 2 ? 6 : 14;
         }
 
         // Organizer Eyebrow (shown automatically on built-in template when organizerName exists)
         if (!customBgImg && ev.organizerName) {
           applyShadow(true);
           ctx.fillStyle = pal.eye;
-          ctx.font = '800 21px ' + fnt.body;
+          ctx.font = '800 ' + (compactMode === 2 ? 18 : 21) + 'px ' + fnt.body;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           ctx.fillText(String(ev.organizerName).toUpperCase(), W / 2, curY);
           applyShadow(false);
-          curY += 34;
+          curY += compactMode === 2 ? 26 : 32;
         }
 
         // Custom Certificate Heading (blank if organizer already printed heading on custom image)
@@ -21276,10 +22011,11 @@
           applyShadow(true);
           ctx.fillStyle = pal.main;
           const headWeight = useGlowShadow ? '800' : '700';
-          ctx.font = headWeight + ' 58px ' + fnt.head;
-          curY = drawWrappedCenteredText(ctx, headingText, W / 2, curY, W - 220, 70, 2);
+          const headPx = compactMode === 2 ? 48 : (compactMode === 1 ? 52 : 58);
+          ctx.font = headWeight + ' ' + headPx + 'px ' + fnt.head;
+          curY = drawWrappedCenteredText(ctx, headingText, W / 2, curY, W - 220, compactMode === 2 ? 56 : 66, 2);
           applyShadow(false);
-          curY += 12;
+          curY += compactMode === 2 ? 8 : 12;
 
           ctx.strokeStyle = pal.line;
           ctx.lineWidth = 2.5;
@@ -21294,7 +22030,7 @@
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('✦', W / 2, curY);
-          curY += 30;
+          curY += compactMode === 2 ? 18 : (compactMode === 1 ? 24 : 30);
         }
 
         // Custom Intro Line
@@ -21302,35 +22038,36 @@
         if (introText) {
           applyShadow(true);
           ctx.fillStyle = pal.sub;
-          ctx.font = (useItalic || txtStyle === 'normal' ? 'italic ' : '') + '600 27px ' + fnt.head;
+          ctx.font = (useItalic || txtStyle === 'normal' ? 'italic ' : '') + '600 ' + (compactMode === 2 ? 23 : 27) + 'px ' + fnt.head;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
-          curY = drawWrappedCenteredText(ctx, introText, W / 2, curY, W - 280, 36, 2);
+          curY = drawWrappedCenteredText(ctx, introText, W / 2, curY, W - 280, compactMode === 2 ? 30 : 36, 2);
           applyShadow(false);
-          curY += 14;
+          curY += compactMode === 2 ? 8 : 14;
         }
 
         // AUTOMATICALLY TAKEN PARTICIPANT NAME
         const rawGuestName = resolveGuestDisplayName(st);
         const guestName = (useUpper && cfg.fontStyle !== 'calligraphy') ? rawGuestName.toUpperCase() : rawGuestName;
         const baseNamePx = (cfg.nameSize >= 44 && cfg.nameSize <= 104) ? cfg.nameSize : 74;
-        const nameFontPx = Math.round(baseNamePx * fnt.nameScale);
+        const nameCompactScale = compactMode === 2 ? 0.86 : (compactMode === 1 ? 0.93 : 1.0);
+        const nameFontPx = Math.round(baseNamePx * fnt.nameScale * nameCompactScale);
         const nameStylePrefix = (useItalic && cfg.fontStyle !== 'calligraphy') ? 'italic ' : '';
         const nameWeight = cfg.fontStyle === 'calligraphy' ? '400' : (useGlowShadow ? '800' : '700');
         applyShadow(true);
         ctx.fillStyle = pal.accent;
         ctx.font = nameStylePrefix + nameWeight + ' ' + nameFontPx + 'px ' + fnt.name;
-        curY = drawWrappedCenteredText(ctx, guestName, W / 2, curY, W - 240, Math.round(nameFontPx * 1.12), 2);
+        curY = drawWrappedCenteredText(ctx, guestName, W / 2, curY, W - 240, Math.round(nameFontPx * 1.1), 2);
         applyShadow(false);
 
         // Name Underline
         ctx.strokeStyle = pal.line;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(W / 2 - 320, curY + 6);
-        ctx.lineTo(W / 2 + 320, curY + 6);
+        ctx.moveTo(W / 2 - 320, curY + 5);
+        ctx.lineTo(W / 2 + 320, curY + 5);
         ctx.stroke();
-        curY += 28;
+        curY += compactMode === 2 ? 18 : 26;
 
         // Custom Body / Citation Text + HIGHLIGHTED EVENT NAME BANNER
         const evTitle = String(ev.eventName || st.eventName || 'Official Event').trim();
@@ -21348,30 +22085,30 @@
         const drawHighlightedEventBanner = function (yStart) {
           const displayEv = useUpper ? evTitle.toUpperCase() : evTitle;
           const evWeight = useGlowShadow ? '800' : '700';
-          ctx.font = evWeight + ' 36px ' + fnt.head;
+          const evFontPx = compactMode === 2 ? 30 : 35;
+          ctx.font = evWeight + ' ' + evFontPx + 'px ' + fnt.head;
           const evLines = wrapLines(ctx, displayEv, W - 360, 2);
           let maxLineW = 0;
           evLines.forEach(function (ln) {
             const w = ctx.measureText(ln).width;
             if (w > maxLineW) maxLineW = w;
           });
-          const padX = 56;
-          const padY = 16;
-          const lineH = 44;
+          const padX = 52;
+          const padY = compactMode === 2 ? 11 : 15;
+          const lineH = compactMode === 2 ? 36 : 43;
           const pillW = Math.min(W - 220, Math.max(460, maxLineW + padX * 2 + 36));
           const pillH = evLines.length * lineH + padY * 2;
           const pillX = (W - pillW) / 2;
 
-          drawRoundRectPath(ctx, pillX, yStart, pillW, pillH, 18);
+          drawRoundRectPath(ctx, pillX, yStart, pillW, pillH, 16);
           ctx.fillStyle = pal.evPillBg;
           ctx.fill();
           ctx.strokeStyle = pal.evPillBorder;
           ctx.lineWidth = 2.2;
           ctx.stroke();
 
-          // Subtle Gold Sparkle Dots flanking Event Name
           ctx.fillStyle = '#D97706';
-          ctx.font = '700 20px Georgia, serif';
+          ctx.font = '700 19px Georgia, serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('✦', pillX + 26, yStart + pillH / 2);
@@ -21379,18 +22116,20 @@
 
           applyShadow(true);
           ctx.fillStyle = pal.evPillText;
-          ctx.font = evWeight + ' 36px ' + fnt.head;
+          ctx.font = evWeight + ' ' + evFontPx + 'px ' + fnt.head;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'top';
           for (let i = 0; i < evLines.length; i++) {
             ctx.fillText(evLines[i], W / 2, yStart + padY + i * lineH + 2);
           }
           applyShadow(false);
-          return yStart + pillH + 14;
+          return yStart + pillH + (compactMode === 2 ? 10 : 14);
         };
 
         const rawBody = String(cfg.body || '').trim();
         const hasEventToken = /\{event\}/i.test(rawBody);
+        const bodyFontPx = compactMode === 2 ? 22 : 25;
+        const bodyLineH = compactMode === 2 ? 30 : 35;
         if (cfg.highlightEvent) {
           if (hasEventToken) {
             const parts = rawBody.split(/\{event\}/i);
@@ -21399,24 +22138,24 @@
             if (beforeTxt) {
               applyShadow(true);
               ctx.fillStyle = pal.main;
-              ctx.font = '500 26px ' + fnt.body;
-              curY = drawWrappedCenteredText(ctx, beforeTxt, W / 2, curY, W - 280, 36, 2) + 12;
+              ctx.font = '500 ' + bodyFontPx + 'px ' + fnt.body;
+              curY = drawWrappedCenteredText(ctx, beforeTxt, W / 2, curY, W - 280, bodyLineH, 2) + (compactMode === 2 ? 8 : 12);
               applyShadow(false);
             }
             curY = drawHighlightedEventBanner(curY);
             if (afterTxt) {
               applyShadow(true);
               ctx.fillStyle = pal.sub;
-              ctx.font = '600 24px ' + fnt.body;
-              curY = drawWrappedCenteredText(ctx, afterTxt, W / 2, curY, W - 280, 34, 2);
+              ctx.font = '600 ' + (compactMode === 2 ? 21 : 23) + 'px ' + fnt.body;
+              curY = drawWrappedCenteredText(ctx, afterTxt, W / 2, curY, W - 280, compactMode === 2 ? 28 : 33, 2);
               applyShadow(false);
             }
           } else {
             if (rawBody) {
               applyShadow(true);
               ctx.fillStyle = pal.main;
-              ctx.font = '500 26px ' + fnt.body;
-              curY = drawWrappedCenteredText(ctx, replaceNonEventTokens(rawBody), W / 2, curY, W - 280, 36, 2) + 12;
+              ctx.font = '500 ' + bodyFontPx + 'px ' + fnt.body;
+              curY = drawWrappedCenteredText(ctx, replaceNonEventTokens(rawBody), W / 2, curY, W - 280, bodyLineH, 2) + (compactMode === 2 ? 8 : 12);
               applyShadow(false);
             }
             curY = drawHighlightedEventBanner(curY);
@@ -21425,13 +22164,81 @@
           const plainBody = replaceNonEventTokens(rawBody.replace(/\{event\}/gi, evTitle));
           applyShadow(true);
           ctx.fillStyle = pal.main;
-          ctx.font = '500 27px ' + fnt.body;
-          curY = drawWrappedCenteredText(ctx, plainBody, W / 2, curY, W - 280, 40, 4);
+          ctx.font = '500 ' + (compactMode === 2 ? 23 : 26) + 'px ' + fnt.body;
+          curY = drawWrappedCenteredText(ctx, plainBody, W / 2, curY, W - 280, compactMode === 2 ? 32 : 38, 4);
           applyShadow(false);
         }
 
-        // Bottom Official Credential / Seal / Signatory Strip
-        const footY = H - 236;
+        // Bottom Official Credential / Seal / Signatory Strip Anchor
+        const footY = isTwoSponsorRows ? (H - 210) : (H - 228);
+
+        // Optional Borderless Sponsors & Partners (NO box, NO background, Logo centered ABOVE Name)
+        if (hasSponsors) {
+          const spZoneTop = Math.max(curY + (isTwoSponsorRows ? 18 : 28), isTwoSponsorRows ? 560 : 636);
+          const spZoneBottom = footY - (signImg ? 26 : 16);
+          const bandW = activeSponsors.length === 1 ? 420 : activeSponsors.length === 2 ? 780 : activeSponsors.length === 3 ? 1100 : 1360;
+          const bandX = (W - bandW) / 2;
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          applyShadow(true);
+          ctx.fillStyle = pal.eye;
+          ctx.font = '800 13px ' + fnt.body;
+          ctx.fillText(activeSponsors.length === 1 ? 'EVENT SPONSOR / PARTNER' : 'OFFICIAL SPONSORS & PARTNERS', W / 2, spZoneTop);
+          applyShadow(false);
+
+          const spRows = isTwoSponsorRows
+            ? [activeSponsors.slice(0, Math.ceil(activeSponsors.length / 2)), activeSponsors.slice(Math.ceil(activeSponsors.length / 2))]
+            : [activeSponsors];
+          const rowsTop = spZoneTop + 26;
+          const availRowsH = Math.max(116, spZoneBottom - rowsTop);
+          const rowStep = isTwoSponsorRows ? Math.min(130, availRowsH / 2) : Math.min(144, availRowsH);
+          const startY = isTwoSponsorRows ? rowsTop : (rowsTop + Math.max(0, (availRowsH - 118) / 2));
+
+          const clipToW = function (txt, maxW) {
+            let s = String(txt || '').trim();
+            if (!s || ctx.measureText(s).width <= maxW) return s;
+            while (s.length > 4 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+            return s + '…';
+          };
+
+          let spIdx = 0;
+          spRows.forEach(function (rowItems, rIdx) {
+            const rowY = startY + rIdx * rowStep;
+            const colW = bandW / rowItems.length;
+            rowItems.forEach(function (sp, cIdx) {
+              const sImg = sponsorImgs[spIdx++];
+              const cx = bandX + colW * cIdx + colW / 2;
+              const logoSz = sImg ? (isTwoSponsorRows ? Math.min(50, Math.max(36, Math.round(rowStep * 0.40))) : 62) : 0;
+
+              let ty = rowY;
+              if (sImg) {
+                drawContainImage(ctx, sImg, cx - logoSz / 2, ty, logoSz, logoSz);
+                ty += logoSz + (isTwoSponsorRows ? 7 : 10);
+              } else {
+                ty += isTwoSponsorRows ? 22 : 28;
+              }
+
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              if (sp.role) {
+                applyShadow(true);
+                ctx.fillStyle = pal.sponsorRole;
+                ctx.font = '800 ' + (isTwoSponsorRows ? 11 : 12) + 'px ' + fnt.body;
+                ctx.fillText(clipToW(sp.role.toUpperCase(), colW - 22), cx, ty);
+                applyShadow(false);
+                ty += isTwoSponsorRows ? 16 : 18;
+              }
+              if (sp.name) {
+                applyShadow(true);
+                ctx.fillStyle = pal.main;
+                ctx.font = '700 ' + (isTwoSponsorRows ? 19 : 22) + 'px ' + fnt.head;
+                ctx.fillText(clipToW(sp.name, colW - 20), cx, ty);
+                applyShadow(false);
+              }
+            });
+          });
+        }
 
         // Left: Ack & Serial Metadata (toggleable)
         if (cfg.showCreds) {
@@ -21451,55 +22258,75 @@
         // Center: Emerald & Gold Verified Seal (toggleable)
         if (cfg.showSeal) {
           const sealCx = W / 2;
-          const sealCy = footY + 62;
+          const sealCy = footY + 58;
+          const sealR = isTwoSponsorRows ? 56 : 62;
           ctx.beginPath();
-          ctx.arc(sealCx, sealCy, 64, 0, Math.PI * 2);
+          ctx.arc(sealCx, sealCy, sealR, 0, Math.PI * 2);
           ctx.fillStyle = '#047857';
           ctx.fill();
-          ctx.lineWidth = 5;
+          ctx.lineWidth = 4.5;
           ctx.strokeStyle = '#D97706';
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.arc(sealCx, sealCy, 52, 0, Math.PI * 2);
+          ctx.arc(sealCx, sealCy, sealR - 11, 0, Math.PI * 2);
           ctx.lineWidth = 1.8;
           ctx.strokeStyle = 'rgba(254, 240, 138, 0.85)';
           ctx.stroke();
 
           ctx.fillStyle = '#FEF08A';
-          ctx.font = '900 32px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.font = '900 30px "Plus Jakarta Sans", system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('✓', sealCx, sealCy - 16);
+          ctx.fillText('✓', sealCx, sealCy - 15);
           ctx.fillStyle = '#ffffff';
-          ctx.font = '800 13px "Plus Jakarta Sans", system-ui, sans-serif';
-          ctx.fillText('VERIFIED', sealCx, sealCy + 14);
-          ctx.fillText('ATTENDEE', sealCx, sealCy + 30);
+          ctx.font = '800 12px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.fillText('VERIFIED', sealCx, sealCy + 13);
+          ctx.fillText('ATTENDEE', sealCx, sealCy + 28);
         }
 
-        // Right: Signatory Name & Role (optional — omit both if already printed on custom background)
+        // Right: Authorized Signatory Signature Image (optional) + Signatory Name & Role
         const signName = String(cfg.signName || '').trim() || (!customBgImg ? (ev.organizerName || 'Event Organizer') : '');
         const signRole = String(cfg.signRole || '').trim();
-        if (signName || signRole) {
-          ctx.strokeStyle = pal.sub;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(W - 460, footY + 62);
-          ctx.lineTo(W - 140, footY + 62);
-          ctx.stroke();
+        if (signImg || signName || signRole) {
+          const sigCx = W - 300;
+          const sigLineY = footY + 62;
 
-          let sigY = footY + 72;
-          if (signName) {
-            ctx.fillStyle = pal.main;
-            ctx.font = '700 21px "Plus Jakarta Sans", system-ui, sans-serif';
-            sigY = drawWrappedCenteredText(ctx, signName, W - 300, sigY, 340, 26, 2) + 4;
+          if (signImg) {
+            const maxSigW = 260;
+            const maxSigH = 74;
+            const scale = Math.min(maxSigW / (signImg.naturalWidth || signImg.width || 1), maxSigH / (signImg.naturalHeight || signImg.height || 1));
+            const dw = Math.max(10, (signImg.naturalWidth || signImg.width || 1) * scale);
+            const dh = Math.max(10, (signImg.naturalHeight || signImg.height || 1) * scale);
+            ctx.save();
+            if (!pal.isDark) {
+              ctx.globalCompositeOperation = 'multiply';
+            }
+            ctx.drawImage(signImg, sigCx - dw / 2, sigLineY - dh - 6, dw, dh);
+            ctx.restore();
           }
-          if (signRole) {
-            ctx.fillStyle = pal.sub;
-            ctx.font = '600 17px "Plus Jakarta Sans", system-ui, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'top';
-            ctx.fillText(signRole, W - 300, sigY);
+
+          if (signName || signRole) {
+            ctx.strokeStyle = pal.sub;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(W - 460, sigLineY);
+            ctx.lineTo(W - 140, sigLineY);
+            ctx.stroke();
+
+            let sigY = sigLineY + 10;
+            if (signName) {
+              ctx.fillStyle = pal.main;
+              ctx.font = '700 21px "Plus Jakarta Sans", system-ui, sans-serif';
+              sigY = drawWrappedCenteredText(ctx, signName, sigCx, sigY, 340, 26, 2) + 4;
+            }
+            if (signRole) {
+              ctx.fillStyle = pal.sub;
+              ctx.font = '600 17px "Plus Jakarta Sans", system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(signRole, sigCx, sigY);
+            }
           }
         }
 
@@ -21806,10 +22633,19 @@
         ctx.fillStyle = heroGrad;
         ctx.fillRect(0, 0, W, heroH);
 
-        const [bgImg, logoImg] = await Promise.all([
-          loadImageSafe(getEffectiveEventBgArt(ev)),
-          loadImageSafe(ev.eventLogo || '')
-        ]);
+        const standeeSponsors = sanitizeClientSponsors(ev.sponsors);
+        const hasStandeeSponsors = standeeSponsors.length > 0;
+        const standeeAssets = await Promise.all(
+          [
+            loadImageSafe(getEffectiveEventBgArt(ev)),
+            loadImageSafe(ev.eventLogo || '')
+          ].concat(
+            standeeSponsors.map(function (sp) { return sp.logo ? loadImageSafe(sp.logo) : Promise.resolve(null); })
+          )
+        );
+        const bgImg = standeeAssets[0];
+        const logoImg = standeeAssets[1];
+        const standeeSponsorImgs = standeeAssets.slice(2);
         if (bgImg) {
           ctx.save();
           ctx.beginPath();
@@ -21878,18 +22714,18 @@
         ctx.font = '900 44px "Plus Jakarta Sans", system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText('SCAN QR CODE TO REGISTER', W / 2, heroH + 48);
+        ctx.fillText('SCAN QR CODE TO REGISTER', W / 2, heroH + (hasStandeeSponsors ? 34 : 48));
 
         ctx.fillStyle = '#57534E';
         ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
-        ctx.fillText('Point your phone camera here to register & get your instant digital QR pass', W / 2, heroH + 106);
+        ctx.fillText('Point your phone camera here to register & get your instant digital QR pass', W / 2, heroH + (hasStandeeSponsors ? 88 : 106));
 
         // Giant QR Frame with Gold Corner Brackets
-        const qrSize = 560;
-        const qrPad = 36;
+        const qrSize = hasStandeeSponsors ? 456 : 560;
+        const qrPad = hasStandeeSponsors ? 30 : 36;
         const boxW = qrSize + qrPad * 2;
         const boxX = (W - boxW) / 2;
-        const boxY = heroH + 168;
+        const boxY = heroH + (hasStandeeSponsors ? 138 : 168);
 
         drawRoundRectPath(ctx, boxX, boxY, boxW, boxW, 38);
         ctx.fillStyle = '#ffffff';
@@ -21919,7 +22755,8 @@
         drawQrMatrixOnCtx(ctx, inviteUrl, boxX + qrPad, boxY + qrPad, qrSize, '#0f172a', '#ffffff');
 
         // 3-Step Visual Instructions Strip
-        const stepY = boxY + boxW + 58;
+        const stepY = boxY + boxW + (hasStandeeSponsors ? 32 : 58);
+        const stepH = hasStandeeSponsors ? 140 : 180;
         const steps = [
           { num: '1', title: 'Scan QR Code', desc: 'Open phone camera or scanner' },
           { num: '2', title: 'Quick Form', desc: 'Enter details in 30 seconds' },
@@ -21928,7 +22765,7 @@
         const colW = (W - 180 - 48) / 3;
         steps.forEach(function (s, idx) {
           const sx = 90 + idx * (colW + 24);
-          drawRoundRectPath(ctx, sx, stepY, colW, 180, 24);
+          drawRoundRectPath(ctx, sx, stepY, colW, stepH, 22);
           ctx.fillStyle = theme.soft || '#FEF3F1';
           ctx.fill();
           ctx.strokeStyle = theme.border || '#F4A39A';
@@ -21936,24 +22773,76 @@
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.arc(sx + colW / 2, stepY + 46, 26, 0, Math.PI * 2);
+          ctx.arc(sx + colW / 2, stepY + (hasStandeeSponsors ? 34 : 46), hasStandeeSponsors ? 21 : 26, 0, Math.PI * 2);
           ctx.fillStyle = theme.accent || '#B52016';
           ctx.fill();
           ctx.fillStyle = '#ffffff';
-          ctx.font = '800 26px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.font = '800 ' + (hasStandeeSponsors ? 22 : 26) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(s.num, sx + colW / 2, stepY + 47);
+          ctx.fillText(s.num, sx + colW / 2, stepY + (hasStandeeSponsors ? 35 : 47));
 
           ctx.fillStyle = '#181414';
-          ctx.font = '800 25px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.font = '800 ' + (hasStandeeSponsors ? 22 : 25) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
           ctx.textBaseline = 'top';
-          ctx.fillText(s.title, sx + colW / 2, stepY + 86);
+          ctx.fillText(s.title, sx + colW / 2, stepY + (hasStandeeSponsors ? 64 : 86));
 
           ctx.fillStyle = '#57534E';
-          ctx.font = '500 20px "Plus Jakarta Sans", system-ui, sans-serif';
-          ctx.fillText(s.desc, sx + colW / 2, stepY + 122);
+          ctx.font = '500 ' + (hasStandeeSponsors ? 18 : 20) + 'px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.fillText(s.desc, sx + colW / 2, stepY + (hasStandeeSponsors ? 96 : 122));
         });
+
+        // Optional Borderless Sponsors & Partners Strip (Logo Above Name)
+        if (hasStandeeSponsors) {
+          const spTop = stepY + stepH + 26;
+          ctx.fillStyle = theme.start || '#7F120C';
+          ctx.font = '800 15px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(standeeSponsors.length === 1 ? 'EVENT SPONSOR / PARTNER' : 'OFFICIAL SPONSORS & PARTNERS', W / 2, spTop);
+
+          const isTwoSp = standeeSponsors.length > 4;
+          const spRows = isTwoSp
+            ? [standeeSponsors.slice(0, Math.ceil(standeeSponsors.length / 2)), standeeSponsors.slice(Math.ceil(standeeSponsors.length / 2))]
+            : [standeeSponsors];
+          const areaW = W - 160;
+          const areaX = 80;
+          let sIdx = 0;
+          spRows.forEach(function (rowItems, rIdx) {
+            const rowY = spTop + 28 + rIdx * 102;
+            const cW = areaW / rowItems.length;
+            rowItems.forEach(function (sp, cIdx) {
+              const sImg = standeeSponsorImgs[sIdx++];
+              const cx = areaX + cW * cIdx + cW / 2;
+              const lSz = sImg ? (isTwoSp ? 44 : 58) : 0;
+              let ty = rowY;
+              if (sImg) {
+                drawContainImage(ctx, sImg, cx - lSz / 2, ty, lSz, lSz);
+                ty += lSz + 6;
+              } else {
+                ty += 16;
+              }
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              if (sp.role) {
+                ctx.fillStyle = '#B45309';
+                ctx.font = '800 11px "Plus Jakarta Sans", system-ui, sans-serif';
+                ctx.fillText(sp.role.toUpperCase().slice(0, 26), cx, ty);
+                ty += 15;
+              }
+              if (sp.name) {
+                ctx.fillStyle = '#181414';
+                ctx.font = '700 ' + (isTwoSp ? 17 : 20) + 'px Georgia, serif';
+                let nm = sp.name;
+                if (ctx.measureText(nm).width > cW - 18) {
+                  while (nm.length > 4 && ctx.measureText(nm + '…').width > cW - 18) nm = nm.slice(0, -1);
+                  nm += '…';
+                }
+                ctx.fillText(nm, cx, ty);
+              }
+            });
+          });
+        }
 
         // Bottom Community Dedication Footer
         const footTop = H - 150;
@@ -22362,10 +23251,168 @@
        * ============================================================ */
       let studioDraftCertBg = '';
       let studioDraftUseCustomBg = false;
+      let studioDraftCertSignImg = '';
       let studioDraftDirty = false;
       let studioLoadedEventId = '';
       let studioPreviewTimer = null;
       let studioRenderSeq = 0;
+
+      function setCertSignImgStatus(msg, tone) {
+        const el = document.getElementById('certSignImgStatus');
+        if (!el) return;
+        el.textContent = msg;
+        if (tone === 'error') {
+          el.style.color = '#b91c1c'; el.style.fontWeight = '700';
+        } else if (tone === 'success') {
+          el.style.color = '#15803d'; el.style.fontWeight = '700';
+        } else if (tone === 'info') {
+          el.style.color = 'var(--primary)'; el.style.fontWeight = '600';
+        } else {
+          el.style.color = 'var(--text-muted)'; el.style.fontWeight = '500';
+        }
+      }
+
+      function syncCertSignImgUi(dataUrl) {
+        const clean = String(dataUrl || '').trim();
+        const wrap = document.getElementById('certSignThumbWrap');
+        const img = document.getElementById('certSignThumbImg');
+        const rmBtn = document.getElementById('removeCertSignBtn');
+        if (wrap && img) {
+          if (clean) {
+            img.src = clean;
+            wrap.style.display = 'flex';
+          } else {
+            img.removeAttribute('src');
+            wrap.style.display = 'none';
+          }
+        }
+        if (rmBtn) rmBtn.style.display = (!isEventFrozen && clean) ? 'inline-flex' : 'none';
+      }
+
+      function compressSignatureImgToDataUrl(file, onOk, onErr) {
+        if (!file) { onErr('Please choose a signature image file.'); return; }
+        const mime = String(file.type || '').trim().toLowerCase();
+        const fname = String(file.name || '').trim().toLowerCase();
+        if (mime && mime.indexOf('image/') !== 0 && mime !== 'application/octet-stream') {
+          onErr('Please upload a PNG, JPG, or WebP signature image.');
+          return;
+        }
+        if (!mime && /\.(pdf|docx?|pptx?|xlsx?|txt|zip|mp4|mov)$/i.test(fname)) {
+          onErr('Please select an image file (PNG, JPG, or WebP).');
+          return;
+        }
+        if (file.size > 25 * 1024 * 1024) {
+          onErr('Signature image is larger than 25 MB. Please choose a smaller file.');
+          return;
+        }
+
+        function processSig(img) {
+          const ow = img.naturalWidth || img.width || 0;
+          const oh = img.naturalHeight || img.height || 0;
+          if (ow < 24 || oh < 12) { onErr('Signature image is too small.'); return; }
+
+          const MAX_LEN = 25000;
+          const dims = [
+            { w: 460, h: 150 },
+            { w: 380, h: 124 },
+            { w: 320, h: 104 },
+            { w: 260, h: 86 }
+          ];
+          const c = document.createElement('canvas');
+          const cctx = c.getContext('2d');
+          let best = '';
+          let bestLen = Infinity;
+          try {
+            for (let i = 0; i < dims.length; i++) {
+              const scale = Math.min(dims[i].w / ow, dims[i].h / oh, 1);
+              const dw = Math.max(24, Math.round(ow * scale));
+              const dh = Math.max(12, Math.round(oh * scale));
+              c.width = dw;
+              c.height = dh;
+              cctx.clearRect(0, 0, dw, dh);
+              cctx.imageSmoothingEnabled = true;
+              try { cctx.imageSmoothingQuality = 'high'; } catch (_) {}
+              cctx.drawImage(img, 0, 0, dw, dh);
+
+              // Auto-remove white-paper background if corners are opaque light paper
+              try {
+                const imgData = cctx.getImageData(0, 0, dw, dh);
+                const d = imgData.data;
+                const sampleCorners = [0, (dw - 1) * 4, (dh - 1) * dw * 4, ((dh - 1) * dw + (dw - 1)) * 4];
+                let lightOpaqueCorners = 0;
+                for (let k = 0; k < sampleCorners.length; k++) {
+                  const p = sampleCorners[k];
+                  if (d[p + 3] > 235 && d[p] > 195 && d[p + 1] > 195 && d[p + 2] > 195) lightOpaqueCorners++;
+                }
+                if (lightOpaqueCorners >= 3) {
+                  for (let p = 0; p < d.length; p += 4) {
+                    const lum = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
+                    if (lum > 224) {
+                      d[p + 3] = 0;
+                    } else if (lum > 186) {
+                      d[p + 3] = Math.round(((224 - lum) / 38) * d[p + 3]);
+                    }
+                  }
+                  cctx.putImageData(imgData, 0, 0);
+                }
+              } catch (_) {}
+
+              // Prefer crisp WebP with alpha, then PNG with alpha
+              const webpQs = [0.85, 0.72, 0.58];
+              for (let q = 0; q < webpQs.length; q++) {
+                let wOut = '';
+                try { wOut = c.toDataURL('image/webp', webpQs[q]); } catch (_) { wOut = ''; }
+                if (wOut && wOut.indexOf('data:image/webp;base64,') === 0) {
+                  if (wOut.length < bestLen) { best = wOut; bestLen = wOut.length; }
+                  if (wOut.length <= MAX_LEN) { best = wOut; break; }
+                }
+              }
+              if (best && best.length <= MAX_LEN) break;
+
+              let pOut = '';
+              try { pOut = c.toDataURL('image/png'); } catch (_) { pOut = ''; }
+              if (pOut && pOut.indexOf('data:image/png;base64,') === 0) {
+                if (pOut.length < bestLen) { best = pOut; bestLen = pOut.length; }
+                if (pOut.length <= MAX_LEN) { best = pOut; break; }
+              }
+            }
+          } catch (_) {
+            c.width = 0; c.height = 0;
+            onErr('Could not process signature image. Please try a standard PNG or JPG.');
+            return;
+          }
+          c.width = 0; c.height = 0;
+          if (!best || best.length > 27500) {
+            onErr('Signature image could not be compressed small enough. Please crop closely around the signature.');
+            return;
+          }
+          const kb = Math.max(1, Math.round((best.length * 0.75) / 1024));
+          onOk({ dataUrl: best, kb: kb });
+        }
+
+        function readFallback() {
+          const r = new FileReader();
+          r.onerror = function () { onErr('Could not read signature image file.'); };
+          r.onload = function (ev) {
+            const im = new Image();
+            im.onerror = function () { onErr('Could not decode signature image.'); };
+            im.onload = function () { processSig(im); };
+            im.src = ev.target.result;
+          };
+          r.readAsDataURL(file);
+        }
+
+        if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          let u = '';
+          try { u = URL.createObjectURL(file); } catch (_) { readFallback(); return; }
+          const im = new Image();
+          im.onerror = function () { try { URL.revokeObjectURL(u); } catch (_) {} readFallback(); };
+          im.onload = function () { try { URL.revokeObjectURL(u); } catch (_) {} processSig(im); };
+          im.src = u;
+        } else {
+          readFallback();
+        }
+      }
       const STUDIO_SAMPLE_GUESTS = [
         { name: 'Aarav Rajesh Kulkarni', ackNo: 'ACK-2026-0048-XY9Z', serialNo: 48, checkInTime: '10:18 AM' },
         { name: 'Priya Mahesh Deshmukh', ackNo: 'ACK-2026-0052-AB3K', serialNo: 52, checkInTime: '10:24 AM' },
@@ -22572,7 +23619,8 @@
           highlightEvent: chk('certHighlightEventChk', true),
           showLogo: chk('certShowLogoChk', true),
           showSeal: chk('certShowSealChk', true),
-          showCreds: chk('certShowCredsChk', true)
+          showCreds: chk('certShowCredsChk', true),
+          showSponsors: chk('certShowSponsorsChk', true)
         });
       }
 
@@ -22598,6 +23646,12 @@
         syncCertBgThumb(studioDraftUseCustomBg ? studioDraftCertBg : '');
       }
 
+      function getEffectiveStudioSponsors() {
+        return sponsorsBuilderDirty
+          ? sanitizeClientSponsors(pendingEventSponsors)
+          : sanitizeClientSponsors(currentEventSettings.sponsors);
+      }
+
       async function renderOrgCertLivePreviewNow() {
         const canvas = document.getElementById('orgCertPreviewCanvas');
         if (!canvas) return;
@@ -22613,7 +23667,9 @@
           eventName: currentEventSettings.eventName || 'Event Title',
           settings: Object.assign({}, currentEventSettings, {
             certBg: studioDraftUseCustomBg ? studioDraftCertBg : '',
-            certConfig: cfg
+            certConfig: cfg,
+            certSignImg: studioDraftCertSignImg || '',
+            sponsors: getEffectiveStudioSponsors()
           }),
           fields: [{ id: 'full_name', label: 'Full Name', type: 'text' }],
           values: { full_name: previewGuestName },
@@ -22646,6 +23702,7 @@
           studioPreviewTimer = setTimeout(renderOrgCertLivePreviewNow, 55);
         }
       }
+      window.__refreshCertPreviewLive = function () { scheduleOrgCertLivePreview(false); };
 
       function populateCertDesignerFromSettings(forceReset) {
         const curEvId = String(activeEventId || '');
@@ -22657,6 +23714,7 @@
         const cfg = sanitizeClientCertConfig(currentEventSettings.certConfig);
         studioDraftCertBg = String(currentEventSettings.certBg || '').trim();
         studioDraftUseCustomBg = Boolean(studioDraftCertBg);
+        studioDraftCertSignImg = String(currentEventSettings.certSignImg || '').trim();
 
         const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
         const setChk = function (id, v) { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
@@ -22675,12 +23733,20 @@
         setChk('certShowLogoChk', cfg.showLogo);
         setChk('certShowSealChk', cfg.showSeal);
         setChk('certShowCredsChk', cfg.showCreds);
+        setChk('certShowSponsorsChk', cfg.showSponsors);
 
         setCertBgStatus(
           studioDraftCertBg
             ? '✓ Custom certificate background saved. Click "Upload Certificate Background" anytime to replace it.'
             : 'Upload any JPG, PNG, or WebP background (recommended 1600 × 1130 px A4 Landscape, up to 25 MB — auto-optimized).',
           studioDraftCertBg ? 'success' : ''
+        );
+        syncCertSignImgUi(studioDraftCertSignImg);
+        setCertSignImgStatus(
+          studioDraftCertSignImg
+            ? '✓ Authorized signatory signature image saved. Click "Upload Signature Image" anytime to replace it.'
+            : 'Upload a signature PNG or photo on white paper (background is cleaned automatically so only the signature prints above the signatory line).',
+          studioDraftCertSignImg ? 'success' : ''
         );
         syncCertBgModeButtons();
         markCertStudioDraft(true);
@@ -22761,11 +23827,60 @@
         });
       }
 
+      // Authorized Signatory Signature Image Upload & Remove
+      const uploadCertSignBtn = document.getElementById('uploadCertSignBtn');
+      const certSignFileInput = document.getElementById('certSignFileInput');
+      const removeCertSignBtn = document.getElementById('removeCertSignBtn');
+      if (uploadCertSignBtn && certSignFileInput) {
+        uploadCertSignBtn.addEventListener('click', function () {
+          if (isEventFrozen || uploadCertSignBtn.disabled) return;
+          try { certSignFileInput.value = ''; } catch (_) {}
+          certSignFileInput.click();
+        });
+      }
+      if (certSignFileInput) {
+        certSignFileInput.addEventListener('change', function (e) {
+          if (isEventFrozen) return;
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          setCertSignImgStatus('Cleaning & optimizing signature image…', 'info');
+          compressSignatureImgToDataUrl(
+            file,
+            function (info) {
+              try { certSignFileInput.value = ''; } catch (_) {}
+              studioLoadedEventId = String(activeEventId || '');
+              studioDraftCertSignImg = info.dataUrl;
+              syncCertSignImgUi(studioDraftCertSignImg);
+              setCertSignImgStatus('✓ Signature ready (' + info.kb + ' KB). Preview live on the right, then click "Confirm & Save Certificate Design".', 'success');
+              markCertStudioDraft(false);
+              scheduleOrgCertLivePreview(true);
+              showToast('Authorized signatory signature added (' + info.kb + ' KB)!', 'info');
+            },
+            function (errMsg) {
+              try { certSignFileInput.value = ''; } catch (_) {}
+              setCertSignImgStatus('⚠ ' + errMsg, 'error');
+              showToast(errMsg, 'error');
+            }
+          );
+        });
+      }
+      if (removeCertSignBtn) {
+        removeCertSignBtn.addEventListener('click', function () {
+          if (isEventFrozen) return;
+          studioLoadedEventId = String(activeEventId || '');
+          studioDraftCertSignImg = '';
+          syncCertSignImgUi('');
+          setCertSignImgStatus('Signature image removed. Click "Confirm & Save Certificate Design" to apply.', '');
+          markCertStudioDraft(false);
+          scheduleOrgCertLivePreview(true);
+        });
+      }
+
       // Live Preview on any typing, select, slider, or checkbox change
       [
         'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput',
         'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider',
-        'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk'
+        'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certShowSponsorsChk'
       ].forEach(function (id) {
         const el = document.getElementById(id);
         if (!el) return;
@@ -22847,7 +23962,9 @@
             eventName: currentEventSettings.eventName || 'Event',
             settings: Object.assign({}, currentEventSettings, {
               certBg: studioDraftUseCustomBg ? studioDraftCertBg : '',
-              certConfig: cfg
+              certConfig: cfg,
+              certSignImg: studioDraftCertSignImg || '',
+              sponsors: getEffectiveStudioSponsors()
             }),
             fields: [{ id: 'full_name', label: 'Full Name', type: 'text' }],
             values: { full_name: previewName },
@@ -22877,6 +23994,8 @@
           }
           const nextCertBg = studioDraftUseCustomBg ? studioDraftCertBg : '';
           const nextCertCfg = readCertDesignerConfigFromUi();
+          const nextCertSignImg = studioDraftCertSignImg || '';
+          const nextSponsors = getEffectiveStudioSponsors();
 
           const payload = {
             eventName: currentEventSettings.eventName || (document.getElementById('editEventName') ? document.getElementById('editEventName').value.trim() : ''),
@@ -22894,11 +24013,13 @@
             eventPassAnim: currentEventSettings.eventPassAnim || 'classic',
             enableCertificate: true,
             certBg: nextCertBg,
-            certConfig: nextCertCfg
+            certConfig: nextCertCfg,
+            certSignImg: nextCertSignImg,
+            sponsors: nextSponsors
           };
 
           if (typeof saveLocalCertDesignFallback === 'function' && activeEventId) {
-            saveLocalCertDesignFallback(activeEventId, nextCertBg, nextCertCfg);
+            saveLocalCertDesignFallback(activeEventId, nextCertBg, nextCertCfg, nextCertSignImg, nextSponsors);
           }
 
           setBtnLoading(certStudioSaveBtn, true);
@@ -22913,9 +24034,16 @@
                   : nextCertBg,
                 certConfig: (res && res.settings && res.settings.certConfig)
                   ? res.settings.certConfig
-                  : nextCertCfg
+                  : nextCertCfg,
+                certSignImg: (res && res.settings && Object.prototype.hasOwnProperty.call(res.settings, 'certSignImg'))
+                  ? res.settings.certSignImg
+                  : nextCertSignImg,
+                sponsors: (res && res.settings && Array.isArray(res.settings.sponsors))
+                  ? sanitizeClientSponsors(res.settings.sponsors)
+                  : nextSponsors
               });
               studioDraftDirty = false;
+              sponsorsBuilderDirty = false;
               studioLoadedEventId = String(activeEventId || '');
               applyEventHeaderSettings(saved);
               markCertStudioDraft(true);
@@ -22954,6 +24082,12 @@
           studioDraftCertBg = dataUrl || '';
           studioDraftUseCustomBg = Boolean(dataUrl);
           syncCertBgModeButtons();
+          markCertStudioDraft(false);
+          return renderOrgCertLivePreviewNow();
+        },
+        setDraftCertSignImgForQa: function (dataUrl) {
+          studioDraftCertSignImg = dataUrl || '';
+          syncCertSignImgUi(studioDraftCertSignImg);
           markCertStudioDraft(false);
           return renderOrgCertLivePreviewNow();
         }
