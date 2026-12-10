@@ -10275,6 +10275,13 @@
                 </tbody>
               </table>
             </div>
+            <div id="attendeePaginationBar" style="display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <span id="attendeePageSummary" style="font-size:12.5px; color:var(--text-muted); font-weight:600;"></span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="attendeeLoadMoreBtn" class="btn btn-secondary btn-sm">Load Next 100 More</button>
+                <button type="button" id="attendeeShowAllBtn" class="btn btn-neutral btn-sm">Show All</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -12753,11 +12760,30 @@
     getUserWorkspace: true,
     getUserEventDashboard: true,
     getOrganizerDashboard: true,
-    getPortalAdminData: true
+    getPortalAdminData: true,
+    lookupParticipantPass: true
   };
   const IN_FLIGHT_READ_RPCS = {};
   const MEM_READ_CACHE = {};
   const MEM_READ_TTL_MS = 60000;
+  const MEM_READ_MAX_ENTRIES = 40;
+
+  function putMemReadCache(key, data) {
+    const keys = Object.keys(MEM_READ_CACHE);
+    if (keys.length >= MEM_READ_MAX_ENTRIES) {
+      let oldestKey = keys[0];
+      let oldestTs = MEM_READ_CACHE[oldestKey] ? MEM_READ_CACHE[oldestKey].ts : Infinity;
+      for (let i = 1; i < keys.length; i++) {
+        const ts = MEM_READ_CACHE[keys[i]] ? MEM_READ_CACHE[keys[i]].ts : 0;
+        if (ts < oldestTs) {
+          oldestTs = ts;
+          oldestKey = keys[i];
+        }
+      }
+      delete MEM_READ_CACHE[oldestKey];
+    }
+    MEM_READ_CACHE[key] = { ts: Date.now(), data: data };
+  }
 
   function clearMemReadCache() {
     Object.keys(MEM_READ_CACHE).forEach(function (k) { delete MEM_READ_CACHE[k]; });
@@ -12802,9 +12828,11 @@
       }
     }
 
+    const reqTimeoutMs = isReadOnly ? 30000 : 45000;
+
     function executeOnce(attempt) {
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 25000) : null;
+      const timeoutId = controller ? setTimeout(function () { controller.abort(); }, reqTimeoutMs) : null;
       const opts = {
         method: 'POST',
         mode: 'cors',
@@ -12838,7 +12866,7 @@
           if (parsed && parsed.ok) {
             const res = parsed.result;
             if (isReadOnly && dedupeKey) {
-              MEM_READ_CACHE[dedupeKey] = { ts: Date.now(), data: res };
+              putMemReadCache(dedupeKey, res);
             }
             return res;
           }
@@ -12855,7 +12883,7 @@
           const canRetry = isReadOnly && attempt === 0 && !(err && err.isAppError) &&
             (!(err && err.httpStatus) || err.httpStatus >= 500 || err.httpStatus === 429);
           if (canRetry) {
-            return new Promise(function (res) { setTimeout(res, 350); }).then(function () {
+            return new Promise(function (res) { setTimeout(res, 400); }).then(function () {
               return executeOnce(1);
             });
           }
@@ -14986,13 +15014,20 @@
     }
 
     const SWR_PREFIX = 'pds_swr_v1_';
+    const MEM_SWR_CACHE = {};
     function swrGet(key, maxAgeMs) {
+      const ttl = maxAgeMs || 60000;
+      const mem = MEM_SWR_CACHE[key];
+      if (mem && mem.ts && (Date.now() - mem.ts) <= ttl) {
+        return mem.data || null;
+      }
       try {
         if (typeof sessionStorage === 'undefined') return null;
         const raw = sessionStorage.getItem(SWR_PREFIX + key);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.ts || (Date.now() - parsed.ts) > (maxAgeMs || 60000)) return null;
+        if (!parsed || !parsed.ts || (Date.now() - parsed.ts) > ttl) return null;
+        MEM_SWR_CACHE[key] = parsed;
         return parsed.data || null;
       } catch (_) {
         return null;
@@ -15000,8 +15035,21 @@
     }
 
     function swrSet(key, data) {
-      if (typeof sessionStorage === 'undefined' || !data) return;
-      const payload = JSON.stringify({ ts: Date.now(), data: data });
+      if (!data) return;
+      const nowTs = Date.now();
+      const memKeys = Object.keys(MEM_SWR_CACHE);
+      if (memKeys.length >= 25) delete MEM_SWR_CACHE[memKeys[0]];
+      MEM_SWR_CACHE[key] = { ts: nowTs, data: data };
+
+      // Skip synchronous sessionStorage serialization for large 500+ attendee dashboards (avoids main-thread stall & QuotaExceededError)
+      if (typeof sessionStorage === 'undefined' || (Array.isArray(data.attendees) && data.attendees.length > 500)) {
+        return;
+      }
+      let payload = '';
+      try {
+        payload = JSON.stringify({ ts: nowTs, data: data });
+      } catch (_) { return; }
+      if (payload.length > 900000) return;
       try {
         sessionStorage.setItem(SWR_PREFIX + key, payload);
       } catch (_) {
@@ -15019,6 +15067,7 @@
     }
 
     function swrClearAll() {
+      Object.keys(MEM_SWR_CACHE).forEach(function (k) { delete MEM_SWR_CACHE[k]; });
       try {
         if (typeof sessionStorage !== 'undefined') {
           for (let i = sessionStorage.length - 1; i >= 0; i--) {
@@ -16525,6 +16574,7 @@
     function openUserEventDashboard(eventId, onDone, targetView, triggerBtn) {
       if (pendingOpenEventId === eventId && triggerBtn && triggerBtn.disabled) return;
       pendingOpenEventId = eventId;
+      const reqSeq = (window.__pdsDashReqSeq = (window.__pdsDashReqSeq || 0) + 1);
       const origLabel = triggerBtn ? triggerBtn.textContent : '';
       if (triggerBtn) {
         triggerBtn.disabled = true;
@@ -16550,6 +16600,7 @@
 
       google.script.run
         .withSuccessHandler(function (data) {
+          if (reqSeq !== window.__pdsDashReqSeq) return;
           pendingOpenEventId = '';
           if (triggerBtn) {
             triggerBtn.disabled = false;
@@ -16570,6 +16621,7 @@
           if (onDone) onDone(null);
         })
         .withFailureHandler(function (err) {
+          if (reqSeq !== window.__pdsDashReqSeq) return;
           pendingOpenEventId = '';
           if (triggerBtn) {
             triggerBtn.disabled = false;
@@ -18056,6 +18108,7 @@
       const openPartBtn = document.getElementById('openPartFormFromDashBtn');
       if (openPartBtn) openPartBtn.style.display = isEventFrozen ? 'none' : 'inline-flex';
 
+      if (typeof indexAttendeeSearchStrings === 'function') indexAttendeeSearchStrings();
       renderAttendeeTable();
       syncCheckInDeskView(s);
       if (typeof window.__renderOrgVisualAnalytics === 'function') window.__renderOrgVisualAnalytics();
@@ -18368,10 +18421,49 @@
       });
     });
 
+    const ATTENDEE_PAGE_SIZE = 100;
+    let attendeeRenderLimit = ATTENDEE_PAGE_SIZE;
+    let lastAttendeeFilterSig = '';
+
+    function indexAttendeeSearchStrings() {
+      const fields = Array.isArray(currentFormFields) ? currentFormFields : [];
+      for (let idx = 0; idx < allAttendees.length; idx++) {
+        const a = allAttendees[idx];
+        const srVal = String(a.serialNumber || (allAttendees.length - idx));
+        const parts = [srVal, '#' + srVal, String(a.ackNo || '')];
+        const vals = a.values || {};
+        for (let j = 0; j < fields.length; j++) {
+          const v = vals[fields[j].id];
+          if (v != null && v !== '') parts.push(String(v));
+        }
+        a._searchIdx = parts.join(' ').toLowerCase();
+      }
+    }
+
+    const attendeeLoadMoreBtn = document.getElementById('attendeeLoadMoreBtn');
+    const attendeeShowAllBtn = document.getElementById('attendeeShowAllBtn');
+    if (attendeeLoadMoreBtn) {
+      attendeeLoadMoreBtn.addEventListener('click', function () {
+        attendeeRenderLimit += ATTENDEE_PAGE_SIZE;
+        renderAttendeeTable();
+      });
+    }
+    if (attendeeShowAllBtn) {
+      attendeeShowAllBtn.addEventListener('click', function () {
+        attendeeRenderLimit = Math.max(allAttendees.length, ATTENDEE_PAGE_SIZE);
+        renderAttendeeTable();
+      });
+    }
+
     function renderAttendeeTable() {
       syncAttendeeFilterPills();
       const q = searchAttendees.value.trim().toLowerCase();
       const st = filterStatus.value;
+      const filterSig = st + '||' + q;
+      if (filterSig !== lastAttendeeFilterSig) {
+        attendeeRenderLimit = ATTENDEE_PAGE_SIZE;
+        lastAttendeeFilterSig = filterSig;
+      }
 
       // Dynamic columns header (with Sr. No. first)
       attendeeTableHead.innerHTML =
@@ -18388,6 +18480,9 @@
       const filtered = allAttendees.filter(function (a, idx) {
         if (st !== 'all' && a.status !== st) return false;
         if (!q) return true;
+        if (typeof a._searchIdx === 'string') {
+          return a._searchIdx.indexOf(q) !== -1;
+        }
         const srVal = String(a.serialNumber || (allAttendees.length - idx));
         if (srVal === q || ('#' + srVal) === q) return true;
         if (String(a.ackNo || '').toLowerCase().indexOf(q) !== -1) return true;
@@ -18408,14 +18503,22 @@
         expBtn.disabled = filtered.length === 0;
       }
 
+      const pageBar = document.getElementById('attendeePaginationBar');
+      const pageSummary = document.getElementById('attendeePageSummary');
+
       if (!filtered.length) {
         attendeeTableBody.innerHTML = '<tr><td colspan="' + colSpan + '" style="text-align:center;color:var(--text-muted);padding:24px;">No matching participants found.</td></tr>';
+        if (pageBar) pageBar.style.display = 'none';
         return;
       }
 
+      const visibleCount = Math.min(filtered.length, attendeeRenderLimit);
+      const visibleSlice = filtered.length > visibleCount ? filtered.slice(0, visibleCount) : filtered;
       const certEnabled = currentEventSettings.enableCertificate !== false;
+      const canEditRow = !isEventFrozen && activeDashboardMode === 'user';
+      const smSt = 'padding:5px 9px;font-size:11.5px;min-height:28px;';
 
-      attendeeTableBody.innerHTML = filtered.map(function (a, idx) {
+      attendeeTableBody.innerHTML = visibleSlice.map(function (a, idx) {
         const checked = a.status === 'Checked In';
         const vals = a.values || {};
         const srDisplay = a.serialNumber != null && a.serialNumber !== '' ? a.serialNumber : (filtered.length - idx);
@@ -18428,8 +18531,6 @@
         }).join('');
 
         const safeAck = escapeHtml(a.ackNo);
-        const canEditRow = !isEventFrozen && activeDashboardMode === 'user';
-        const smSt = 'padding:5px 9px;font-size:11.5px;min-height:28px;';
         const waBtnHtml = '<button type="button" class="btn btn-whatsapp btn-sm" style="' + smSt + '" data-wa-participant="' + safeAck + '" title="Send WhatsApp Reminder / Pass Link">WhatsApp</button>';
         const passBtnHtml = '<button type="button" class="btn btn-secondary btn-sm" style="' + smSt + '" data-pass-png="' + safeAck + '" title="Download Participant QR Pass PNG">Pass PNG</button>';
         const certBtnHtml = (checked && certEnabled)
@@ -18462,6 +18563,26 @@
           '</tr>'
         );
       }).join('');
+
+      if (pageBar) {
+        const remaining = filtered.length - visibleCount;
+        if (remaining > 0 || filtered.length > ATTENDEE_PAGE_SIZE) {
+          pageBar.style.display = 'flex';
+          if (pageSummary) {
+            pageSummary.textContent = 'Showing 1–' + visibleCount + ' of ' + filtered.length + ' matching participants';
+          }
+          if (attendeeLoadMoreBtn) {
+            attendeeLoadMoreBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
+            attendeeLoadMoreBtn.textContent = 'Load Next ' + Math.min(ATTENDEE_PAGE_SIZE, remaining) + ' More';
+          }
+          if (attendeeShowAllBtn) {
+            attendeeShowAllBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
+            attendeeShowAllBtn.textContent = 'Show All (' + filtered.length + ')';
+          }
+        } else {
+          pageBar.style.display = 'none';
+        }
+      }
     }
 
     function reloadActiveDashboard(onDone) {
@@ -19188,6 +19309,9 @@
       return allAttendees.filter(function (a, idx) {
         if (st !== 'all' && a.status !== st) return false;
         if (!q) return true;
+        if (typeof a._searchIdx === 'string') {
+          return a._searchIdx.indexOf(q) !== -1;
+        }
         const srVal = String(a.serialNumber || (allAttendees.length - idx));
         if (srVal === q || ('#' + srVal) === q) return true;
         if (String(a.ackNo || '').toLowerCase().indexOf(q) !== -1) return true;
