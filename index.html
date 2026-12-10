@@ -9001,14 +9001,14 @@
                           <span id="cePassBgTag" class="pass-bg-preview-tag" style="display: none;">Custom BG</span>
                           <span id="cePassBgEmpty" class="pass-bg-empty-txt">No Photo Yet</span>
                         </div>
-                        <div style="flex: 1; min-width: 150px;">
+                        <div style="flex: 1; min-width: 150px; position: relative;">
                           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <label id="cePassBgLabel" for="cePassBgInput" class="btn btn-secondary btn-sm" style="cursor: pointer;">Upload Background Photo</label>
-                            <input type="file" id="cePassBgInput" accept="image/jpeg,image/png,image/webp" style="display: none;" />
+                            <button type="button" id="cePassBgLabel" class="btn btn-primary btn-sm" style="cursor: pointer;">&#128228; Upload Background Photo</button>
+                            <input type="file" id="cePassBgInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;" />
                             <button type="button" id="ceRemovePassBgBtn" class="btn btn-neutral btn-sm" style="display: none;">Remove Photo</button>
                           </div>
                           <div id="cePassBgStatus" style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
-                            Upload a background photo for Option 2, or switch back to Option 1 to use a built-in Theme.
+                            Upload any JPG, PNG, or WebP background photo (up to 25 MB &mdash; auto-optimized), or switch back to Option 1 to use a built-in Theme.
                           </div>
                         </div>
                       </div>
@@ -9016,8 +9016,8 @@
                         <div class="photo-spec-head">&#9432; Photo Requirements</div>
                         <ul class="photo-spec-list">
                           <li><span class="photo-spec-key">Format:</span><span>JPG, PNG, or WebP</span></li>
-                          <li><span class="photo-spec-key">Max Size:</span><span>Up to 5 MB (auto-optimized)</span></li>
-                          <li><span class="photo-spec-key">Dimensions:</span><span>1200 &times; 720 px (5:3 / 16:9 landscape; min 640 &times; 360 px)</span></li>
+                          <li><span class="photo-spec-key">Max Size:</span><span>Up to 25 MB (auto-optimized)</span></li>
+                          <li><span class="photo-spec-key">Dimensions:</span><span>1200 &times; 720 px (5:3 / 16:9 landscape; min 200 &times; 140 px)</span></li>
                         </ul>
                       </div>
                     </div>
@@ -9286,14 +9286,18 @@
 
               <div class="login-divider">Already Registered? Sign In to View QR Pass</div>
 
+              <div class="auth-tabs" role="tablist" aria-label="Pass recovery method" style="margin-bottom: 12px; grid-template-columns: 1fr 1fr;">
+                <button type="button" class="login-tab active" role="tab" aria-selected="true" data-role-lookup-mode="ack">By Ack Number</button>
+                <button type="button" class="login-tab" role="tab" aria-selected="false" data-role-lookup-mode="mobile">Forgot Ack? Find by Mobile</button>
+              </div>
               <div id="partLookupError" class="alert-banner" role="alert"></div>
               <form id="partLookupForm" class="form-grid" style="gap: 14px;">
                 <div class="field">
-                  <label class="field-label" for="partLookupAck">Acknowledgement Number <span class="required">*</span></label>
+                  <label id="partLookupAckLabel" class="field-label" for="partLookupAck">Acknowledgement Number <span class="required">*</span></label>
                   <input type="text" id="partLookupAck" placeholder="e.g., ACK-2026-0001-XXXX" required />
                 </div>
                 <div class="field">
-                  <label class="field-label" for="partLookupVerify">Registered Mobile Number (or Full Name) <span class="required">*</span></label>
+                  <label id="partLookupVerifyLabel" class="field-label" for="partLookupVerify">Registered Mobile Number (or Full Name) <span class="required">*</span></label>
                   <input type="text" id="partLookupVerify" placeholder="e.g., +91 98765 43210 or Full Name" required />
                 </div>
                 <button type="submit" id="partLookupBtn" class="btn btn-secondary btn-full">
@@ -9424,15 +9428,19 @@
           <!-- Inline Returning Participant Lookup (scoped strictly to this event) -->
           <div id="directPartLookupWrap" class="login-box" style="display: none;">
             <div class="login-panel-heading">View My Event QR Pass</div>
-            <p class="login-panel-desc">Enter the <strong>Acknowledgement Number</strong> and registered <strong>Mobile Number or Full Name</strong> for this event to retrieve your QR pass.</p>
+            <p class="login-panel-desc">Retrieve your pass using your <strong>Acknowledgement Number</strong> or simply your <strong>Registered Mobile Number &amp; Name</strong> if you forgot your Ack No.</p>
+            <div class="auth-tabs" role="tablist" aria-label="Pass recovery method" style="margin-bottom: 12px; grid-template-columns: 1fr 1fr;">
+              <button type="button" class="login-tab active" role="tab" aria-selected="true" data-direct-lookup-mode="ack">By Ack Number</button>
+              <button type="button" class="login-tab" role="tab" aria-selected="false" data-direct-lookup-mode="mobile">Forgot Ack? Find by Mobile</button>
+            </div>
             <div id="directLookupAlert" class="alert-banner" role="alert"></div>
             <form id="directPartLookupForm" class="form-grid" style="gap: 12px;">
               <div class="field">
-                <label class="field-label" for="directLookupAck">Acknowledgement Number <span class="required">*</span></label>
+                <label id="directLookupAckLabel" class="field-label" for="directLookupAck">Acknowledgement Number <span class="required">*</span></label>
                 <input type="text" id="directLookupAck" placeholder="e.g., ACK-2026-0001-XXXX" required />
               </div>
               <div class="field">
-                <label class="field-label" for="directLookupVerify">Registered Mobile Number or Full Name <span class="required">*</span></label>
+                <label id="directLookupVerifyLabel" class="field-label" for="directLookupVerify">Registered Mobile Number or Full Name <span class="required">*</span></label>
                 <input type="text" id="directLookupVerify" placeholder="Enter mobile number or full name used at registration" required />
               </div>
               <button type="submit" id="directLookupBtn" class="btn btn-primary btn-full">
@@ -9784,14 +9792,14 @@
                     <img id="editEventLogoPreview" alt="Event Logo Preview" style="display: none;" />
                     <span id="editEventLogoEmpty" class="logo-preview-empty">No Logo</span>
                   </div>
-                  <div style="flex: 1; min-width: 180px;">
+                  <div style="flex: 1; min-width: 180px; position: relative;">
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                      <label id="editEventLogoLabel" for="editEventLogoInput" class="btn btn-secondary btn-sm" style="cursor: pointer;">Upload Event Logo</label>
-                      <input type="file" id="editEventLogoInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;" />
+                      <button type="button" id="editEventLogoLabel" class="btn btn-primary btn-sm" style="cursor: pointer;">&#128228; Upload Event Logo</button>
+                      <input type="file" id="editEventLogoInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;" />
                       <button type="button" id="removeEventLogoBtn" class="btn btn-neutral btn-sm" style="display: none;">Remove Logo</button>
                     </div>
                     <div id="editEventLogoStatus" style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px;">
-                      PNG, JPG, WebP, or GIF. Automatically resized for fast loading; shown beside the Event Name header on your Event Page &amp; Participant Passes.
+                      PNG, JPG, WebP, or GIF (up to 25 MB). Automatically optimized for fast loading; shown beside the Event Name header on your Event Page &amp; Participant Passes.
                     </div>
                   </div>
                 </div>
@@ -9864,14 +9872,14 @@
                           <span id="editPassBgTag" class="pass-bg-preview-tag" style="display: none;">Custom BG</span>
                           <span id="editPassBgEmpty" class="pass-bg-empty-txt">No Photo Yet</span>
                         </div>
-                        <div style="flex: 1; min-width: 150px;">
+                        <div style="flex: 1; min-width: 150px; position: relative;">
                           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <label id="editPassBgLabel" for="editPassBgInput" class="btn btn-secondary btn-sm" style="cursor: pointer;">Upload Background Photo</label>
-                            <input type="file" id="editPassBgInput" accept="image/jpeg,image/png,image/webp" style="display: none;" />
+                            <button type="button" id="editPassBgLabel" class="btn btn-primary btn-sm" style="cursor: pointer;">&#128228; Upload Background Photo</button>
+                            <input type="file" id="editPassBgInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;" />
                             <button type="button" id="removePassBgBtn" class="btn btn-neutral btn-sm" style="display: none;">Remove Photo</button>
                           </div>
                           <div id="editPassBgStatus" style="font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;">
-                            Upload a background photo for Option 2, or switch to Option 1 to select a built-in Theme.
+                            Upload any JPG, PNG, or WebP background photo (up to 25 MB &mdash; auto-optimized), or switch to Option 1 to select a built-in Theme.
                           </div>
                         </div>
                       </div>
@@ -9879,8 +9887,8 @@
                         <div class="photo-spec-head">&#9432; Photo Requirements</div>
                         <ul class="photo-spec-list">
                           <li><span class="photo-spec-key">Format:</span><span>JPG, PNG, or WebP</span></li>
-                          <li><span class="photo-spec-key">Max Size:</span><span>Up to 5 MB (auto-optimized)</span></li>
-                          <li><span class="photo-spec-key">Dimensions:</span><span>1200 &times; 720 px (5:3 / 16:9 landscape; min 640 &times; 360 px)</span></li>
+                          <li><span class="photo-spec-key">Max Size:</span><span>Up to 25 MB (auto-optimized)</span></li>
+                          <li><span class="photo-spec-key">Dimensions:</span><span>1200 &times; 720 px (5:3 / 16:9 landscape; min 200 &times; 140 px)</span></li>
                         </ul>
                       </div>
                     </div>
@@ -10246,6 +10254,7 @@
                 <option value="Registered">Pending Check-In</option>
                 <option value="Checked In">Checked In</option>
               </select>
+              <button type="button" id="exportFilteredCsvBtn" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Export All CSV (0) &#8595;</button>
             </div>
 
             <div class="table-wrap">
@@ -11952,6 +11961,27 @@
         return checkInForEvent(db, rec, args[2]);
       }
 
+      case 'undoUserEventCheckIn': {
+        const user = assertUserSession(db, args[0]);
+        const rec = assertUserOwnsEvent(db, user, args[1]);
+        if (isEventElapsed(rec.eventDate)) {
+          throw new Error('Check-in status is frozen because the Date of Event has elapsed.');
+        }
+        const ack = extractAck(args[2]);
+        const found = db.participants.find((p) => p.eventId === rec.eventId && p.ackNo.toUpperCase() === ack);
+        if (!found) throw new Error(`No participant found for this event with Acknowledgement Number: ${ack}`);
+        found.status = 'Registered';
+        found.checkInTime = '';
+        saveDb(db);
+        return {
+          ok: true,
+          eventId: rec.eventId,
+          ackNo: found.ackNo,
+          status: 'Registered',
+          dashboard: buildEventDashboard(db, rec, baseUrl)
+        };
+      }
+
       case 'updateUserEventSettings': {
         const user = assertUserSession(db, args[0]);
         const rec = assertUserOwnsEvent(db, user, args[1]);
@@ -12210,25 +12240,73 @@
 
       case 'lookupParticipantPass': {
         const [rawAck, rawVerify, eventId] = args;
-        const ack = extractAck(rawAck);
+        const rawPrimary = String(rawAck || '').trim();
+        const ack = extractAck(rawPrimary);
+        const mobileDigits = !ack ? rawPrimary.replace(/\D/g, '') : '';
+        const isMobileLookup = !ack && mobileDigits.length >= 7 && mobileDigits.length <= 15;
         const ver = String(rawVerify || '').trim();
-        const verLow = ver.toLowerCase();
+        const verLow = ver.toLowerCase().replace(/\s+/g, ' ');
         const verDigits = ver.replace(/\D/g, '');
+        if (!ack && !isMobileLookup) {
+          throw new Error('Please enter a valid Acknowledgement Number (e.g., ACK-2026-0001-XXXX) or your registered Mobile Number.');
+        }
+        if (!ver) {
+          throw new Error(isMobileLookup ? 'Please enter your registered Full Name to verify your identity.' : 'Please enter your registered Mobile Number or Full Name.');
+        }
+        const phonesMatch = (a, b) => a && b && a.length >= 7 && b.length >= 7 && (a === b || (a.length >= 10 && b.length >= 10 && a.slice(-10) === b.slice(-10)));
+        const nameMatch = (stored, inp) => {
+          const s = String(stored || '').toLowerCase().replace(/\s+/g, ' ').trim();
+          return Boolean(s && (s === inp || (inp.length >= 3 && s.includes(inp))));
+        };
         const pool = eventId ? db.participants.filter((p) => p.eventId === eventId) : db.participants;
-        const found = pool.find((p) => p.ackNo.toUpperCase() === ack);
-        if (!found) throw new Error(`No registration found for Acknowledgement Number: ${ack}`);
+        let found = null;
+        let phoneHits = 0;
+
+        if (!isMobileLookup) {
+          found = pool.find((p) => p.ackNo.toUpperCase() === ack);
+          if (!found) throw new Error(`No registration found for Acknowledgement Number: ${ack}`);
+          const rec = getEventRecordById(db, found.eventId) || getActiveOrganizerRecord(db);
+          const fields = getFieldsForEvent(rec);
+          const matched = fields.some((f, idx) => {
+            const v = String((found.values && found.values[f.id]) || '').trim();
+            if (!v) return false;
+            const isPh = f.type === 'tel' || /mobile|phone|whatsapp|contact|cell|\btel\b/i.test(`${f.id} ${f.label}`);
+            if (isPh && verDigits.length >= 7) {
+              return phonesMatch(v.replace(/\D/g, ''), verDigits);
+            }
+            return (f.id === 'name' || f.id === 'full_name' || f.type === 'email' || idx === 0 || /name/i.test(f.label)) && nameMatch(v, verLow);
+          });
+          if (!matched) throw new Error('Mobile Number or Full Name does not match this Acknowledgement Number.');
+        } else {
+          for (const p of pool) {
+            const rec = getEventRecordById(db, p.eventId) || getActiveOrganizerRecord(db);
+            const fields = getFieldsForEvent(rec);
+            const hasPhone = fields.some((f) => {
+              const isPh = f.type === 'tel' || /mobile|phone|whatsapp|contact|cell|\btel\b/i.test(`${f.id} ${f.label}`);
+              if (!isPh) return false;
+              const v = String((p.values && p.values[f.id]) || '').replace(/\D/g, '');
+              return phonesMatch(v, mobileDigits);
+            });
+            if (!hasPhone) continue;
+            phoneHits++;
+            const hasName = fields.some((f, idx) => {
+              const v = String((p.values && p.values[f.id]) || '').trim();
+              return (f.id === 'name' || f.id === 'full_name' || f.type === 'email' || idx === 0 || /name/i.test(f.label)) && nameMatch(v, verLow);
+            });
+            if (hasName) {
+              found = p;
+              break;
+            }
+          }
+          if (!found) {
+            throw new Error(phoneHits > 0
+              ? 'Registered Name does not match the registration found for this mobile number.'
+              : `No registration found for Mobile Number: ${rawPrimary}`);
+          }
+        }
+
         const rec = getEventRecordById(db, found.eventId) || getActiveOrganizerRecord(db);
         const fields = getFieldsForEvent(rec);
-        const matched = fields.some((f, idx) => {
-          const v = String((found.values && found.values[f.id]) || '').trim();
-          if (!v) return false;
-          if (f.type === 'tel' && verDigits.length >= 7) {
-            const sd = v.replace(/\D/g, '');
-            return sd && (sd === verDigits || sd.slice(-10) === verDigits.slice(-10));
-          }
-          return (f.id === 'name' || f.type === 'email' || idx === 0) && v.toLowerCase().includes(verLow);
-        });
-        if (!matched) throw new Error('Mobile Number or Full Name does not match this Acknowledgement Number.');
         return {
           ok: true,
           eventId: found.eventId,
@@ -14399,7 +14477,7 @@
       document.getElementById('settingsSub').textContent = isEventFrozen
         ? 'Event Header Settings are automatically frozen in read-only mode because the Date of Event has elapsed.'
         : 'Edit the Event Name, Header Subtitle, Organizer Name, Date, Time, Place, Event Logo, and Color Theme. Changes update live across the Event Name header and passes.';
-      ['editEventName', 'editEventSubtitle', 'editOrganizerName', 'editEventDate', 'editEventTime', 'editEventPlace', 'editRegStartDate', 'editRegEndDate', 'editEventLogoInput', 'editPassBgInput'].forEach(function (id) {
+      ['editEventName', 'editEventSubtitle', 'editOrganizerName', 'editEventDate', 'editEventTime', 'editEventPlace', 'editRegStartDate', 'editRegEndDate', 'editEventLogoInput', 'editEventLogoLabel', 'editPassBgInput', 'editPassBgLabel'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.disabled = isEventFrozen;
       });
@@ -14961,10 +15039,10 @@
       } catch (_) {}
     }
 
-    function exportLiveParticipantsCsv() {
-      const rows = Array.isArray(allAttendees) ? allAttendees : [];
+    function exportLiveParticipantsCsv(customRows, suffixLabel) {
+      const rows = Array.isArray(customRows) ? customRows : (Array.isArray(allAttendees) ? allAttendees : []);
       if (!rows.length) {
-        showToast('No participants registered for this event yet.', 'warn');
+        showToast('No matching participants to export.', 'warn');
         return;
       }
       const fields = Array.isArray(currentFormFields) && currentFormFields.length
@@ -14995,13 +15073,14 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const safeEv = String(activeEventId || 'Event').replace(/[^A-Za-z0-9_-]+/g, '_');
+      const tag = suffixLabel ? ('_' + String(suffixLabel).replace(/[^A-Za-z0-9_-]+/g, '')) : '';
       a.href = url;
-      a.download = safeEv + '_Participants.csv';
+      a.download = safeEv + tag + '_Participants.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-      showToast('Participants CSV downloaded (' + rows.length + ' records)', 'success');
+      showToast('CSV downloaded (' + rows.length + ' ' + (suffixLabel ? suffixLabel.toLowerCase() + ' ' : '') + 'records)', 'success');
     }
 
     (function wireLiveCsvExportBtn() {
@@ -16811,6 +16890,43 @@
     const partLookupError = document.getElementById('partLookupError');
     const partLookupBtn = document.getElementById('partLookupBtn');
     const partLookupBtnText = document.getElementById('partLookupBtnText');
+    let roleLookupMode = 'ack';
+
+    function setRoleLookupMode(mode) {
+      roleLookupMode = mode === 'mobile' ? 'mobile' : 'ack';
+      const isMob = roleLookupMode === 'mobile';
+      document.querySelectorAll('[data-role-lookup-mode]').forEach(function (b) {
+        const active = b.getAttribute('data-role-lookup-mode') === roleLookupMode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const lbl1 = document.getElementById('partLookupAckLabel');
+      const inp1 = document.getElementById('partLookupAck');
+      const lbl2 = document.getElementById('partLookupVerifyLabel');
+      const inp2 = document.getElementById('partLookupVerify');
+      if (lbl1) lbl1.innerHTML = isMob
+        ? 'Registered Mobile Number <span class="required">*</span>'
+        : 'Acknowledgement Number <span class="required">*</span>';
+      if (inp1) {
+        inp1.type = isMob ? 'tel' : 'text';
+        inp1.placeholder = isMob ? 'e.g., 9876543210' : 'e.g., ACK-2026-0001-XXXX';
+      }
+      if (lbl2) lbl2.innerHTML = isMob
+        ? 'Your Registered Name <span class="required">*</span>'
+        : 'Registered Mobile Number (or Full Name) <span class="required">*</span>';
+      if (inp2) {
+        inp2.placeholder = isMob
+          ? 'Enter your full name (or first name, min 3 letters)'
+          : 'e.g., +91 98765 43210 or Full Name';
+      }
+      setAlert(partLookupError, '');
+    }
+
+    document.querySelectorAll('[data-role-lookup-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setRoleLookupMode(btn.getAttribute('data-role-lookup-mode'));
+      });
+    });
 
     partLookupForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -16818,7 +16934,12 @@
       const ackVal = document.getElementById('partLookupAck').value.trim();
       const verifyVal = document.getElementById('partLookupVerify').value.trim();
       if (!ackVal || !verifyVal) {
-        setAlert(partLookupError, 'Please enter both your Acknowledgement Number and registered Mobile Number (or Full Name).');
+        setAlert(
+          partLookupError,
+          roleLookupMode === 'mobile'
+            ? 'Please enter both your Registered Mobile Number and your Registered Name.'
+            : 'Please enter both your Acknowledgement Number and registered Mobile Number (or Full Name).'
+        );
         return;
       }
 
@@ -16844,7 +16965,7 @@
           partLookupBtnText.textContent = 'Sign In & View My QR Pass';
           setAlert(partLookupError, (err && err.message) ? err.message : 'Could not verify participant pass.');
         })
-        .lookupParticipantPass(ackVal, verifyVal);
+        .lookupParticipantPass(ackVal, verifyVal, activeEventId);
     });
 
     document.querySelectorAll('[data-go]').forEach(function (btn) {
@@ -17158,7 +17279,39 @@
           const msg = (err && err.message) ? err.message : 'Something went wrong while saving your registration.';
           const isDup = /already registered|duplicate/i.test(msg);
           setAlert(serverError, msg, isDup ? 'warn' : '');
-          showToast(isDup ? 'Duplicate registration blocked for this event' : msg, isDup ? 'warn' : 'error');
+          if (isDup && serverError) {
+            const recBtn = document.createElement('button');
+            recBtn.type = 'button';
+            recBtn.className = 'btn btn-primary btn-sm';
+            recBtn.style.marginTop = '10px';
+            recBtn.style.display = 'inline-flex';
+            recBtn.textContent = 'Retrieve My Existing QR Pass →';
+            recBtn.addEventListener('click', function () {
+              let guessedPhone = '';
+              let guessedName = '';
+              (currentFormFields || []).forEach(function (f, i) {
+                const v = String((payload && payload[f.id]) || '').trim();
+                if (!v) return;
+                if (!guessedPhone && (f.type === 'tel' || /mobile|phone|whatsapp|contact/i.test(f.id + ' ' + f.label))) {
+                  guessedPhone = v;
+                }
+                if (!guessedName && (f.id === 'name' || f.id === 'full_name' || i === 0 || /name/i.test(f.label))) {
+                  guessedName = v;
+                }
+              });
+              switchParticipantModeTab('lookup');
+              setDirectLookupMode('mobile');
+              const dAck = document.getElementById('directLookupAck');
+              const dVer = document.getElementById('directLookupVerify');
+              if (dAck && guessedPhone) dAck.value = guessedPhone;
+              if (dVer && guessedName) dVer.value = guessedName;
+              setAlert(serverError, '');
+            });
+            const br = document.createElement('div');
+            br.appendChild(recBtn);
+            serverError.appendChild(br);
+          }
+          showToast(isDup ? 'Already registered — click Retrieve My Existing QR Pass' : msg, isDup ? 'warn' : 'error');
           if (serverError && typeof serverError.scrollIntoView === 'function') {
             serverError.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
@@ -17398,7 +17551,7 @@
         ctx.stroke();
         ctx.restore();
 
-        ctx.drawImage(qrCanvas, (w - 268) / 2, qrBoxY + 20, 268, 268);
+        ctx.drawImage(passState.qrCanvasOverride || qrCanvas, (w - 268) / 2, qrBoxY + 20, 268, 268);
         if (animKey === 'p2') {
           // Crisp emerald viewfinder corner brackets matching P2 Express Gate QR Scan Beam
           ctx.save();
@@ -17546,6 +17699,43 @@
       }
     }
 
+    let directLookupMode = 'ack';
+    function setDirectLookupMode(mode) {
+      directLookupMode = mode === 'mobile' ? 'mobile' : 'ack';
+      const isMob = directLookupMode === 'mobile';
+      document.querySelectorAll('[data-direct-lookup-mode]').forEach(function (b) {
+        const active = b.getAttribute('data-direct-lookup-mode') === directLookupMode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const lbl1 = document.getElementById('directLookupAckLabel');
+      const inp1 = document.getElementById('directLookupAck');
+      const lbl2 = document.getElementById('directLookupVerifyLabel');
+      const inp2 = document.getElementById('directLookupVerify');
+      if (lbl1) lbl1.innerHTML = isMob
+        ? 'Registered Mobile Number <span class="required">*</span>'
+        : 'Acknowledgement Number <span class="required">*</span>';
+      if (inp1) {
+        inp1.type = isMob ? 'tel' : 'text';
+        inp1.placeholder = isMob ? 'e.g., 9876543210' : 'e.g., ACK-2026-0001-XXXX';
+      }
+      if (lbl2) lbl2.innerHTML = isMob
+        ? 'Your Registered Name <span class="required">*</span>'
+        : 'Registered Mobile Number or Full Name <span class="required">*</span>';
+      if (inp2) {
+        inp2.placeholder = isMob
+          ? 'Enter your full name (or first name, min 3 letters)'
+          : 'Enter mobile number or full name used at registration';
+      }
+      setAlert(directLookupAlert, '');
+    }
+
+    document.querySelectorAll('[data-direct-lookup-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setDirectLookupMode(btn.getAttribute('data-direct-lookup-mode'));
+      });
+    });
+
     document.querySelectorAll('[data-part-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         switchParticipantModeTab(btn.getAttribute('data-part-mode'));
@@ -17558,7 +17748,12 @@
       const ackVal = document.getElementById('directLookupAck').value.trim();
       const verifyVal = document.getElementById('directLookupVerify').value.trim();
       if (!ackVal || !verifyVal) {
-        setAlert(directLookupAlert, 'Please enter both your Acknowledgement Number and registered Mobile Number or Full Name.');
+        setAlert(
+          directLookupAlert,
+          directLookupMode === 'mobile'
+            ? 'Please enter both your Registered Mobile Number and your Registered Name.'
+            : 'Please enter both your Acknowledgement Number and registered Mobile Number or Full Name.'
+        );
         return;
       }
 
@@ -18204,10 +18399,21 @@
         return false;
       });
 
+      const expBtn = document.getElementById('exportFilteredCsvBtn');
+      if (expBtn) {
+        const lblPrefix = st === 'Checked In'
+          ? 'Export Checked-In CSV'
+          : (st === 'Registered' ? 'Export Pending CSV' : (q ? 'Export Filtered CSV' : 'Export All CSV'));
+        expBtn.textContent = lblPrefix + ' (' + filtered.length + ') ↓';
+        expBtn.disabled = filtered.length === 0;
+      }
+
       if (!filtered.length) {
         attendeeTableBody.innerHTML = '<tr><td colspan="' + colSpan + '" style="text-align:center;color:var(--text-muted);padding:24px;">No matching participants found.</td></tr>';
         return;
       }
+
+      const certEnabled = currentEventSettings.enableCertificate !== false;
 
       attendeeTableBody.innerHTML = filtered.map(function (a, idx) {
         const checked = a.status === 'Checked In';
@@ -18221,24 +18427,33 @@
           return '<td' + cls + ' style="' + bold + wrap + '">' + escapeHtml(val) + '</td>';
         }).join('');
 
+        const safeAck = escapeHtml(a.ackNo);
         const canEditRow = !isEventFrozen && activeDashboardMode === 'user';
+        const smSt = 'padding:5px 9px;font-size:11.5px;min-height:28px;';
+        const waBtnHtml = '<button type="button" class="btn btn-whatsapp btn-sm" style="' + smSt + '" data-wa-participant="' + safeAck + '" title="Send WhatsApp Reminder / Pass Link">WhatsApp</button>';
+        const passBtnHtml = '<button type="button" class="btn btn-secondary btn-sm" style="' + smSt + '" data-pass-png="' + safeAck + '" title="Download Participant QR Pass PNG">Pass PNG</button>';
+        const certBtnHtml = (checked && certEnabled)
+          ? '<button type="button" class="btn btn-secondary btn-sm" style="' + smSt + '" data-cert-png="' + safeAck + '" title="Download Verified Participation Certificate PNG">Cert PNG</button>'
+          : '';
         const editBtnHtml = canEditRow
-          ? '<button type="button" class="btn btn-neutral btn-sm" data-edit-participant="' + escapeHtml(a.ackNo) + '">Edit</button>'
+          ? '<button type="button" class="btn btn-neutral btn-sm" style="' + smSt + '" data-edit-participant="' + safeAck + '">Edit</button>'
           : '';
         const deleteBtnHtml = canEditRow
-          ? '<button type="button" class="btn btn-neutral btn-sm" data-delete-participant="' + escapeHtml(a.ackNo) + '">Delete</button>'
+          ? '<button type="button" class="btn btn-neutral btn-sm" style="' + smSt + '" data-delete-participant="' + safeAck + '">Delete</button>'
           : '';
         const statusActionHtml = checked
-          ? '<span style="font-size:12px;color:var(--success);font-weight:600;">Verified</span>'
+          ? (canEditRow
+              ? '<button type="button" class="btn btn-neutral btn-sm" style="' + smSt + '" data-undo-checkin="' + safeAck + '" title="Revert Check-In back to Registered">Undo</button>'
+              : '<span style="font-size:12px;color:var(--success);font-weight:600;">Verified</span>')
           : (isEventFrozen
               ? '<span style="font-size:12px;color:var(--text-muted);font-weight:600;">Frozen</span>'
-              : '<button type="button" class="btn btn-primary btn-sm" data-checkin="' + escapeHtml(a.ackNo) + '">Check In</button>');
-        const actionCell = '<div class="row-action-group">' + editBtnHtml + deleteBtnHtml + statusActionHtml + '</div>';
+              : '<button type="button" class="btn btn-primary btn-sm" style="' + smSt + '" data-checkin="' + safeAck + '">Check In</button>');
+        const actionCell = '<div class="row-action-group" style="display:flex;flex-wrap:wrap;gap:5px;min-width:230px;">' + statusActionHtml + waBtnHtml + passBtnHtml + certBtnHtml + editBtnHtml + deleteBtnHtml + '</div>';
 
         return (
           '<tr>' +
             '<td class="mono" style="font-weight:800;color:var(--primary);white-space:nowrap;">#' + escapeHtml(srDisplay) + '</td>' +
-            '<td class="mono" style="font-weight:700;white-space:nowrap;">' + escapeHtml(a.ackNo) + '</td>' +
+            '<td class="mono" style="font-weight:700;white-space:nowrap;">' + safeAck + '</td>' +
             dynamicCells +
             '<td><span class="status-badge ' + (checked ? 'checked' : 'pending') + '">' +
               escapeHtml(checked ? 'Checked In' : 'Registered') +
@@ -18967,8 +19182,236 @@
         .deleteUserEventParticipant(userSessionToken, activeEventId, targetAck);
     });
 
+    function getFilteredAttendeesList() {
+      const q = searchAttendees.value.trim().toLowerCase();
+      const st = filterStatus.value;
+      return allAttendees.filter(function (a, idx) {
+        if (st !== 'all' && a.status !== st) return false;
+        if (!q) return true;
+        const srVal = String(a.serialNumber || (allAttendees.length - idx));
+        if (srVal === q || ('#' + srVal) === q) return true;
+        if (String(a.ackNo || '').toLowerCase().indexOf(q) !== -1) return true;
+        const vals = a.values || {};
+        for (let i = 0; i < currentFormFields.length; i++) {
+          const v = String(vals[currentFormFields[i].id] || '').toLowerCase();
+          if (v.indexOf(q) !== -1) return true;
+        }
+        return false;
+      });
+    }
+
+    function findAttendeeByAck(ackNo) {
+      const key = String(ackNo || '').trim().toUpperCase();
+      return allAttendees.find(function (a) { return String(a.ackNo || '').trim().toUpperCase() === key; }) || null;
+    }
+
+    function extractAttendeeDisplayName(a) {
+      if (!a) return 'Participant';
+      const vals = a.values || {};
+      const byId = vals.name || vals.full_name || a.displayName || a.name;
+      if (byId && String(byId).trim()) return String(byId).trim();
+      for (let i = 0; i < currentFormFields.length; i++) {
+        const f = currentFormFields[i];
+        if (f && (f.id === 'name' || /name/i.test(f.label || '')) && vals[f.id]) {
+          return String(vals[f.id]).trim();
+        }
+      }
+      if (currentFormFields.length && vals[currentFormFields[0].id]) {
+        return String(vals[currentFormFields[0].id]).trim();
+      }
+      return a.ackNo || 'Participant';
+    }
+
+    function extractAttendeeMobileDigits(a) {
+      if (!a) return '';
+      const vals = a.values || {};
+      let raw = vals.mobile || vals.phone || a.mobile || '';
+      if (!raw) {
+        for (let i = 0; i < currentFormFields.length; i++) {
+          const f = currentFormFields[i];
+          if (f && (f.type === 'tel' || /mobile|phone|whatsapp|contact/i.test((f.id || '') + ' ' + (f.label || ''))) && vals[f.id]) {
+            raw = String(vals[f.id]);
+            break;
+          }
+        }
+      }
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length === 10) digits = '91' + digits;
+      return digits.length >= 10 ? digits : '';
+    }
+
+    function openAttendeeWhatsAppReminder(a) {
+      if (!a) return;
+      const guestName = extractAttendeeDisplayName(a);
+      const evName = currentEventSettings.eventName || 'Our Event';
+      const dateStr = currentEventSettings.eventDate ? formatEventDateDisplay(currentEventSettings.eventDate) : '';
+      const timeStr = currentEventSettings.eventTime || '';
+      const placeStr = currentEventSettings.eventPlace || '';
+      const linkUrl = (typeof activeShareUrl === 'string' && activeShareUrl.trim())
+        ? activeShareUrl.trim()
+        : (activeEventId && typeof buildDirectParticipantUrl === 'function' ? buildDirectParticipantUrl(activeEventId) : '');
+      const isChecked = a.status === 'Checked In';
+      const lines = [
+        'Namaste ' + guestName + '!',
+        isChecked
+          ? ('Thank you for attending *' + evName + '*!')
+          : ('Warm reminder for *' + evName + '*!'),
+        dateStr ? ('Date: ' + dateStr + (timeStr ? (' | ' + timeStr) : '')) : '',
+        placeStr ? ('Venue: ' + placeStr) : '',
+        'Serial No.: #' + (a.serialNumber || ''),
+        'Acknowledgement No.: ' + (a.ackNo || ''),
+        isChecked && currentEventSettings.enableCertificate !== false
+          ? 'Your Verified Participation Certificate is unlocked! Open the link below → Already Registered → View My QR Pass:'
+          : 'Retrieve your Digital QR Entry Pass anytime here:',
+        linkUrl
+      ].filter(Boolean);
+      const phone = extractAttendeeMobileDigits(a);
+      const waUrl = (phone ? ('https://wa.me/' + phone) : 'https://wa.me/') + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function downloadAttendeePassPng(a, btnEl) {
+      if (!a) return;
+      const origTxt = btnEl ? btnEl.textContent : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '...'; }
+      try {
+        const tmpQr = document.createElement('canvas');
+        const qrText = a.qrPayload || ('EVENT:' + (currentEventSettings.eventName || '') + '|ACK:' + a.ackNo + '|SR:' + (a.serialNumber || ''));
+        if (typeof drawQRToCanvas === 'function') {
+          drawQRToCanvas(tmpQr, qrText);
+        } else {
+          tmpQr.width = 268;
+          tmpQr.height = 268;
+          const tctx = tmpQr.getContext('2d');
+          tctx.fillStyle = '#ffffff';
+          tctx.fillRect(0, 0, 268, 268);
+          tctx.fillStyle = '#0f172a';
+          tctx.font = 'bold 16px monospace';
+          tctx.textAlign = 'center';
+          tctx.fillText(a.ackNo || 'PASS', 134, 138);
+        }
+        const passState = {
+          ackNo: a.ackNo,
+          serialNo: a.serialNumber || '',
+          eventName: currentEventSettings.eventName || 'Event Pass',
+          settings: Object.assign({}, currentEventSettings),
+          fields: currentFormFields,
+          values: a.values || {},
+          qrPayload: qrText,
+          qrCanvasOverride: tmpQr
+        };
+        buildCollectiblePassCanvas(passState).then(function (out) {
+          const link = document.createElement('a');
+          link.download = String(a.ackNo || 'participant').replace(/[^A-Za-z0-9_-]/g, '') + '-pass.png';
+          link.href = out.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          tmpQr.width = 0; tmpQr.height = 0;
+          out.width = 0; out.height = 0;
+          showToast('Pass PNG downloaded for ' + extractAttendeeDisplayName(a), 'success');
+        }).catch(function () {
+          showToast('Could not build Pass PNG. Please try again.', 'error');
+        }).finally(function () {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = origTxt; }
+        });
+      } catch (_) {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origTxt; }
+        showToast('Could not generate Pass PNG.', 'error');
+      }
+    }
+
+    function downloadAttendeeCertPng(a, btnEl) {
+      if (!a) return;
+      if (!window.__pdsCreativeApi || typeof window.__pdsCreativeApi.buildVerifiedCertificateCanvas !== 'function') {
+        showToast('Certificate generator is initializing. Please try again.', 'warn');
+        return;
+      }
+      const origTxt = btnEl ? btnEl.textContent : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '...'; }
+      window.__pdsCreativeApi.buildVerifiedCertificateCanvas({
+        eventName: currentEventSettings.eventName || 'Event',
+        settings: Object.assign({}, currentEventSettings),
+        fields: currentFormFields,
+        values: a.values || {},
+        serialNo: a.serialNumber || '',
+        ackNo: a.ackNo || '',
+        status: a.status || 'Checked In',
+        checkInTime: a.checkInTime || ''
+      }).then(function (canvas) {
+        const link = document.createElement('a');
+        link.download = 'Certificate-' + String(a.ackNo || 'Participant').replace(/[^A-Za-z0-9_-]/g, '') + '.png';
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        canvas.width = 0; canvas.height = 0;
+        showToast('Certificate PNG downloaded for ' + extractAttendeeDisplayName(a), 'success');
+      }).catch(function () {
+        showToast('Could not generate Certificate PNG.', 'error');
+      }).finally(function () {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origTxt; }
+      });
+    }
+
+    function runUndoCheckIn(ackNo, btnEl) {
+      if (isEventFrozen || activeDashboardMode !== 'user' || !userSessionToken) return;
+      const target = findAttendeeByAck(ackNo);
+      const guestName = target ? extractAttendeeDisplayName(target) : ackNo;
+      if (!window.confirm('Undo Check-In for "' + guestName + '" (' + ackNo + ')? Their status will revert to Pending Check-In.')) {
+        return;
+      }
+      const origTxt = btnEl ? btnEl.textContent : 'Undo';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = '...'; }
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (typeof swrClearAll === 'function') swrClearAll();
+          if (res && res.dashboard) {
+            renderOrganizerData(res.dashboard);
+          } else {
+            reloadActiveDashboard();
+          }
+          showToast('Check-In reverted for ' + guestName, 'info');
+        })
+        .withFailureHandler(function (err) {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = origTxt; }
+          showToast((err && err.message) ? err.message : 'Could not undo check-in.', 'error');
+        })
+        .undoUserEventCheckIn(userSessionToken, activeEventId, ackNo);
+    }
+
+    const exportFilteredCsvBtn = document.getElementById('exportFilteredCsvBtn');
+    if (exportFilteredCsvBtn) {
+      exportFilteredCsvBtn.addEventListener('click', function () {
+        const rows = getFilteredAttendeesList();
+        const st = filterStatus.value;
+        const suffix = st === 'Checked In' ? 'CheckedIn' : (st === 'Registered' ? 'Pending' : 'Filtered');
+        exportLiveParticipantsCsv(rows, suffix);
+      });
+    }
+
     attendeeTableBody.addEventListener('click', function (e) {
+      const waBtn = e.target.closest('[data-wa-participant]');
+      if (waBtn) {
+        openAttendeeWhatsAppReminder(findAttendeeByAck(waBtn.getAttribute('data-wa-participant')));
+        return;
+      }
+      const passBtn = e.target.closest('[data-pass-png]');
+      if (passBtn) {
+        downloadAttendeePassPng(findAttendeeByAck(passBtn.getAttribute('data-pass-png')), passBtn);
+        return;
+      }
+      const certBtn = e.target.closest('[data-cert-png]');
+      if (certBtn) {
+        downloadAttendeeCertPng(findAttendeeByAck(certBtn.getAttribute('data-cert-png')), certBtn);
+        return;
+      }
       if (isEventFrozen) return;
+      const undoBtn = e.target.closest('[data-undo-checkin]');
+      if (undoBtn) {
+        runUndoCheckIn(undoBtn.getAttribute('data-undo-checkin'), undoBtn);
+        return;
+      }
       const editBtn = e.target.closest('[data-edit-participant]');
       if (editBtn) {
         openEditParticipantModal(editBtn.getAttribute('data-edit-participant'));
@@ -18993,73 +19436,176 @@
     });
     filterStatus.addEventListener('change', renderAttendeeTable);
 
-    function compressLogoFileToDataUrl(file, onDone, onError) {
-      if (!file || !/^image\/(png|jpeg|jpg|webp|gif)$/i.test(file.type || '')) {
-        onError('Please select a valid PNG, JPG, WebP, or GIF image.');
-        return;
+    function setInlineUploadStatus(elId, msg, tone) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      if (tone === 'error') {
+        el.style.color = '#b91c1c';
+        el.style.fontWeight = '700';
+      } else if (tone === 'success') {
+        el.style.color = '#15803d';
+        el.style.fontWeight = '700';
+      } else if (tone === 'info') {
+        el.style.color = 'var(--primary)';
+        el.style.fontWeight = '600';
+      } else {
+        el.style.color = 'var(--text-muted)';
+        el.style.fontWeight = '500';
       }
-      if (file.size > 10 * 1024 * 1024) {
-        onError('Image is too large (max 10 MB).');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onerror = function () { onError('Could not read the selected image file.'); };
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onerror = function () { onError('Could not decode the selected image.'); };
-        img.onload = function () {
-          const maxDim = 220;
-          const ratio = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
-          const w = Math.max(1, Math.round((img.width || 1) * ratio));
-          const h = Math.max(1, Math.round((img.height || 1) * ratio));
-          const c = document.createElement('canvas');
-          c.width = w;
-          c.height = h;
-          const ctx = c.getContext('2d');
-          ctx.clearRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
+    }
 
-          // Try PNG first to preserve logo transparency; fallback to JPEG if larger than 36 KB for fast Google Sheets storage
-          let dataUrl = c.toDataURL('image/png');
-          if (dataUrl.length > 36000) {
+    function decodeImageFileSafe(file, onDecoded, onErr) {
+      function viaFileReader() {
+        const reader = new FileReader();
+        reader.onerror = function () { onErr('Could not read the selected image file. Please try again.'); };
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onerror = function () { onErr('Could not decode this image file. Please choose a valid JPG, PNG, or WebP image.'); };
+          img.onload = function () { onDecoded(img); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        let objUrl = '';
+        try {
+          objUrl = URL.createObjectURL(file);
+        } catch (_) {
+          viaFileReader();
+          return;
+        }
+        const img = new Image();
+        img.onerror = function () {
+          try { URL.revokeObjectURL(objUrl); } catch (_) {}
+          viaFileReader();
+        };
+        img.onload = function () {
+          try { URL.revokeObjectURL(objUrl); } catch (_) {}
+          onDecoded(img);
+        };
+        img.src = objUrl;
+      } else {
+        viaFileReader();
+      }
+    }
+
+    function validateImageFileCommon(file, onErr) {
+      if (!file) { onErr('Please select an image file.'); return false; }
+      const mime = String(file.type || '').trim().toLowerCase();
+      const fname = String(file.name || '').trim().toLowerCase();
+      if (mime && mime.indexOf('image/') !== 0 && mime !== 'application/octet-stream') {
+        onErr('Unsupported file type (' + mime + '). Please upload a JPG, PNG, or WebP image (if it is a PDF, export it as PNG/JPG first).');
+        return false;
+      }
+      if (!mime && /\.(pdf|docx?|pptx?|xlsx?|txt|zip|mp4|mov)$/i.test(fname)) {
+        onErr('Please select an image file (JPG, PNG, or WebP). PDF/document files cannot be uploaded directly.');
+        return false;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        onErr('Image is larger than 25 MB (' + (file.size / (1024 * 1024)).toFixed(1) + ' MB). Please choose an image up to 25 MB.');
+        return false;
+      }
+      return true;
+    }
+
+    function compressLogoFileToDataUrl(file, onDone, onError) {
+      if (!validateImageFileCommon(file, onError)) return;
+      decodeImageFileSafe(file, function (img) {
+        const origW = img.naturalWidth || img.width || 1;
+        const origH = img.naturalHeight || img.height || 1;
+        const maxDims = [220, 180, 140, 110];
+        let bestUrl = '';
+        let bestLen = Infinity;
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d');
+        try {
+          outerLogo:
+          for (let i = 0; i < maxDims.length; i++) {
+            const ratio = Math.min(1, maxDims[i] / Math.max(origW, origH));
+            const w = Math.max(1, Math.round(origW * ratio));
+            const h = Math.max(1, Math.round(origH * ratio));
+            c.width = w;
+            c.height = h;
+            ctx.imageSmoothingEnabled = true;
+            try { ctx.imageSmoothingQuality = 'high'; } catch (_) {}
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Preserve transparency with PNG / WebP first
+            const pngOut = c.toDataURL('image/png');
+            if (pngOut && pngOut.length < bestLen) { bestUrl = pngOut; bestLen = pngOut.length; }
+            if (pngOut && pngOut.length <= 38000) { bestUrl = pngOut; bestLen = pngOut.length; break outerLogo; }
+
+            let webpOut = '';
+            try { webpOut = c.toDataURL('image/webp', 0.84); } catch (_) {}
+            if (webpOut && webpOut.indexOf('data:image/webp;base64,') === 0) {
+              if (webpOut.length < bestLen) { bestUrl = webpOut; bestLen = webpOut.length; }
+              if (webpOut.length <= 38000) { bestUrl = webpOut; bestLen = webpOut.length; break outerLogo; }
+            }
+
+            // White-backed JPEG fallback
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
             ctx.drawImage(img, 0, 0, w, h);
-            dataUrl = c.toDataURL('image/jpeg', 0.85);
-            if (dataUrl.length > 36000) {
-              dataUrl = c.toDataURL('image/jpeg', 0.68);
+            const jpgQs = [0.85, 0.70, 0.56];
+            for (let j = 0; j < jpgQs.length; j++) {
+              const jpgOut = c.toDataURL('image/jpeg', jpgQs[j]);
+              if (jpgOut && jpgOut.length < bestLen) { bestUrl = jpgOut; bestLen = jpgOut.length; }
+              if (jpgOut && jpgOut.length <= 38000) { bestUrl = jpgOut; bestLen = jpgOut.length; break outerLogo; }
             }
           }
-          if (dataUrl.length > 44000) {
-            onError('Could not compress logo small enough. Please choose a simpler logo image.');
-            return;
-          }
-          onDone(dataUrl);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        } catch (_) {
+          c.width = 0; c.height = 0;
+          onError('Could not process this logo image. Please try a standard PNG or JPG.');
+          return;
+        }
+        c.width = 0; c.height = 0;
+        if (!bestUrl || bestUrl.length > 44000) {
+          onError('Could not compress logo small enough. Please choose a simpler logo image.');
+          return;
+        }
+        onDone(bestUrl);
+      }, onError);
     }
 
     const editEventLogoInput = document.getElementById('editEventLogoInput');
+    const editEventLogoLabelBtn = document.getElementById('editEventLogoLabel');
+    if (editEventLogoLabelBtn && editEventLogoInput) {
+      editEventLogoLabelBtn.addEventListener('click', function () {
+        if (isEventFrozen || editEventLogoLabelBtn.disabled) return;
+        try { editEventLogoInput.value = ''; } catch (_) {}
+        editEventLogoInput.click();
+      });
+    }
     if (editEventLogoInput) {
       editEventLogoInput.addEventListener('change', function (e) {
         if (isEventFrozen) return;
         const file = e.target.files && e.target.files[0];
-        e.target.value = '';
         if (!file) return;
         setAlert(settingsAlert, '');
+        setInlineUploadStatus('editEventLogoStatus', 'Optimizing event logo…', 'info');
         compressLogoFileToDataUrl(
           file,
           function (dataUrl) {
+            try { editEventLogoInput.value = ''; } catch (_) {}
+            const kb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
             syncOrganizerLogoPreview(
               dataUrl,
-              'Logo selected (' + Math.round(dataUrl.length / 1024) + ' KB) — click "Save Event Header Settings" to apply on the Event Name header.'
+              '✓ Logo ready (' + kb + ' KB) — click "Save Event Header Settings" to apply on the Event Name header.'
             );
-            showToast('Logo ready — click Save Event Header Settings', 'info');
+            setInlineUploadStatus(
+              'editEventLogoStatus',
+              '✓ Logo ready (' + kb + ' KB) — click "Save Event Header Settings" to apply on the Event Name header.',
+              'success'
+            );
+            showToast('Logo ready (' + kb + ' KB) — click Save Event Header Settings', 'info');
           },
           function (errMsg) {
+            try { editEventLogoInput.value = ''; } catch (_) {}
+            setInlineUploadStatus('editEventLogoStatus', '⚠ ' + errMsg, 'error');
             setAlert(settingsAlert, errMsg);
+            showToast(errMsg, 'error');
           }
         );
       });
@@ -19070,113 +19616,115 @@
       removeEventLogoBtn.addEventListener('click', function () {
         if (isEventFrozen) return;
         syncOrganizerLogoPreview('', 'Logo removed — click "Save Event Header Settings" to save.');
+        setInlineUploadStatus('editEventLogoStatus', 'Logo removed — click "Save Event Header Settings" to save.', '');
         showToast('Logo removed — click Save to apply', 'info');
       });
     }
 
     function compressPassBgFileToDataUrl(file, onDone, onError) {
-      if (!file) return;
-      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-      if (!file.type || allowedTypes.indexOf(file.type.toLowerCase()) === -1) {
-        onError('Unsupported format. Please choose a JPG, PNG, or WebP photo.');
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        onError('Photo exceeds 5 MB limit (' + (file.size / (1024 * 1024)).toFixed(1) + ' MB). Please upload an image up to 5 MB.');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onerror = function () { onError('Could not read the selected background photo.'); };
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onerror = function () { onError('Could not decode the selected image file.'); };
-        img.onload = function () {
-          const origW = img.naturalWidth || img.width || 1;
-          const origH = img.naturalHeight || img.height || 1;
-          if (origW < 320 || origH < 200) {
-            onError('Image resolution is too small (' + origW + '×' + origH + ' px). Minimum recommended is 640×360 px (ideal 1200×720 px).');
-            return;
-          }
+      if (!validateImageFileCommon(file, onError)) return;
+      decodeImageFileSafe(file, function (img) {
+        const origW = img.naturalWidth || img.width || 0;
+        const origH = img.naturalHeight || img.height || 0;
+        if (origW < 200 || origH < 140) {
+          onError('Image resolution is too small (' + origW + '×' + origH + ' px). Recommended: 1200×720 px landscape.');
+          return;
+        }
 
-          // Adaptive multi-step resize & WebP/JPEG compression to guarantee crisp quality inside Google Sheets' 50 KB cell cap
-          const maxW = 720, maxH = 450;
-          const baseRatio = Math.min(1, maxW / origW, maxH / origH);
-          const scales = [1.0, 0.82, 0.68, 0.56, 0.45];
-          const attempts = [
-            ['image/webp', 0.78],
-            ['image/webp', 0.66],
-            ['image/webp', 0.54],
-            ['image/webp', 0.44],
-            ['image/jpeg', 0.72],
-            ['image/jpeg', 0.58],
-            ['image/jpeg', 0.46]
-          ];
-          const limitChars = 44500;
-          let dataUrl = '';
-          let finalW = 0, finalH = 0;
+        const MAX_TARGET_LEN = 43500;
+        const MAX_HARD_LEN = 45500;
+        const maxW = 800, maxH = 500;
+        const baseRatio = Math.min(1, maxW / origW, maxH / origH);
+        const scales = [1.0, 0.85, 0.72, 0.60, 0.48, 0.38];
+        const qs = [0.78, 0.64, 0.50, 0.38];
+        let bestUrl = '';
+        let bestLen = Infinity;
+        let finalW = 0, finalH = 0;
 
-          for (let sIdx = 0; sIdx < scales.length && !dataUrl; sIdx++) {
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d');
+        try {
+          outerPassBg:
+          for (let sIdx = 0; sIdx < scales.length; sIdx++) {
             const w = Math.max(1, Math.round(origW * baseRatio * scales[sIdx]));
             const h = Math.max(1, Math.round(origH * baseRatio * scales[sIdx]));
-            const c = document.createElement('canvas');
             c.width = w;
             c.height = h;
-            const ctx = c.getContext('2d');
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, w, h);
             ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = 'high';
+            try { ctx.imageSmoothingQuality = 'high'; } catch (_) {}
             ctx.drawImage(img, 0, 0, w, h);
 
-            for (let i = 0; i < attempts.length; i++) {
-              const candidate = c.toDataURL(attempts[i][0], attempts[i][1]);
-              if (candidate && candidate.indexOf('data:' + attempts[i][0]) === 0 && candidate.length <= limitChars) {
-                dataUrl = candidate;
-                finalW = w;
-                finalH = h;
-                break;
+            for (let qIdx = 0; qIdx < qs.length; qIdx++) {
+              const q = qs[qIdx];
+              let webpOut = '';
+              try { webpOut = c.toDataURL('image/webp', q); } catch (_) {}
+              if (webpOut && webpOut.indexOf('data:image/webp;base64,') === 0) {
+                if (webpOut.length < bestLen) { bestUrl = webpOut; bestLen = webpOut.length; finalW = w; finalH = h; }
+                if (webpOut.length <= MAX_TARGET_LEN) { bestUrl = webpOut; bestLen = webpOut.length; finalW = w; finalH = h; break outerPassBg; }
+              }
+              let jpgOut = '';
+              try { jpgOut = c.toDataURL('image/jpeg', q); } catch (_) {}
+              if (jpgOut && jpgOut.indexOf('data:image/jpeg;base64,') === 0) {
+                if (jpgOut.length < bestLen) { bestUrl = jpgOut; bestLen = jpgOut.length; finalW = w; finalH = h; }
+                if (jpgOut.length <= MAX_TARGET_LEN) { bestUrl = jpgOut; bestLen = jpgOut.length; finalW = w; finalH = h; break outerPassBg; }
               }
             }
           }
+        } catch (_) {
+          c.width = 0; c.height = 0;
+          onError('Could not process this background photo. Please try a standard JPG or PNG.');
+          return;
+        }
+        c.width = 0; c.height = 0;
 
-          if (!dataUrl || dataUrl.length > 45500) {
-            onError('Could not optimize photo small enough for storage. Please try a simpler JPG/WebP image.');
-            return;
-          }
+        if (!bestUrl || bestUrl.length > MAX_HARD_LEN) {
+          onError('Could not optimize photo small enough for storage. Please try a cleaner JPG or PNG image.');
+          return;
+        }
 
-          onDone({
-            dataUrl: dataUrl,
-            origW: origW,
-            origH: origH,
-            outW: finalW,
-            outH: finalH,
-            kb: Math.max(1, Math.round((dataUrl.length * 0.75) / 1024))
-          });
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+        onDone({
+          dataUrl: bestUrl,
+          origW: origW,
+          origH: origH,
+          outW: finalW,
+          outH: finalH,
+          kb: Math.max(1, Math.round((bestUrl.length * 0.75) / 1024))
+        });
+      }, onError);
     }
 
     const editPassBgInput = document.getElementById('editPassBgInput');
+    const editPassBgLabelBtn = document.getElementById('editPassBgLabel');
+    if (editPassBgLabelBtn && editPassBgInput) {
+      editPassBgLabelBtn.addEventListener('click', function () {
+        if (isEventFrozen || editPassBgLabelBtn.disabled) return;
+        try { editPassBgInput.value = ''; } catch (_) {}
+        editPassBgInput.click();
+      });
+    }
     if (editPassBgInput) {
       editPassBgInput.addEventListener('change', function (e) {
         if (isEventFrozen) return;
         const file = e.target.files && e.target.files[0];
-        e.target.value = '';
         if (!file) return;
         setAlert(settingsAlert, '');
+        setInlineUploadStatus('editPassBgStatus', 'Optimizing background photo…', 'info');
         compressPassBgFileToDataUrl(
           file,
           function (info) {
-            syncOrganizerPassBgPreview(
-              info.dataUrl,
-              'Photo ready (' + info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB) — click "Save Event Header Settings" to apply on Participant Passes & Event Card.'
-            );
+            try { editPassBgInput.value = ''; } catch (_) {}
+            const msg = '✓ Photo ready (' + info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB) — click "Save Event Header Settings" to apply on Participant Passes & Event Card.';
+            syncOrganizerPassBgPreview(info.dataUrl, msg);
+            setInlineUploadStatus('editPassBgStatus', msg, 'success');
             showToast('Pass background ready (' + info.kb + ' KB) — click Save Settings', 'info');
           },
           function (errMsg) {
+            try { editPassBgInput.value = ''; } catch (_) {}
+            setInlineUploadStatus('editPassBgStatus', '⚠ ' + errMsg, 'error');
             setAlert(settingsAlert, errMsg);
+            showToast(errMsg, 'error');
           }
         );
       });
@@ -19186,29 +19734,41 @@
     if (removePassBgBtn) {
       removePassBgBtn.addEventListener('click', function () {
         if (isEventFrozen) return;
-        syncOrganizerPassBgPreview('', 'Custom background removed — will use your selected Event Theme artwork once saved.');
+        const msg = 'Custom background removed — will use your selected Event Theme artwork once saved.';
+        syncOrganizerPassBgPreview('', msg);
+        setInlineUploadStatus('editPassBgStatus', msg, '');
         showToast('Custom pass background removed — click Save to apply', 'info');
       });
     }
 
     const cePassBgInput = document.getElementById('cePassBgInput');
+    const cePassBgLabelBtn = document.getElementById('cePassBgLabel');
+    if (cePassBgLabelBtn && cePassBgInput) {
+      cePassBgLabelBtn.addEventListener('click', function () {
+        try { cePassBgInput.value = ''; } catch (_) {}
+        cePassBgInput.click();
+      });
+    }
     if (cePassBgInput) {
       cePassBgInput.addEventListener('change', function (e) {
         const file = e.target.files && e.target.files[0];
-        e.target.value = '';
         if (!file) return;
         setAlert(createEventAlert, '');
+        setInlineUploadStatus('cePassBgStatus', 'Optimizing background photo…', 'info');
         compressPassBgFileToDataUrl(
           file,
           function (info) {
-            syncCreatePassBgPreview(
-              info.dataUrl,
-              'Custom photo ready (' + info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB) — will appear on this event\'s Participant Passes & Card!'
-            );
+            try { cePassBgInput.value = ''; } catch (_) {}
+            const msg = '✓ Custom photo ready (' + info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB) — will appear on this event\'s Participant Passes & Card!';
+            syncCreatePassBgPreview(info.dataUrl, msg);
+            setInlineUploadStatus('cePassBgStatus', msg, 'success');
             showToast('Custom pass background attached (' + info.kb + ' KB)', 'success');
           },
           function (errMsg) {
+            try { cePassBgInput.value = ''; } catch (_) {}
+            setInlineUploadStatus('cePassBgStatus', '⚠ ' + errMsg, 'error');
             setAlert(createEventAlert, errMsg);
+            showToast(errMsg, 'error');
           }
         );
       });
@@ -19218,6 +19778,7 @@
     if (ceRemovePassBgBtn) {
       ceRemovePassBgBtn.addEventListener('click', function () {
         syncCreatePassBgPreview('');
+        setInlineUploadStatus('cePassBgStatus', 'Upload a background photo for Option 2, or switch back to Option 1 to use a built-in Theme.', '');
       });
     }
 
