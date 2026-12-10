@@ -8305,12 +8305,12 @@
       <header
         id="eventHeaderEl"
         class="event-header"
-        data-event-name=""
-        data-event-subtitle=""
-        data-organizer=""
-        data-date=""
-        data-time=""
-        data-place=""
+        data-event-name="Annual Community Innovation Summit 2026"
+        data-event-subtitle="Connecting Visionaries, Builders & Leaders"
+        data-organizer="PD Event Management"
+        data-date="2026-12-20"
+        data-time="10:00 AM"
+        data-place="Grand Auditorium, Pune"
         data-logo=""
         data-theme="navy"
         data-pass-bg=""
@@ -8319,7 +8319,7 @@
         data-pass-anim="classic"
         data-enable-cert="true"
         data-frozen="false"
-        data-event-id=""
+        data-event-id="EVT-2026-001"
         data-requested-event=""
         data-direct-participant="false"
         data-direct-checkin="false"
@@ -9606,7 +9606,7 @@
               </button>
               <button type="button" id="openPartFormFromDashBtn" class="btn btn-secondary btn-sm">Participant Form</button>
               <button type="button" id="refreshDashBtn" class="btn btn-neutral btn-sm">Refresh</button>
-              <a id="openSheetLink" href="" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Records &#8599;</a>
+              <a id="openSheetLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Full Records &#8599;</a>
             </div>
           </div>
 
@@ -10009,19 +10009,22 @@
                     </button>
                   </div>
 
-                  <div id="certCustomBgUploadWrap" class="cert-upload-box" style="display: none;">
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                      <label id="editCertBgLabel" for="editCertBgInput" class="btn btn-secondary btn-sm" style="cursor:pointer;">Upload Certificate Background</label>
-                      <input type="file" id="editCertBgInput" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+                  <div id="certCustomBgUploadWrap" class="cert-upload-box" style="display: none; position: relative;">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                      <div id="editCertBgThumbWrap" style="display:none; align-items:center; justify-content:center; width:64px; height:45px; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#f8fafc; flex-shrink:0;">
+                        <img id="editCertBgThumbImg" alt="Uploaded certificate background preview" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                      </div>
+                      <button type="button" id="editCertBgLabel" class="btn btn-primary btn-sm" style="cursor:pointer;">&#128228; Upload Certificate Background</button>
+                      <input type="file" id="editCertBgInput" accept="image/*" tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none;" />
                       <button type="button" id="removeCertBgBtn" class="btn btn-neutral btn-sm" style="display:none;">Remove Background</button>
                     </div>
-                    <div id="editCertBgStatus" style="font-size:11.5px; color:var(--text-muted); margin-top:6px; line-height:1.45;">
-                      Upload a JPG, PNG, or WebP background (recommended 1600 &times; 1130 px A4 Landscape, max 5 MB).
+                    <div id="editCertBgStatus" style="font-size:11.5px; color:var(--text-muted); margin-top:7px; line-height:1.45;">
+                      Upload any JPG, PNG, or WebP background (recommended 1600 &times; 1130 px A4 Landscape, up to 25 MB &mdash; auto-optimized).
                     </div>
                     <div class="cert-spec-pill-row">
                       <span><strong>Format:</strong> JPG / PNG / WebP</span>
                       <span><strong>Size:</strong> 1600 &times; 1130 px (A4 Landscape)</span>
-                      <span><strong>Max:</strong> 5 MB (auto-optimized)</span>
+                      <span><strong>Max:</strong> 25 MB (auto-optimized)</span>
                     </div>
                   </div>
                 </div>
@@ -11376,7 +11379,10 @@
         eventPassBg: '',
         regStartDate: '',
         regEndDate: '',
-        eventPassAnim: 'classic'
+        eventPassAnim: 'classic',
+        enableCertificate: true,
+        certBg: '',
+        certConfig: null
       };
     }
     return {
@@ -11391,7 +11397,10 @@
       eventPassBg: rec.eventPassBg || '',
       regStartDate: rec.regStartDate || '',
       regEndDate: rec.regEndDate || '',
-      eventPassAnim: sanitizeEventPassAnim(rec.eventPassAnim)
+      eventPassAnim: sanitizeEventPassAnim(rec.eventPassAnim),
+      enableCertificate: rec.enableCertificate !== false && String(rec.enableCertificate).toLowerCase() !== 'false' && String(rec.enableCertificate).toLowerCase() !== 'no',
+      certBg: rec.certBg || '',
+      certConfig: (rec.certConfig && typeof rec.certConfig === 'object') ? Object.assign({}, rec.certConfig) : null
     };
   }
 
@@ -11631,6 +11640,22 @@
     rec.regEndDate = nextRegEnd;
     if (Object.prototype.hasOwnProperty.call(input, 'eventPassAnim')) {
       rec.eventPassAnim = sanitizeEventPassAnim(input.eventPassAnim);
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'enableCertificate')) {
+      rec.enableCertificate = input.enableCertificate !== false && String(input.enableCertificate).toLowerCase() !== 'false' && String(input.enableCertificate).toLowerCase() !== 'no';
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'certBg')) {
+      const rawCertBg = String(input.certBg || '').trim();
+      if (rawCertBg && rawCertBg.length > 46000) {
+        throw new Error('Certificate background image is too large for storage. Please upload a smaller JPG, PNG, or WebP image.');
+      }
+      if (rawCertBg && !/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(rawCertBg) && !/^https:\/\/[^\s"'<>]+$/i.test(rawCertBg)) {
+        throw new Error('Unsupported certificate background format.');
+      }
+      rec.certBg = rawCertBg;
+    }
+    if (Object.prototype.hasOwnProperty.call(input, 'certConfig')) {
+      rec.certConfig = (input.certConfig && typeof input.certConfig === 'object') ? Object.assign({}, input.certConfig) : null;
     }
     rec.status = isEventElapsed(eventDate) ? 'Concluded' : 'Active';
     rec.lastUpdated = nowFormatted();
@@ -14394,7 +14419,7 @@
       if (certToggleTopBtn) certToggleTopBtn.disabled = isEventFrozen;
       const certDesignerLockedPill = document.getElementById('certDesignerLockedPill');
       if (certDesignerLockedPill) certDesignerLockedPill.classList.toggle('visible', isEventFrozen);
-      ['editCertBgInput', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
+      ['editCertBgInput', 'editCertBgLabel', 'certHeadingInput', 'certIntroInput', 'certBodyInput', 'certSignNameInput', 'certSignRoleInput', 'certColorStyleSelect', 'certFontStyleSelect', 'certTextStyleSelect', 'certNameSizeSelect', 'certPosYSlider', 'certHighlightEventChk', 'certShowLogoChk', 'certShowSealChk', 'certShowCredsChk', 'certPresetEnBtn', 'certPresetHiBtn', 'certStudioSaveBtn'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.disabled = isEventFrozen;
       });
@@ -19263,7 +19288,13 @@
           const savedSettings = Object.assign({}, (res && res.settings) ? res.settings : settingsPayload, {
             enableCertificate: (res && res.settings && typeof res.settings.enableCertificate === 'boolean')
               ? res.settings.enableCertificate
-              : Boolean(settingsPayload.enableCertificate)
+              : Boolean(settingsPayload.enableCertificate),
+            certBg: (res && res.settings && Object.prototype.hasOwnProperty.call(res.settings, 'certBg'))
+              ? res.settings.certBg
+              : (currentEventSettings.certBg || ''),
+            certConfig: (res && res.settings && res.settings.certConfig)
+              ? res.settings.certConfig
+              : currentEventSettings.certConfig
           });
           if (typeof saveLocalCertOptFallback === 'function' && activeEventId) {
             saveLocalCertOptFallback(activeEventId, savedSettings.enableCertificate);
@@ -21646,6 +21677,8 @@
        * ============================================================ */
       let studioDraftCertBg = '';
       let studioDraftUseCustomBg = false;
+      let studioDraftDirty = false;
+      let studioLoadedEventId = '';
       let studioPreviewTimer = null;
       let studioRenderSeq = 0;
       const STUDIO_SAMPLE_GUESTS = [
@@ -21655,74 +21688,180 @@
       ];
       let studioSampleIdx = 0;
 
+      function setCertBgStatus(msg, tone) {
+        const statusEl = document.getElementById('editCertBgStatus');
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        if (tone === 'error') {
+          statusEl.style.color = '#b91c1c';
+          statusEl.style.fontWeight = '700';
+        } else if (tone === 'success') {
+          statusEl.style.color = '#15803d';
+          statusEl.style.fontWeight = '700';
+        } else if (tone === 'info') {
+          statusEl.style.color = 'var(--primary)';
+          statusEl.style.fontWeight = '600';
+        } else {
+          statusEl.style.color = 'var(--text-muted)';
+          statusEl.style.fontWeight = '500';
+        }
+      }
+
+      function syncCertBgThumb(dataUrl) {
+        const wrap = document.getElementById('editCertBgThumbWrap');
+        const img = document.getElementById('editCertBgThumbImg');
+        if (!wrap || !img) return;
+        const clean = String(dataUrl || '').trim();
+        if (clean) {
+          img.src = clean;
+          wrap.style.display = 'flex';
+        } else {
+          img.removeAttribute('src');
+          wrap.style.display = 'none';
+        }
+      }
+
       function compressCertBgFileToDataUrl(file, onOk, onErr) {
         if (!file) { onErr('Please choose an image file.'); return; }
-        const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
-        if (validTypes.indexOf(String(file.type || '').toLowerCase()) === -1) {
-          onErr('Unsupported file type. Please upload a JPG, PNG, or WebP certificate background image.');
+        const mime = String(file.type || '').trim().toLowerCase();
+        const fileName = String(file.name || '').trim().toLowerCase();
+        if (mime && mime.indexOf('image/') !== 0 && mime !== 'application/octet-stream') {
+          onErr('Unsupported file type (' + mime + '). Please upload a JPG, PNG, or WebP image (if your design is a PDF, export it as JPG or PNG first).');
           return;
         }
-        if (file.size > 5 * 1024 * 1024) {
-          onErr('Image is larger than 5 MB. Please select an image up to 5 MB.');
+        if (!mime && /\.(pdf|docx?|pptx?|xlsx?|txt|zip|mp4|mov)$/i.test(fileName)) {
+          onErr('Please select an image file (JPG, PNG, or WebP). PDF/document files cannot be uploaded directly.');
           return;
         }
-        const reader = new FileReader();
-        reader.onerror = function () { onErr('Could not read the selected image file.'); };
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onerror = function () { onErr('Invalid image file. Please try another JPG, PNG, or WebP image.'); };
-          img.onload = function () {
-            const origW = img.naturalWidth || 0;
-            const origH = img.naturalHeight || 0;
-            if (origW < 400 || origH < 280) {
-              onErr('Image resolution is too small (' + origW + '×' + origH + ' px). Recommended: 1600×1130 px A4 Landscape (minimum 1000×700 px).');
-              return;
-            }
-            const targets = [
-              { w: 1280, h: 904, q: 0.78 },
-              { w: 1120, h: 791, q: 0.72 },
-              { w: 960, h: 678, q: 0.66 },
-              { w: 840, h: 593, q: 0.58 },
-              { w: 720, h: 508, q: 0.52 }
-            ];
-            let bestUrl = '';
-            const c = document.createElement('canvas');
-            const cctx = c.getContext('2d');
-            for (let i = 0; i < targets.length; i++) {
-              const t = targets[i];
-              c.width = t.w;
-              c.height = t.h;
+        if (file.size > 25 * 1024 * 1024) {
+          onErr('Image is larger than 25 MB (' + (file.size / (1024 * 1024)).toFixed(1) + ' MB). Please choose an image up to 25 MB.');
+          return;
+        }
+
+        function processDecodedImage(img) {
+          const origW = img.naturalWidth || img.width || 0;
+          const origH = img.naturalHeight || img.height || 0;
+          if (origW < 200 || origH < 140) {
+            onErr('Image resolution is too small (' + origW + '×' + origH + ' px). Please upload a clearer image (recommended 1600×1130 px A4 Landscape).');
+            return;
+          }
+
+          // Adaptive multi-stage scale + quality cascade so even complex/ornate Canva/Photoshop PNGs compress cleanly under 44 KB
+          const MAX_TARGET_LEN = 43500;
+          const MAX_HARD_LEN = 45500;
+          const dims = [
+            { w: 1280, h: 904, qs: [0.78, 0.66] },
+            { w: 1120, h: 791, qs: [0.72, 0.60] },
+            { w: 960, h: 678, qs: [0.68, 0.56] },
+            { w: 840, h: 593, qs: [0.62, 0.50] },
+            { w: 720, h: 508, qs: [0.58, 0.46] },
+            { w: 600, h: 424, qs: [0.54, 0.42] },
+            { w: 500, h: 353, qs: [0.50, 0.38] },
+            { w: 420, h: 297, qs: [0.46, 0.36] },
+            { w: 360, h: 254, qs: [0.40, 0.32] }
+          ];
+
+          let bestUrl = '';
+          let bestLen = Infinity;
+          const c = document.createElement('canvas');
+          const cctx = c.getContext('2d');
+          try {
+            outerLoop:
+            for (let i = 0; i < dims.length; i++) {
+              const d = dims[i];
+              c.width = d.w;
+              c.height = d.h;
+              cctx.imageSmoothingEnabled = true;
+              try { cctx.imageSmoothingQuality = 'high'; } catch (_) {}
               cctx.fillStyle = '#ffffff';
-              cctx.fillRect(0, 0, t.w, t.h);
-              drawCoverImage(cctx, img, 0, 0, t.w, t.h);
-              let out = c.toDataURL('image/webp', t.q);
-              if (!out || out.indexOf('data:image/webp') !== 0 || out.length > 43800) {
-                out = c.toDataURL('image/jpeg', t.q);
+              cctx.fillRect(0, 0, d.w, d.h);
+              drawCoverImage(cctx, img, 0, 0, d.w, d.h);
+
+              for (let j = 0; j < d.qs.length; j++) {
+                const q = d.qs[j];
+                let webpOut = '';
+                try { webpOut = c.toDataURL('image/webp', q); } catch (_) { webpOut = ''; }
+                const validWebp = (webpOut && webpOut.indexOf('data:image/webp;base64,') === 0) ? webpOut : '';
+                if (validWebp && validWebp.length < bestLen) {
+                  bestUrl = validWebp;
+                  bestLen = validWebp.length;
+                }
+                if (validWebp && validWebp.length <= MAX_TARGET_LEN) {
+                  bestUrl = validWebp;
+                  bestLen = validWebp.length;
+                  break outerLoop;
+                }
+
+                let jpgOut = '';
+                try { jpgOut = c.toDataURL('image/jpeg', q); } catch (_) { jpgOut = ''; }
+                const validJpg = (jpgOut && jpgOut.indexOf('data:image/jpeg;base64,') === 0) ? jpgOut : '';
+                if (validJpg && validJpg.length < bestLen) {
+                  bestUrl = validJpg;
+                  bestLen = validJpg.length;
+                }
+                if (validJpg && validJpg.length <= MAX_TARGET_LEN) {
+                  bestUrl = validJpg;
+                  bestLen = validJpg.length;
+                  break outerLoop;
+                }
               }
-              if (out && out.length <= 43800) {
-                bestUrl = out;
-                break;
-              }
-              bestUrl = out;
             }
+          } catch (canvasErr) {
             c.width = 0;
             c.height = 0;
-            if (!bestUrl || bestUrl.length > 45500) {
-              onErr('Image is too complex to compress under 44 KB. Please try a cleaner JPG/PNG background.');
-              return;
-            }
-            const kb = Math.max(1, Math.round((bestUrl.length * 0.75) / 1024));
-            onOk({
-              dataUrl: bestUrl,
-              origW: origW,
-              origH: origH,
-              kb: kb,
-              isPortrait: origH > origW
-            });
+            onErr('Could not process this image in the browser. Please try saving it as a standard JPG or PNG.');
+            return;
+          }
+          c.width = 0;
+          c.height = 0;
+
+          if (!bestUrl || bestUrl.length > MAX_HARD_LEN) {
+            onErr('Could not compress this image small enough for cloud storage. Please try a cleaner JPG or PNG file.');
+            return;
+          }
+          const kb = Math.max(1, Math.round((bestUrl.length * 0.75) / 1024));
+          onOk({
+            dataUrl: bestUrl,
+            origW: origW,
+            origH: origH,
+            kb: kb,
+            isPortrait: origH > origW
+          });
+        }
+
+        function loadViaFileReader() {
+          const reader = new FileReader();
+          reader.onerror = function () { onErr('Could not read the selected image file. Please try again.'); };
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onerror = function () { onErr('Could not decode this image file. Please choose a valid JPG, PNG, or WebP image.'); };
+            img.onload = function () { processDecodedImage(img); };
+            img.src = ev.target.result;
           };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+          reader.readAsDataURL(file);
+        }
+
+        if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          let objUrl = '';
+          try {
+            objUrl = URL.createObjectURL(file);
+          } catch (_) {
+            loadViaFileReader();
+            return;
+          }
+          const img = new Image();
+          img.onerror = function () {
+            try { URL.revokeObjectURL(objUrl); } catch (_) {}
+            loadViaFileReader();
+          };
+          img.onload = function () {
+            try { URL.revokeObjectURL(objUrl); } catch (_) {}
+            processDecodedImage(img);
+          };
+          img.src = objUrl;
+        } else {
+          loadViaFileReader();
+        }
       }
 
       function readCertDesignerConfigFromUi() {
@@ -21753,6 +21892,7 @@
       }
 
       function markCertStudioDraft(isSaved) {
+        studioDraftDirty = !Boolean(isSaved);
         const badge = document.getElementById('certStudioStatusBadge');
         if (!badge) return;
         badge.classList.toggle('confirmed', Boolean(isSaved));
@@ -21770,6 +21910,7 @@
         if (upPane) upPane.style.display = studioDraftUseCustomBg ? 'block' : 'none';
         const remBtn = document.getElementById('removeCertBgBtn');
         if (remBtn) remBtn.style.display = (!isEventFrozen && studioDraftCertBg) ? 'inline-flex' : 'none';
+        syncCertBgThumb(studioDraftUseCustomBg ? studioDraftCertBg : '');
       }
 
       async function renderOrgCertLivePreviewNow() {
@@ -21821,7 +21962,13 @@
         }
       }
 
-      function populateCertDesignerFromSettings() {
+      function populateCertDesignerFromSettings(forceReset) {
+        const curEvId = String(activeEventId || '');
+        if (!forceReset && studioDraftDirty && studioLoadedEventId && studioLoadedEventId === curEvId) {
+          scheduleOrgCertLivePreview(true);
+          return;
+        }
+        studioLoadedEventId = curEvId;
         const cfg = sanitizeClientCertConfig(currentEventSettings.certConfig);
         studioDraftCertBg = String(currentEventSettings.certBg || '').trim();
         studioDraftUseCustomBg = Boolean(studioDraftCertBg);
@@ -21844,12 +21991,12 @@
         setChk('certShowSealChk', cfg.showSeal);
         setChk('certShowCredsChk', cfg.showCreds);
 
-        const statusEl = document.getElementById('editCertBgStatus');
-        if (statusEl) {
-          statusEl.textContent = studioDraftCertBg
-            ? 'Custom certificate background saved. Upload a new JPG/PNG/WebP anytime to replace it.'
-            : 'Upload a JPG, PNG, or WebP background (recommended 1600 × 1130 px A4 Landscape, max 5 MB).';
-        }
+        setCertBgStatus(
+          studioDraftCertBg
+            ? '✓ Custom certificate background saved. Click "Upload Certificate Background" anytime to replace it.'
+            : 'Upload any JPG, PNG, or WebP background (recommended 1600 × 1130 px A4 Landscape, up to 25 MB — auto-optimized).',
+          studioDraftCertBg ? 'success' : ''
+        );
         syncCertBgModeButtons();
         markCertStudioDraft(true);
         scheduleOrgCertLivePreview(true);
@@ -21860,6 +22007,7 @@
       document.querySelectorAll('[data-cert-bg-mode]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           if (isEventFrozen) return;
+          studioLoadedEventId = String(activeEventId || '');
           studioDraftUseCustomBg = btn.getAttribute('data-cert-bg-mode') === 'custom';
           syncCertBgModeButtons();
           markCertStudioDraft(false);
@@ -21867,32 +22015,46 @@
         });
       });
 
-      // Custom Certificate Background Upload
+      // Custom Certificate Background Upload (Real Button -> Visually Hidden File Input)
       const editCertBgInput = document.getElementById('editCertBgInput');
+      const editCertBgBtn = document.getElementById('editCertBgLabel');
+      if (editCertBgBtn && editCertBgInput) {
+        editCertBgBtn.addEventListener('click', function () {
+          if (isEventFrozen || editCertBgBtn.disabled) return;
+          try {
+            editCertBgInput.value = '';
+          } catch (_) {}
+          editCertBgInput.click();
+        });
+      }
       if (editCertBgInput) {
         editCertBgInput.addEventListener('change', function (e) {
           if (isEventFrozen) return;
           const file = e.target.files && e.target.files[0];
-          e.target.value = '';
           if (!file) return;
           const alertEl = document.getElementById('certStudioAlert');
           if (alertEl) setAlert(alertEl, '');
+          setCertBgStatus('Optimizing certificate background image…', 'info');
           compressCertBgFileToDataUrl(
             file,
             function (info) {
+              try { editCertBgInput.value = ''; } catch (_) {}
+              studioLoadedEventId = String(activeEventId || '');
               studioDraftCertBg = info.dataUrl;
               studioDraftUseCustomBg = true;
               syncCertBgModeButtons();
-              const statusEl = document.getElementById('editCertBgStatus');
-              if (statusEl) {
-                statusEl.textContent = (info.isPortrait ? '⚠ Portrait image auto-fitted (' : '✓ Ready (') +
-                  info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB). Preview live on the right, then click "Confirm & Save Certificate Design".';
-              }
+              setCertBgStatus(
+                (info.isPortrait ? '✓ Portrait image auto-fitted (' : '✓ Ready (') +
+                  info.origW + '×' + info.origH + ' px → optimized ' + info.kb + ' KB). Preview live on the right, then click "Confirm & Save Certificate Design".',
+                'success'
+              );
               markCertStudioDraft(false);
               scheduleOrgCertLivePreview(true);
               showToast('Certificate background loaded (' + info.kb + ' KB) — check live preview & Confirm!', 'info');
             },
             function (errMsg) {
+              try { editCertBgInput.value = ''; } catch (_) {}
+              setCertBgStatus('⚠ ' + errMsg, 'error');
               if (alertEl) setAlert(alertEl, errMsg);
               showToast(errMsg, 'error');
             }
@@ -21904,11 +22066,11 @@
       if (removeCertBgBtn) {
         removeCertBgBtn.addEventListener('click', function () {
           if (isEventFrozen) return;
+          studioLoadedEventId = String(activeEventId || '');
           studioDraftCertBg = '';
           studioDraftUseCustomBg = false;
           syncCertBgModeButtons();
-          const statusEl = document.getElementById('editCertBgStatus');
-          if (statusEl) statusEl.textContent = 'Custom background removed — reverted to Built-in Royal Template. Click Confirm & Save to apply.';
+          setCertBgStatus('Custom background removed — reverted to Built-in Royal Template. Click Confirm & Save to apply.', '');
           markCertStudioDraft(false);
           scheduleOrgCertLivePreview(true);
         });
@@ -21924,6 +22086,7 @@
         if (!el) return;
         const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
         el.addEventListener(evt, function () {
+          studioLoadedEventId = String(activeEventId || '');
           markCertStudioDraft(false);
           scheduleOrgCertLivePreview(el.type === 'checkbox' || el.tagName === 'SELECT');
         });
@@ -21951,6 +22114,7 @@
           const tok = btn.getAttribute('data-cert-token');
           bodyEl.value = (bodyEl.value.trimEnd() ? (bodyEl.value.trimEnd() + ' ') : '') + tok;
           bodyEl.focus();
+          studioLoadedEventId = String(activeEventId || '');
           markCertStudioDraft(false);
           scheduleOrgCertLivePreview(true);
         });
@@ -21966,6 +22130,7 @@
           setV('certIntroInput', 'This certificate is proudly presented to');
           setV('certBodyInput', 'in recognition of verified attendance and active participation in {event} held on {date} at {venue}.');
           setV('certSignRoleInput', 'Authorized Event Host');
+          studioLoadedEventId = String(activeEventId || '');
           markCertStudioDraft(false);
           scheduleOrgCertLivePreview(true);
         });
@@ -21979,6 +22144,7 @@
           setV('certIntroInput', 'यह प्रमाण-पत्र सादर प्रदान किया जाता है');
           setV('certBodyInput', '{event} (दिनांक {date}, स्थान: {venue}) में सक्रिय सहभागिता एवं सत्यापित उपस्थिति के सम्मान में।');
           setV('certSignRoleInput', 'अधिकृत कार्यक्रम आयोजक');
+          studioLoadedEventId = String(activeEventId || '');
           markCertStudioDraft(false);
           scheduleOrgCertLivePreview(true);
         });
@@ -22064,6 +22230,8 @@
                   ? res.settings.certConfig
                   : nextCertCfg
               });
+              studioDraftDirty = false;
+              studioLoadedEventId = String(activeEventId || '');
               applyEventHeaderSettings(saved);
               markCertStudioDraft(true);
               if (alertEl) {
