@@ -992,6 +992,18 @@
     const db = ensureDb();
 
     switch (fn) {
+      case 'getEventCertificateAssets': {
+        const targetId = String(args[0] || '').trim();
+        const rec = (targetId ? getEventRecordById(db, targetId) : null) || getActiveOrganizerRecord(db);
+        const settings = rec ? recToSettings(rec) : {};
+        return {
+          ok: true,
+          eventId: rec ? rec.eventId : targetId,
+          certBg: settings.certBg || '',
+          certSignImg: settings.certSignImg || ''
+        };
+      }
+
       case 'userSignUp': {
         const input = args[0] || {};
         const fullName = String(input.fullName || '').trim();
@@ -1821,21 +1833,22 @@
    * Bootstrap DOM Data Attributes & google.script.run Proxy
    * ============================================================ */
   function bootstrapDomAttributes() {
-    const db = ensureDb();
     const params = new URLSearchParams(window.location.search || '');
     const requestedEventId = (params.get('event') || '').trim();
     const encodedMeta = (params.get('e') || '').trim();
     const requestedMode = (params.get('mode') || params.get('role') || '').trim().toLowerCase();
 
+    const liveApiUrl = getLiveApiUrl();
     const hasEncodedMeta = Boolean(requestedEventId && encodedMeta);
-    if (hasEncodedMeta) {
+    // Avoid synchronous SHA-256 + 4.4KB demo-DB localStorage creation when Live Sync API is active
+    const db = (!liveApiUrl || hasEncodedMeta) ? ensureDb() : null;
+    if (hasEncodedMeta && db) {
       hydrateEventFromUrlParam(db, requestedEventId, encodedMeta);
     }
 
     const directParticipantMode = Boolean(requestedEventId && ['participant', 'register', 'p'].includes(requestedMode));
     const directCheckInMode = Boolean(requestedEventId && ['checkin', 'check-in', 'scanner'].includes(requestedMode));
 
-    const liveApiUrl = getLiveApiUrl();
     const baseUrl = getBaseUrl();
     const hdr = document.getElementById('eventHeaderEl');
 
@@ -1860,9 +1873,11 @@
     // Never flash the fallback demo event (EVT-001) on live ?event=EVT-xxx links before the real event loads
     const needsLiveWait = Boolean(liveApiUrl && requestedEventId && !cachedLiveData && !hasEncodedMeta);
 
-    const eventRec = requestedEventId
-      ? (getEventRecordById(db, requestedEventId) || (liveApiUrl ? null : getActiveOrganizerRecord(db)))
-      : getActiveOrganizerRecord(db);
+    const eventRec = db
+      ? (requestedEventId
+        ? (getEventRecordById(db, requestedEventId) || (liveApiUrl ? null : getActiveOrganizerRecord(db)))
+        : getActiveOrganizerRecord(db))
+      : null;
     const settings = eventRec ? recToSettings(eventRec) : {
       eventName: '', eventSubtitle: '', organizerName: '', eventDate: '', eventTime: '', eventPlace: '',
       eventLogo: '', eventTheme: 'navy', eventPassBg: '', regStartDate: '', regEndDate: '', eventPassAnim: 'classic'
@@ -1892,7 +1907,7 @@
       hdr.dataset.directCheckin = directCheckInMode ? 'true' : 'false';
       hdr.dataset.webappUrl = baseUrl;
       hdr.dataset.fields = JSON.stringify(needsLiveWait ? [] : fields);
-      hdr.dataset.nextSerial = liveApiUrl ? '1' : String(getNextEventSerialNumber(db, activeEventId));
+      hdr.dataset.nextSerial = liveApiUrl ? '1' : String(db ? getNextEventSerialNumber(db, activeEventId) : 1);
     }
 
     if (!liveApiUrl) {
@@ -1903,6 +1918,7 @@
     if (cachedLiveData && hdr) {
       const d = cachedLiveData;
       const s = d.settings || {};
+      window.__CACHED_EVENT_SETTINGS = s;
       hdr.dataset.eventLoading = 'false';
       if (s.eventName != null) hdr.dataset.eventName = s.eventName;
       if (s.eventSubtitle != null) hdr.dataset.eventSubtitle = s.eventSubtitle;
@@ -1916,6 +1932,7 @@
       if (s.regStartDate != null) hdr.dataset.regStart = s.regStartDate;
       if (s.regEndDate != null) hdr.dataset.regEnd = s.regEndDate;
       if (s.eventPassAnim != null) hdr.dataset.passAnim = sanitizeEventPassAnim(s.eventPassAnim);
+      if (s.enableCertificate != null) hdr.dataset.enableCert = s.enableCertificate === false ? 'false' : 'true';
       if (typeof d.isFrozen === 'boolean') hdr.dataset.frozen = d.isFrozen ? 'true' : 'false';
       if (d.activeEventId) hdr.dataset.eventId = d.activeEventId;
       if (Array.isArray(d.fields) && d.fields.length) hdr.dataset.fields = JSON.stringify(d.fields);
@@ -1924,8 +1941,27 @@
 
     if (liveApiUrl && typeof fetch === 'function') {
       if (requestedEventId) {
-        // Fire live event bootstrap immediately (no setTimeout delay) so real event renders as fast as possible
-        invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId])
+        // Adopt the parallel early prefetch started in <head> (saves ~400-600ms of HTML-parse waterfall latency)
+        const earlyPromise = (
+          window.__EARLY_BS_PROMISE &&
+          String(window.__EARLY_BS_EVENT || '').toUpperCase() === requestedEventId.toUpperCase() &&
+          String(window.__EARLY_BS_URL || '') === liveApiUrl
+        ) ? window.__EARLY_BS_PROMISE : null;
+        window.__EARLY_BS_PROMISE = null;
+
+        const bsPromise = earlyPromise
+          ? earlyPromise.then(function (data) {
+              if (data && data.ok) {
+                putMemReadCache(liveApiUrl + '::getPortalBootstrap::' + JSON.stringify([requestedEventId, { lite: true }]), data);
+                return data;
+              }
+              return invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId, { lite: true }]);
+            }).catch(function () {
+              return invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId, { lite: true }]);
+            })
+          : invokeLiveAppsScript(liveApiUrl, 'getPortalBootstrap', [requestedEventId, { lite: true }]);
+
+        bsPromise
           .then(function (data) {
             if (hdr) hdr.dataset.eventLoading = 'false';
             saveBootstrapCacheSafe(bsCacheKey, data);
@@ -1948,17 +1984,58 @@
             deliverErr();
           });
       } else {
-        // Root Welcome page: silently pre-warm backend immediately so User/Admin login responds faster
-        setTimeout(function () {
-          fetch(liveApiUrl + '?api=ping', { method: 'GET', mode: 'cors', redirect: 'follow' }).catch(function () {});
-        }, 0);
+        // Root Welcome page: gently pre-warm backend during idle time without keepalive redirect stall
+        const runPrewarm = function () {
+          try {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const tid = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 5000) : null;
+            fetch(liveApiUrl + '?api=ping', {
+              method: 'GET',
+              mode: 'cors',
+              redirect: 'follow',
+              signal: ctrl ? ctrl.signal : undefined
+            }).then(function (r) {
+              if (tid) clearTimeout(tid);
+              return r.text().catch(function () {});
+            }).catch(function () {
+              if (tid) clearTimeout(tid);
+            });
+          } catch (_) {}
+        };
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(runPrewarm, { timeout: 2200 });
+        } else {
+          setTimeout(runPrewarm, 1200);
+        }
       }
     }
   }
 
   function saveBootstrapCacheSafe(key, data) {
     if (typeof localStorage === 'undefined' || !key || !data) return;
-    const payload = JSON.stringify({ ts: Date.now(), data: data });
+    // Keep bootstrap localStorage lean (<25KB) by storing heavy certBg/certSignImg in their own lazy cache key
+    let slimData = data;
+    try {
+      if (data && data.settings && (data.settings.certBg || data.settings.certSignImg)) {
+        const evKey = 'pds_portal_cert_v1_' + String(data.activeEventId || 'default').toLowerCase();
+        try {
+          localStorage.setItem(evKey, JSON.stringify({
+            ts: Date.now(),
+            certBg: data.settings.certBg || '',
+            certSignImg: data.settings.certSignImg || ''
+          }));
+        } catch (_) {}
+        slimData = Object.assign({}, data, {
+          settings: Object.assign({}, data.settings, {
+            certBg: '',
+            certSignImg: '',
+            hasCertBg: Boolean(data.settings.certBg || data.settings.hasCertBg),
+            hasCertSignImg: Boolean(data.settings.certSignImg || data.settings.hasCertSignImg)
+          })
+        });
+      }
+    } catch (_) {}
+    const payload = JSON.stringify({ ts: Date.now(), data: slimData });
     try {
       localStorage.setItem(key, payload);
     } catch (_) {
@@ -1966,7 +2043,7 @@
       try {
         for (let i = localStorage.length - 1; i >= 0; i--) {
           const k = localStorage.key(i);
-          if (k && k.indexOf('pds_portal_bs_v1_') === 0 && k !== key) {
+          if (k && (k.indexOf('pds_portal_bs_v1_') === 0 || k.indexOf('pds_portal_cert_v1_') === 0) && k !== key) {
             localStorage.removeItem(k);
           }
         }
@@ -1977,6 +2054,7 @@
 
   const READ_ONLY_RPC_FNS = {
     getPortalBootstrap: true,
+    getEventCertificateAssets: true,
     getUserWorkspace: true,
     getUserEventDashboard: true,
     getOrganizerDashboard: true,
@@ -2011,7 +2089,7 @@
       if (typeof localStorage !== 'undefined') {
         for (let i = localStorage.length - 1; i >= 0; i--) {
           const k = localStorage.key(i);
-          if (k && (k.indexOf('pds_swr_v1_') === 0 || k.indexOf('pds_portal_bs_v1_') === 0)) {
+          if (k && (k.indexOf('pds_swr_v1_') === 0 || k.indexOf('pds_portal_bs_v1_') === 0 || k.indexOf('pds_portal_cert_v1_') === 0)) {
             localStorage.removeItem(k);
           }
         }
