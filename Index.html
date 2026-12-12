@@ -1780,6 +1780,7 @@
         data-direct-checkin="<?= directCheckInMode ?>"
         data-webapp-url="<?= webAppUrl ?>"
         data-fields="<?= formFieldsJson ?>"
+        data-next-serial="<?= nextSerialNumber ?>"
       >
         <div id="eventBadgeWrap" class="event-badge" style="display: none;">
           <span id="eventStatusDot" class="event-badge-dot"></span>
@@ -2175,13 +2176,13 @@
               <div id="roleEventName" class="checkin-desk-title">Event Portal</div>
               <div id="roleEventMeta" class="checkin-desk-meta"></div>
             </div>
-            <span class="organizer-only-tag">This Event Only</span>
+            <span id="roleEventStatusTag" class="organizer-only-tag">This Event Only</span>
           </div>
 
-          <div id="roleFrozenBanner" class="frozen-banner" role="note">
+          <div id="roleFrozenBanner" class="frozen-banner" role="note" style="border-width: 1.5px; border-color: #f59e0b; background: #fffbeb;">
             <div>
-              <div class="frozen-banner-title">Event Date Elapsed — Portal Automatically Frozen</div>
-              <div>New participant registrations, check-ins, and event edits are permanently closed. Organizers can sign in below to download the Participants Data Sheet (.pdf), and registered participants can still view their QR pass.</div>
+              <div id="roleEventEndsTitle" class="frozen-banner-title" style="font-size: 15px; color: #b45309;">Event Ends</div>
+              <div id="roleEventEndsBody">This event has ended. New participant registrations, check-ins, and event edits for this event are closed. Registered participants can still view their QR pass below, and the event organizer can sign in to view the summary and download the PDF report.</div>
             </div>
           </div>
 
@@ -2324,6 +2325,11 @@
           <div id="serverError" class="alert-banner" role="alert"></div>
 
           <form id="registrationForm" class="form-grid" novalidate>
+            <div id="regSerialStrip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:var(--primary-soft);border:1px solid #bfdbfe;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--header-start);">Registration Serial No.</span>
+              <span id="regSerialNoBadge" class="mono" style="font-size:14px;font-weight:800;color:var(--primary);background:#ffffff;padding:3px 10px;border-radius:999px;border:1px solid #93c5fd;">#1</span>
+            </div>
+
             <!-- Dynamically rendered from Organizer's active Participant Registration Fields -->
             <div id="dynamicFieldsContainer" class="form-grid"></div>
 
@@ -2366,7 +2372,7 @@
               <div>
                 <div class="screenshot-title">Please take a screenshot of this pass now</div>
                 <div class="screenshot-sub">
-                  Save your unique <strong>Acknowledgement Number</strong> and <strong>QR Code</strong> below. You will need to show this screenshot at the event check-in desk.
+                  Save your <strong>Serial Number</strong>, unique <strong>Acknowledgement Number</strong>, and <strong>QR Code</strong> below. You will need to show this screenshot at the event check-in desk.
                 </div>
               </div>
             </div>
@@ -2378,6 +2384,10 @@
               </div>
               <div class="pass-inner">
                 <div class="ack-block">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;">
+                    <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);">Serial No.</span>
+                    <span id="serialNoDisplay" class="mono" style="font-size:14px;font-weight:800;color:var(--header-start);background:#ffffff;padding:2px 10px;border-radius:999px;border:1px solid #93c5fd;">#1</span>
+                  </div>
                   <div class="ack-label">Unique Acknowledgement Number</div>
                   <div class="ack-row">
                     <span id="ackCodeDisplay" class="ack-code"></span>
@@ -2965,10 +2975,13 @@
       </div>
     </main>
 
-    <p class="footer-note">
-      Powered by Google Workspace &middot; Data stored securely in Google Sheets &middot;
-      <button type="button" id="openAdminLoginBtn" style="background:none;border:none;color:var(--primary);font-weight:600;cursor:pointer;font-size:12px;text-decoration:underline;padding:0;">Portal Admin Login</button>
-    </p>
+    <footer class="footer-note">
+      <div>
+        Powered by Google Workspace &middot; Data stored securely in Google Sheets &middot;
+        <button type="button" id="openAdminLoginBtn" style="background:none;border:none;color:var(--primary);font-weight:600;cursor:pointer;font-size:12px;text-decoration:underline;padding:0;">Portal Admin Login</button>
+      </div>
+      <div style="margin-top:4px;font-size:11px;opacity:0.85;">All the Rights are Reserved with Prashant Deshmukh</div>
+    </footer>
   </div>
 
   <script>
@@ -3404,19 +3417,37 @@
       // Sync header badge/details (visible only on Participant Registration view)
       syncHeaderForCurrentView();
 
-      // Very First Portal Gate & Event Portal Login Page
-      document.getElementById('gateFrozenBanner').classList.toggle('visible', isEventFrozen);
+      // Very First Portal Gate stays clean; Event Ends message shows specifically on the Are You? page connected to that ended event only
+      document.getElementById('gateFrozenBanner').classList.remove('visible');
       document.getElementById('roleFrozenBanner').classList.toggle('visible', isEventFrozen);
+      const roleEndsTitle = document.getElementById('roleEventEndsTitle');
+      const roleEndsBody = document.getElementById('roleEventEndsBody');
+      const roleStatusTag = document.getElementById('roleEventStatusTag');
+      const evLabel = currentEventSettings.eventName || activeEventId || 'This Event';
+      const evDateText = formatEventDateDisplay(currentEventSettings.eventDate);
+      if (roleEndsTitle) {
+        roleEndsTitle.textContent = 'Event Ends — ' + evLabel + (activeEventId ? ' (' + activeEventId + ')' : '');
+      }
+      if (roleEndsBody) {
+        roleEndsBody.textContent =
+          'This event (' + evLabel + (evDateText ? ', ' + evDateText : '') + ') has ended. New participant registrations, check-ins, and event edits for this event are closed. Already registered participants can still view their QR pass below, and the event organizer can sign in to view the summary and download the PDF report.';
+      }
+      if (roleStatusTag) {
+        roleStatusTag.textContent = isEventFrozen ? 'Event Ends' : 'This Event Only';
+        roleStatusTag.style.background = isEventFrozen ? '#fef3c7' : '';
+        roleStatusTag.style.color = isEventFrozen ? '#b45309' : '';
+        roleStatusTag.style.borderColor = isEventFrozen ? '#f59e0b' : '';
+      }
       const partBtn = document.getElementById('chooseParticipantBtn');
       partBtn.disabled = isEventFrozen;
       document.getElementById('partNewCta').textContent = isEventFrozen
-        ? 'Registration Closed (Event Date Elapsed)'
+        ? 'Event Ends — Registration Closed'
         : 'Register as New Participant →';
       document.getElementById('partNewDesc').textContent = isEventFrozen
-        ? 'New participant registrations are automatically frozen because the event date has elapsed. Already registered? Sign in below to view your QR pass.'
-        : 'Complete the registration form to receive your unique Acknowledgement Number and scannable QR Code pass.';
+        ? 'Event ends — new participant registrations for this event are closed. Already registered? Sign in below to view your QR pass.'
+        : 'Complete the registration form to receive your Serial Number, unique Acknowledgement Number, and scannable QR Code pass.';
       document.getElementById('orgLoginDesc').textContent = isEventFrozen
-        ? 'Event date has elapsed. Sign in with your Organizer PIN to view the read-only summary and download the Participants Data Sheet (.pdf).'
+        ? 'This event has ended. Sign in with your Organizer PIN for this event to view the read-only summary and download the Participants Data Sheet (.pdf).'
         : 'Sign in with your Organizer PIN (and optional Organizer ID or Email) to scan participant QR codes, manage registration fields, update event details, and download reports.';
       document.getElementById('orgLoginBtnText').textContent = isEventFrozen
         ? 'Sign In to View Summary & Download PDF'
@@ -3429,7 +3460,7 @@
       }
       const resetEl = document.getElementById('resetBtn');
       if (resetEl) {
-        resetEl.textContent = isEventFrozen ? '← Back to Portal Login' : 'Register Another Participant';
+        resetEl.textContent = isEventFrozen ? '← Back to Event Portal' : 'Register Another Participant';
       }
 
       // Organizer Dashboard & Dedicated Check-In Desk locks
@@ -3471,11 +3502,23 @@
       renderFieldManager();
     }
 
-    let activeEventId = eventHeaderEl.getAttribute('data-event-id') || 'EVT-001';
-    const requestedEventId = (eventHeaderEl.getAttribute('data-requested-event') || '').trim();
+    function readSafeHeaderAttr(attrName, fallback) {
+      const raw = (eventHeaderEl.getAttribute(attrName) || '').trim();
+      if (!raw || raw.indexOf('<' + '?=') !== -1) return fallback || '';
+      return raw;
+    }
+
+    let activeEventId = readSafeHeaderAttr('data-event-id', 'EVT-001');
+    let nextSerialNumber = Math.max(1, parseInt(readSafeHeaderAttr('data-next-serial', '1'), 10) || 1);
+    const requestedEventId = readSafeHeaderAttr('data-requested-event', '');
     const directParticipantMode = eventHeaderEl.getAttribute('data-direct-participant') === 'true';
     const directCheckInMode = eventHeaderEl.getAttribute('data-direct-checkin') === 'true';
-    const initialWebAppUrl = (eventHeaderEl.getAttribute('data-webapp-url') || '').trim();
+    const initialWebAppUrl = readSafeHeaderAttr('data-webapp-url', '');
+
+    function updateRegSerialBadge() {
+      const badge = document.getElementById('regSerialNoBadge');
+      if (badge) badge.textContent = '#' + nextSerialNumber;
+    }
     let userSessionToken = '';
     let currentUser = null;
     let userEvents = [];
@@ -4456,21 +4499,31 @@
       const passFields = (result.fields && result.fields.length) ? result.fields : currentFormFields;
       const values = result.values || payload;
       const ackNo = result.acknowledgementNumber;
-      const qrText = result.qrPayload || ('ACK: ' + ackNo);
+      const serialNo = result.serialNumber != null && result.serialNumber !== '' ? result.serialNumber : nextSerialNumber;
+      if (result.nextSerialNumber) {
+        nextSerialNumber = Number(result.nextSerialNumber) || (Number(serialNo) + 1);
+        updateRegSerialBadge();
+      }
+      const qrText = result.qrPayload || ('SR NO: #' + serialNo + '\nACK: ' + ackNo);
 
       lastPassState = {
         eventName: currentEventSettings.eventName || eventTitleHeading.textContent.trim(),
         settings: Object.assign({}, currentEventSettings),
         fields: passFields,
         values: values,
+        serialNo: serialNo,
         ackNo: ackNo
       };
+      const srDisplay = document.getElementById('serialNoDisplay');
+      if (srDisplay) srDisplay.textContent = '#' + serialNo;
       ackCodeDisplay.textContent = ackNo;
       drawQRToCanvas(qrCanvas, qrText);
 
-      const rows = passFields.map(function (f) {
-        return [f.label, values[f.id] !== '' && values[f.id] != null ? String(values[f.id]) : '—'];
-      });
+      const rows = [['Serial No.', '#' + serialNo]].concat(
+        passFields.map(function (f) {
+          return [f.label, values[f.id] !== '' && values[f.id] != null ? String(values[f.id]) : '—'];
+        })
+      );
 
       if (currentEventSettings.eventDate || currentEventSettings.eventTime) {
         rows.push([
@@ -4533,7 +4586,7 @@
       const ev = lastPassState.settings || currentEventSettings;
       const fields = lastPassState.fields || currentFormFields;
       const vals = lastPassState.values || {};
-      const w = 640, h = 820;
+      const w = 640, h = 840;
       const out = document.createElement('canvas');
       out.width = w;
       out.height = h;
@@ -4558,18 +4611,18 @@
       if (venueLine) ctx.fillText(venueLine.slice(0, 68), w / 2, 134);
 
       ctx.fillStyle = '#eff6ff';
-      ctx.fillRect(60, 178, w - 120, 82);
+      ctx.fillRect(60, 174, w - 120, 96);
       ctx.strokeStyle = '#93c5fd';
       ctx.lineWidth = 2;
-      ctx.strokeRect(60, 178, w - 120, 82);
-      ctx.fillStyle = '#2563eb';
+      ctx.strokeRect(60, 174, w - 120, 96);
+      ctx.fillStyle = '#1e40af';
       ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('ACKNOWLEDGEMENT NUMBER', w / 2, 206);
+      ctx.fillText('SERIAL NO.: #' + (lastPassState.serialNo || 1) + '   •   ACKNOWLEDGEMENT NUMBER', w / 2, 204);
       ctx.fillStyle = '#1e3a8a';
       ctx.font = 'bold 28px monospace';
-      ctx.fillText(lastPassState.ackNo, w / 2, 242);
+      ctx.fillText(lastPassState.ackNo, w / 2, 246);
 
-      ctx.drawImage(qrCanvas, (w - 280) / 2, 286, 280, 280);
+      ctx.drawImage(qrCanvas, (w - 280) / 2, 294, 280, 280);
 
       // Dynamic primary & secondary lines from active fields
       const primaryVal = vals.name || (fields.length ? vals[fields[0].id] : '') || lastPassState.ackNo;
@@ -4584,18 +4637,18 @@
 
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(String(primaryVal).slice(0, 40), w / 2, 616);
+      ctx.fillText(String(primaryVal).slice(0, 40), w / 2, 624);
       ctx.fillStyle = '#475569';
       ctx.font = '15px sans-serif';
       if (secondaryPairs.length) {
-        ctx.fillText(secondaryPairs.slice(0, 2).join('  •  ').slice(0, 66), w / 2, 650);
+        ctx.fillText(secondaryPairs.slice(0, 2).join('  •  ').slice(0, 66), w / 2, 658);
       }
       if (secondaryPairs.length > 2) {
-        ctx.fillText(secondaryPairs.slice(2, 4).join('  •  ').slice(0, 66), w / 2, 680);
+        ctx.fillText(secondaryPairs.slice(2, 4).join('  •  ').slice(0, 66), w / 2, 688);
       }
       ctx.fillStyle = '#92400e';
       ctx.font = 'bold 14px sans-serif';
-      ctx.fillText('Present this QR code & Acknowledgement Number at check-in', w / 2, 764);
+      ctx.fillText('Present this QR code & Acknowledgement Number at check-in', w / 2, 776);
 
       const link = document.createElement('a');
       link.download = lastPassState.ackNo + '-pass.png';
@@ -4886,6 +4939,8 @@
       }
 
       const s = data.stats || {};
+      nextSerialNumber = Number(data.nextSerialNumber) || ((s.total || allAttendees.length) + 1);
+      updateRegSerialBadge();
       document.getElementById('statTotal').textContent = s.total || 0;
       document.getElementById('statCheckedIn').textContent = s.checkedIn || 0;
       document.getElementById('statPending').textContent = s.pending || 0;
@@ -4957,11 +5012,12 @@
           const vals = a.values || {};
           const name = a.displayName || vals.name || a.ackNo;
           const mobile = vals.mobile || '';
+          const srTxt = a.serialNumber ? ('Sr. #' + a.serialNumber + ' • ') : '';
           return (
             '<div class="recent-checkin-row">' +
               '<div>' +
                 '<div style="font-weight:700;color:var(--text);">' + escapeHtml(name) + '</div>' +
-                '<div class="mono" style="font-size:11.5px;color:var(--text-muted);">' + escapeHtml(a.ackNo) + (mobile ? ' &bull; ' + escapeHtml(mobile) : '') + '</div>' +
+                '<div class="mono" style="font-size:11.5px;color:var(--text-muted);">' + escapeHtml(srTxt + a.ackNo) + (mobile ? ' &bull; ' + escapeHtml(mobile) : '') + '</div>' +
               '</div>' +
               '<div style="text-align:right;">' +
                 '<span class="status-badge checked">Checked In</span>' +
@@ -5086,6 +5142,7 @@
       stopCameraScanner();
       setAlert(serverError, '');
       form.reset();
+      updateRegSerialBadge();
       renderParticipantFormFields();
       document.getElementById('passTopTitle').textContent = 'Registration Successful';
       switchParticipantModeTab('new');
@@ -5096,20 +5153,23 @@
       const q = searchAttendees.value.trim().toLowerCase();
       const st = filterStatus.value;
 
-      // Dynamic columns header
+      // Dynamic columns header (with Sr. No. first)
       attendeeTableHead.innerHTML =
         '<tr>' +
+          '<th>Sr. No.</th>' +
           '<th>Ack Number</th>' +
           currentFormFields.map(function (f) { return '<th>' + escapeHtml(f.label) + '</th>'; }).join('') +
           '<th>Status</th>' +
           '<th>Action</th>' +
         '</tr>';
 
-      const colSpan = currentFormFields.length + 3;
+      const colSpan = currentFormFields.length + 4;
 
-      const filtered = allAttendees.filter(function (a) {
+      const filtered = allAttendees.filter(function (a, idx) {
         if (st !== 'all' && a.status !== st) return false;
         if (!q) return true;
+        const srVal = String(a.serialNumber || (allAttendees.length - idx));
+        if (srVal === q || ('#' + srVal) === q) return true;
         if (String(a.ackNo || '').toLowerCase().indexOf(q) !== -1) return true;
         const vals = a.values || {};
         for (let i = 0; i < currentFormFields.length; i++) {
@@ -5124,9 +5184,10 @@
         return;
       }
 
-      attendeeTableBody.innerHTML = filtered.map(function (a) {
+      attendeeTableBody.innerHTML = filtered.map(function (a, idx) {
         const checked = a.status === 'Checked In';
         const vals = a.values || {};
+        const srDisplay = a.serialNumber != null && a.serialNumber !== '' ? a.serialNumber : (filtered.length - idx);
         const dynamicCells = currentFormFields.map(function (f, i) {
           const val = vals[f.id] != null && vals[f.id] !== '' ? String(vals[f.id]) : '—';
           const cls = f.type === 'tel' ? ' class="mono"' : '';
@@ -5143,6 +5204,7 @@
 
         return (
           '<tr>' +
+            '<td class="mono" style="font-weight:800;color:var(--primary);white-space:nowrap;">#' + escapeHtml(srDisplay) + '</td>' +
             '<td class="mono" style="font-weight:700;white-space:nowrap;">' + escapeHtml(a.ackNo) + '</td>' +
             dynamicCells +
             '<td><span class="status-badge ' + (checked ? 'checked' : 'pending') + '">' +
@@ -5268,17 +5330,18 @@
           setBtnLoading(checkInBtn, false);
           document.getElementById('checkInInput').value = '';
           const a = res.attendee;
+          const srBadge = a && a.serialNumber ? ('Sr. #' + a.serialNumber + ' • ') : '';
           if (res.alreadyCheckedIn) {
             renderCheckInResultCard(
               'warn',
               'Already Checked In',
-              '<strong>' + escapeHtml(a.name) + '</strong> (<span class="mono">' + escapeHtml(a.ackNo) + '</span>) was already verified earlier at <strong>' + escapeHtml(a.checkInTime || '—') + '</strong>.'
+              '<strong>' + escapeHtml(a.name) + '</strong> (<span class="mono">' + escapeHtml(srBadge + a.ackNo) + '</span>) was already verified earlier at <strong>' + escapeHtml(a.checkInTime || '—') + '</strong>.'
             );
           } else {
             renderCheckInResultCard(
               'success',
               '✓ Verified & Checked In',
-              '<strong>' + escapeHtml(a.name) + '</strong> (<span class="mono">' + escapeHtml(a.ackNo) + '</span>) checked in for <strong>' + escapeHtml(activeEventId) + '</strong> at <strong>' + escapeHtml(a.checkInTime || 'just now') + '</strong>.'
+              '<strong>' + escapeHtml(a.name) + '</strong> (<span class="mono">' + escapeHtml(srBadge + a.ackNo) + '</span>) checked in for <strong>' + escapeHtml(activeEventId) + '</strong> at <strong>' + escapeHtml(a.checkInTime || 'just now') + '</strong>.'
             );
           }
           reloadActiveDashboard();
@@ -5971,6 +6034,7 @@
     // Render initial Event Header, dynamic participant fields, and frozen state on page load
     applyEventHeaderSettings(currentEventSettings);
     renderParticipantFormFields();
+    updateRegSerialBadge();
     applyFrozenState(isEventFrozen);
     if (directParticipantMode) {
       const partBackBtn = document.getElementById('partViewBackBtn');
@@ -5999,6 +6063,8 @@
       if (rolePill) rolePill.textContent = 'Event Portal • ' + activeEventId;
       switchLoginTab('participant');
       showView('viewRoleSelect');
+    } else {
+      showView('viewPortalGate');
     }
   </script>
 </body>
