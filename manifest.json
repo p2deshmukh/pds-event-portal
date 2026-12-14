@@ -1,11 +1,11 @@
 {
-  "name": "PDs' Event Invitation and Registration Portal",
-  "short_name": "PDs' Events",
-  "description": "Craft bespoke digital invitations, royal scannable QR entry passes, instant gate check-in, and verified participation certificates.",
+  "name": "Evayuga — The New Era of Events",
+  "short_name": "Evayuga",
+  "description": "Smart invitations, 9 royal scannable QR entry passes, instant gate check-in, and verified participation certificates.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FBF7F0",
-  "theme_color": "#7A1D3D",
+  "background_color": "#FAF6EE",
+  "theme_color": "#0A4E3B",
   "icons": [
     {
       "src": "pwa-icon-192.png",
